@@ -1,0 +1,191 @@
+{
+  "id": "PROP-CH-002",
+  "nome": "Simulação DEM, Análise Estrutural e Engenharia de Chutes",
+  "proposalType": "CH",
+  "descricaoResumida": "Engenharia completa para análise, otimização e detalhamento de chute de descarga com uso de DEM e FEM",
+  "servicoDesc": "Prestação de serviços de engenharia consultiva contemplando modelagem 3D, simulação de fluxo de material por DEM, análise estrutural por elementos finitos e desenvolvimento de projeto executivo de chute de descarga.",
+  "objetivo": "Executar estudo completo de engenharia visando eliminar falhas operacionais (entupimentos, desgaste, impactos), otimizar o fluxo de material e garantir a integridade estrutural do chute, aumentando a disponibilidade, segurança e vida útil do ativo.",
+  
+  "escopo": [
+    "Kick-off técnico com definição de premissas e critérios de projeto",
+    "Levantamento e análise crítica de documentação existente",
+    "Tratamento de nuvem de pontos e compatibilização geométrica",
+    "Modelagem CAD 3D do chute e interfaces",
+    "Definição de propriedades do material (granulometria, densidade, umidade)",
+    "Configuração do modelo DEM (Rocky ou equivalente)",
+    "Simulação de fluxo de material em regime operacional",
+    "Avaliação de padrões de fluxo (segregação, impacto, zonas mortas)",
+    "Identificação de pontos críticos de desgaste e entupimento",
+    "Otimização iterativa da geometria",
+    "Modelagem estrutural (FEMAP / SAP2000 / ANSYS)",
+    "Definição de condições de contorno e carregamentos",
+    "Análise de tensões, deslocamentos e fatores de segurança",
+    "Avaliação de fadiga e vida útil (quando aplicável)",
+    "Dimensionamento estrutural e de reforços",
+    "Projeto conceitual otimizado",
+    "Projeto executivo para fabricação",
+    "Geração de desenhos técnicos detalhados",
+    "Elaboração de memória de cálculo",
+    "Emissão de relatório técnico conclusivo"
+  ],
+
+  "foraEscopo": [
+    "Fabricação do chute",
+    "Fornecimento de materiais",
+    "Montagem ou instalação em campo",
+    "Ensaios físicos ou testes industriais",
+    "Acompanhamento de obra",
+    "Instrumentação de campo",
+    "Simulações adicionais não previstas",
+    "Revisões ilimitadas de projeto",
+    "Integração com sistemas externos não informados",
+    "Certificações externas ou laudos legais específicos"
+  ],
+
+  "metodologiaIntro": "A metodologia integra modelagem tridimensional, simulação numérica pelo método dos elementos discretos (DEM) para análise de fluxo de material e análise estrutural por elementos finitos (FEM), garantindo abordagem multidisciplinar para otimização funcional e estrutural do chute.",
+
+  "metodologiaEtapas": [
+    "Reunião de alinhamento técnico e definição de escopo detalhado",
+    "Coleta e validação de dados de entrada",
+    "Modelagem geométrica inicial",
+    "Construção do modelo DEM",
+    "Calibração dos parâmetros do material",
+    "Execução de simulações base",
+    "Análise dos resultados de fluxo",
+    "Iterações de otimização geométrica",
+    "Modelagem estrutural do chute",
+    "Aplicação de cargas operacionais (impacto, abrasão, peso próprio)",
+    "Execução de análises estruturais",
+    "Avaliação de resultados (tensões, deformações, fadiga)",
+    "Proposição de melhorias estruturais",
+    "Desenvolvimento de projeto executivo",
+    "Revisão técnica interna (QA/QC)",
+    "Emissão de relatório final"
+  ],
+
+  "entregaveis": [
+    "Modelo CAD 3D final",
+    "Modelo DEM configurado",
+    "Relatório de simulação DEM com análise de fluxo",
+    "Relatório de análise estrutural",
+    "Memória de cálculo completa",
+    "Projeto conceitual otimizado",
+    "Projeto executivo de fabricação (2D/3D)",
+    "Mapas de desgaste e impacto",
+    "Relatório final consolidado",
+    "Arquivos digitais editáveis (quando acordado)"
+  ],
+
+  "premissas": [
+    "Dados fornecidos pelo cliente são confiáveis",
+    "Condições operacionais representam regime típico",
+    "Material modelado conforme parâmetros fornecidos",
+    "Não há alterações de escopo após início",
+    "Cliente validará etapas intermediárias",
+    "Softwares e licenças são responsabilidade da contratada",
+    "Não há interferências externas não informadas",
+    "Integrações serão consideradas apenas se fornecidas",
+    "Comunicação técnica contínua entre as partes",
+    "Aprovação formal antes do detalhamento final"
+  ],
+
+  "riscos": [
+    "Dados incompletos ou inconsistentes",
+    "Variação significativa das propriedades do material",
+    "Mudanças operacionais não informadas",
+    "Interferências não modeladas",
+    "Atraso na aprovação das etapas",
+    "Limitações inerentes aos modelos numéricos",
+    "Dependência de validação do cliente",
+    "Necessidade de iterações adicionais não previstas"
+  ],
+
+  "criteriosAceitacao": [
+    "Validação do modelo geométrico pelo cliente",
+    "Aprovação dos parâmetros de simulação",
+    "Aceitação dos resultados DEM",
+    "Atendimento aos critérios estruturais de segurança",
+    "Entrega completa dos documentos técnicos",
+    "Conformidade com normas aplicáveis",
+    "Rastreabilidade dos resultados",
+    "Clareza e consistência dos relatórios"
+  ],
+
+  "responsabilidadesIsq": [
+    "Execução de modelagem e simulações",
+    "Realização de análises estruturais",
+    "Elaboração de relatórios técnicos",
+    "Garantia da qualidade técnica",
+    "Disponibilização de equipe especializada",
+    "Utilização de softwares licenciados",
+    "Cumprimento de prazos acordados",
+    "Suporte técnico durante o projeto",
+    "Revisões internas de qualidade",
+    "Confidencialidade das informações"
+  ],
+
+  "responsabilidadesCliente": [
+    "Fornecer documentação técnica",
+    "Disponibilizar dados operacionais",
+    "Validar premissas e etapas",
+    "Aprovar entregáveis intermediários",
+    "Disponibilizar equipe técnica para interface",
+    "Garantir consistência das informações",
+    "Aprovar projeto final",
+    "Fornecer acesso a dados adicionais",
+    "Definir critérios de aceitação",
+    "Comunicar alterações operacionais"
+  ],
+
+  "prazoExecucao": "30 a 45 dias",
+  "diasMobilizacao": "10 dias",
+  "prazoContrato": "30 dias",
+  "jornada": "8 horas",
+  "prazoPagamentoDias": "30 dias",
+  "validadePropostaDias": "15 dias",
+  "prazoAvaliacaoDocumentosDias": "5 dias",
+
+  "indiceReajuste": "IPCA",
+  "jurosMultas": "Multa de 5% e juros de 0,2% ao dia por atraso",
+
+  "valueTable": {
+    "columns": {
+      "item": "Item",
+      "quantity": "Quantidade",
+      "unitPrice": "Valor Unitário",
+      "total": "Total"
+    },
+    "rows": {
+      "item": "Serviço completo de engenharia de chute (DEM + FEM + detalhamento)",
+      "quantity": "1",
+      "unitPrice": "",
+      "total": ""
+    }
+  },
+
+  "measurementPlan": [
+    {
+      "stage": "Mobilização e Modelagem",
+      "percent": "30%"
+    },
+    {
+      "stage": "Simulações e Análises",
+      "percent": "40%"
+    },
+    {
+      "stage": "Entrega Final",
+      "percent": "30%"
+    }
+  ],
+
+  "sla": {
+    "descricao": "Avaliação de desempenho do serviço baseada em qualidade técnica, prazo e conformidade",
+    "aplicacao": "Após a 3ª medição",
+    "penalizacao": "Aplicável sobre o valor da medição conforme desempenho"
+  },
+
+  "ehs": {
+    "classificacao": "Baixo risco",
+    "observacao": "Atividade predominantemente de engenharia (sem execução em campo)"
+  }
+}

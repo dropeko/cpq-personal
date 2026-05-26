@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cronograma + Custos</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/cronograma.css">
+  <link rel="icon" href="assets/logo.png" type="image/png">
+</head>
+
+<body>
+  <div class="shell">
+    <!-- ===== Sidebar ===== -->
+    <div id="sidebar-container"></div>
+
+    <!-- ===== Conteúdo ===== -->
+    <main class="content">
+      <!-- ===== Cabeçalho sem linha: título + "abas" ===== -->
+      <header class="page-header" id="page-header"></header>
+
+      <!-- ===== Card principal ===== -->
+      <div class="wrap card" id="controlCard">
+        <header>
+          <h1>
+            <img class="ico ico-20" src="assets/icons/calendar.svg" alt="">
+            <span>Cronograma (tarefas x colaboradores)</span>
+          </h1>
+          <span class="sub">Cada célula representa <b>dias</b> de um colaborador naquela tarefa</span>
+          <div id="activityCounter" class="activity-counter" aria-live="polite"></div>
+        </header>
+
+        <!-- CONTROLES -->
+        <div class="controls cronogram-controls">
+          <!-- Insercao -->
+          <fieldset>
+            <legend>Insercao</legend>
+            <div class="muted">
+              Use o botao + no cabecalho para adicionar colunas e o + na ultima linha para adicionar tarefas.
+            </div>
+            <div style="margin-top:6px;display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn" id="clearCols" type="button">Limpar colunas</button>
+              <button class="btn" id="clearTasks" type="button">Limpar tarefas</button>
+            </div>
+          </fieldset>
+
+
+          <!-- Configuração de jornada e ações -->
+          <fieldset>
+            <legend>Configuração</legend>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center">
+              <label class="muted">Horas por dia</label>
+              <input id="hoursPerDay" type="number" min="1" step="1" value="8" />
+              <label class="muted">Largura da coluna tarefa (px)</label>
+              <input id="taskColWidth" type="number" min="220" max="900" step="10" value="420" />
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+              <button class="btn primary" id="genPrice" type="button">Gerar preço</button>
+              <button class="btn" id="editRatesBtn" type="button">Editar salários</button>
+              <button class="btn js-open-notes" type="button">Bloco de notas</button>
+
+              <!-- Export/Import Cotação -->
+              <button class="btn" id="exportCronograma" type="button">Exportar cronograma</button>
+              <label class="btn" for="importCronogramaFile" style="cursor:pointer">Importar cronograma</label>
+              <input id="importCronogramaFile" type="file" accept=".json,.txt,.jsonc" hidden />
+            </div>
+          </fieldset>
+        </div>
+
+        <!-- Grade -->
+        <div class="sheet">
+          <table id="schedGrid">
+            <thead>
+              <tr id="schedHdr0">
+                <th class="col-medium">TAREFA</th>
+                <th class="col-small">LOCAL</th>
+                <!-- colunas dinâmicas entram aqui -->
+              </tr>
+              <tr id="schedHdr1">
+                <th class="muted">dias por colaborador</th>
+                <th class="muted">execução</th>
+                <!-- cabeçalho secundário -->
+              </tr>
+            </thead>
+            <tbody id="schedBody"></tbody>
+          </table>
+        </div>
+
+        <div class="summary muted" style="border:none;padding:10px 12px">
+          Dica: edite a <b>Logística</b> no cabeçalho de cada função (coluna).
+        </div>
+
+        <!-- AES auxiliares -->
+        <div class="controls" style="margin-top:8px">
+          <fieldset style="grid-column: 1 / -1">
+            <legend>Ações</legend>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn" id="exportCSV" type="button">Exportar TXT</button>
+              <button class="btn" id="exportXLSX" type="button">Exportar Excel</button>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+
+      <!-- ===== Gantt (visual do cronograma) ===== -->
+      <div class="wrap card" id="ganttCard">
+        <header class="sticky-top">
+          <h2 style="margin:0">Cronograma visual (Gantt)</h2>
+          <div class="muted">Cada coluna representa 1 dia; a duração da tarefa pode ser a soma dos colaboradores ou o maior número de dias entre eles.</div>
+        </header>
+
+        <!-- Controles -->
+        <div class="controls" style="margin-top:8px">
+          <fieldset>
+            <legend>Exibição</legend>
+
+            <div class="g-toolbar">
+              <!-- grupo 1: início + regra -->
+              <div class="g-ctrls">
+                <label class="muted">Início
+                  <input type="date" id="g_baseDate">
+                </label>
+
+                <label class="muted">Duração por tarefa
+                  <select id="g_mode">
+                    <option value="max">Maior núm de dias (padrão)</option>
+                    <option value="sum">Soma dos dias</option>
+                  </select>
+                </label>
+              </div>
+
+              <!-- grupo 2: zoom clean -->
+              <div class="g-zoom range">
+                <span class="muted">Zoom</span>
+                <input type="range" id="g_zoom" min="16" max="48" step="2" value="28" aria-label="Zoom">
+                <span id="g_zoom_val" class="range-val">28px</span>
+              </div>
+
+              <!-- grupo 3: cabeçalho -->
+              <div class="g-ctrls">
+                <label class="muted">Cabeçalho
+                  <select id="g_header">
+                    <option value="day">Dia</option>
+                    <option value="week">Semana</option>
+                    <option value="month">Mês</option>
+                  </select>
+                </label>
+
+                <label class="muted" id="g_weekLen_wrap">Semana de
+                  <select id="g_weekLen">
+                    <option value="7">7 dias (com fds)</option>
+                    <option value="5">5 dias (úteis)</option>
+                  </select>
+                </label>
+              </div>
+
+              <!-- grupo 4: ao -->
+              <div class="g-actions">
+                <button class="btn" id="g_reload" type="button">Recarregar</button>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <!-- Gráfico -->
+        <div class="gantt" id="gantt">
+          <div class="timeline">
+            <div class="daygrid" id="g_scale"></div>
+          </div>
+          <div class="rows" id="g_rows"></div>
+        </div>
+      </div>
+
+      <!-- ===== Resultados ===== -->
+      <div class="wrap results" id="results"></div>
+
+      <!-- ===== Barra de Ações ===== -->
+      <div class="actions-bar" id="actions-bar"></div>
+
+      <!-- ===== Modais ===== -->
+      <!-- Modal: Logística por função (NOVO) -->
+      <div id="rowLogModal" class="modal" hidden></div>
+      <div id="logisticsWebhookModal" class="modal" hidden></div>
+      <!-- Modal: Function Search (NOVO) -->
+      <div id="functionSearchModal" class="modal" hidden></div>
+      <!-- Modal: Nova Tarefa -->
+      <div id="taskModal" class="modal" hidden></div>
+      <!-- Modal: Configurações da Função-->
+      <div id="rowSettingsModal" class="modal" hidden></div>
+      <!-- Modal: Salvar como -->
+      <div id="saveAsModal" class="modal" hidden></div>
+      <!-- Modal: Criar nova versão -->
+      <div id="newVersionModal" class="modal" hidden></div>
+      <div id="duplicateQuoteModal" class="modal" hidden></div>
+      <!-- Modal: Salários -->
+      <div id="ratesModal" class="modal" hidden data-salaries-src="data/SALARIOS.json"></div>
+      <!-- Modal: Bloco de notas -->
+      <div id="interactionNotesModal" class="modal" hidden></div>
+      <!-- Modal: Gerenciar Acessos -->
+      <div id="accessModal" class="modal" hidden></div>
+      <!-- Modal: Edição de BDI -->
+      <div id="bdiModal" class="modal" hidden></div>
+      <!-- Placeholders for Modals -->
+      <div id="generalLogisticModal-placeholder"></div>
+      <!-- ===== Modal: SecondBrain ===== -->
+      <div id="secondBrainModal" class="modal" hidden></div>
+
+    </main>
+  </div>
+
+  <!-- ===== Entrada principal (apenas UM import) ===== -->
+  <script src="./vendor/xlsx.full.min.js"></script>
+  <script type="module" src="../src/cronogram.js"></script>
+</body>
+
+</html>
+

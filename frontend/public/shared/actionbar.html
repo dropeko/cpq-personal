@@ -1,0 +1,47 @@
+<button class="btn primary" id="saveDocumentBtn" type="button" title="Salvar Cotação" data-i18n-title="shared.actions.save_document_title">
+  <img src="assets/icons/save.svg" alt="Salvar Cotação" class="action-ico" data-i18n-alt="shared.actions.save_document_title">
+</button>
+<button class="btn primary" id="saveAsDocumentBtn" type="button" title="Salvar Como" data-i18n-title="shared.actions.save_as_title">
+  <img src="assets/icons/save_as.svg" alt="Salvar Como" class="action-ico" data-i18n-alt="shared.actions.save_as_title">
+</button>
+<button class="btn primary" id="duplicateQuoteBtn" type="button" title="Duplicar cotação" data-i18n-title="shared.actions.duplicate_title">
+  <img src="assets/icons/clipboard-check.svg" alt="Duplicar cotação" class="action-ico" data-i18n-alt="shared.actions.duplicate_title">
+</button>
+<button class="btn primary" id="genPriceBtn" type="button" title="Gerar preco" data-i18n-title="shared.actions.generate_price_title" disabled>
+  <img src="assets/icons/autorenew.svg" alt="Gerar preco" class="action-ico" data-i18n-alt="shared.actions.generate_price_title">
+</button>
+
+<div class="divider"></div>
+<button class="btn" id="newVersionBtn" type="button" title="Criar nova versão" data-i18n-title="shared.actions.new_version_title">
+  <img src="assets/icons/add.svg" alt="Criar nova versão" class="action-ico" data-i18n-alt="shared.actions.new_version_title">
+</button>
+<div class="btn-group" id="versionBtnGroup">
+  <button class="btn" id="selectVersionBtn" type="button" title="Selecionar versão" data-i18n-title="shared.actions.select_version_title">V1</button>
+  <div id="versionDropdown" class="dropdown-menu"></div>
+</div>
+
+<div class=" divider"></div>
+<div class="btn-group" id="exportBtnGroup">
+  <button class="btn" id="exportBtn" type="button" title="Download" data-i18n-title="shared.actions.download_title">
+    <img src="assets/icons/download.svg" alt="Exportar" class="action-ico" data-i18n-alt="shared.actions.export">
+  </button>
+  <div id="exportDropdown" class="dropdown-menu">
+    <button class="btn primary" id="exportHistogram" type="button" data-i18n="shared.actions.export_histogram">Exportar histograma</button>
+    <button class="btn primary" id="exportHistogramPng" type="button" data-i18n="shared.actions.export_histogram_png">Exportar PNG</button>
+    <button class="btn primary" id="exportQuote" type="button" data-i18n="shared.actions.export_quote">Exportar cotação</button>
+    <button class="btn primary" id="exportJson" type="button" data-i18n="shared.actions.export_json">Exportar JSON</button>
+  </div>
+</div>
+<label class="btn" for="importDocumentInput" title="Importar" data-i18n-title="shared.actions.import_title">
+  <img src="assets/icons/upload.svg" alt="Importar" class="action-ico" data-i18n-alt="shared.actions.import_title">
+  <input type="file" id="importDocumentInput" style="display:none" />
+</label>
+
+<div class="divider"></div>
+<button class="btn" id="editRatesBtn" type="button" title="Editar salários" data-i18n-title="shared.actions.edit_salaries" disabled>
+  <img src="assets/icons/checkbook.svg" alt="Editar salários" class="action-ico" data-i18n-alt="shared.actions.edit_salaries">
+</button>
+<button class="btn icon-badge-btn js-open-notes" type="button" title="Bloco de notas" aria-label="Registro de interação" data-i18n-title="shared.actions.notes" data-i18n-aria-label="shared.actions.interaction_records">
+  <img src="assets/icons/assignment.svg" alt="Bloco de notas" class="action-ico" data-i18n-alt="shared.actions.notes">
+  <span class="count-badge badge-danger hide-zero interaction-notes-badge" aria-live="polite" hidden>0</span>
+</button>

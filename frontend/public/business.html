@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-i18n="business.page_title">Negócio - smartCPQ</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="assets/logo.png" type="image/png">
+</head>
+
+<body class="home-page">
+  <div class="shell">
+    <div id="sidebar-container"></div>
+
+    <main class="content">
+      <div class="business-page-top">
+        <nav class="doc-path" id="bizBreadcrumb" aria-label="Navegação do cliente" hidden>
+          <span class="doc-crumb" id="crumbYear" data-i18n="business.breadcrumb.year">Ano</span>
+          <span class="doc-sep">&gt;</span>
+          <a class="doc-crumb link" id="crumbClient" data-i18n="business.breadcrumb.client">Cliente</a>
+          <span class="doc-sep">&gt;</span>
+          <span class="doc-crumb current" id="crumbBusiness" data-i18n="business.breadcrumb.business">Negócio</span>
+        </nav>
+        <div class="business-top-actions">
+          <button id="businessNotesBtn" class="btn business-top-action-btn icon-badge-btn" type="button" aria-label="Registros de interação" title="Registros de interação" data-i18n-aria-label="business.notes.title" data-i18n-title="business.notes.title">
+            <img class="ico ico-16" src="assets/icons/assignment.svg" alt="">
+            <span data-i18n="business.notes.title">Registros de interação</span>
+            <span id="businessInteractionBadge" class="count-badge badge-danger hide-zero" aria-live="polite" hidden>0</span>
+          </button>
+          <button id="duplicateToOperationBtn" class="btn business-top-action-btn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M16 1H4a2 2 0 0 0-2 2v12h2V3h12V1z"></path>
+              <path d="M20 5H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h12v14z"></path>
+              <path d="m13 10-1.41 1.41L13.17 13H10v2h3.17l-1.58 1.59L13 18l4-4-4-4z"></path>
+            </svg>
+            <span data-role="label" data-i18n="business.duplicate_to_operation_btn">Duplicar para operações</span>
+          </button>
+          <button id="editBusinessBtn" class="btn business-top-action-btn icon-only is-right" type="button" aria-label="Editar negócio" title="Editar negócio" data-i18n-aria-label="business.edit_business" data-i18n-title="business.edit_business">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M4 17.25V20h2.75L17.81 8.94l-2.75-2.75L4 17.25z"></path>
+              <path d="M20.71 7.04a1.003 1.003 0 0 0 0-1.42l-2.34-2.34a1.003 1.003 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <section class="wrap card business-hero">
+        <div class="hero-grid">
+          <div class="hero-left">
+            <div class="meta-grid">
+              <div class="meta-card business-main-card">
+                <div class="business-main-title">
+                  <h1 id="businessName" data-i18n="business.loading_name">Carregando nome do negócio...</h1>
+                </div>
+                <div class="business-main-meta">
+                  <div class="business-main-col">
+                    <div class="business-client-row">
+                      <a id="viewClientBusinesses" class="sb-client-btn is-link business-client-btn" href="#" aria-disabled="true">
+                        <span class="sb-tree-arrow" aria-hidden="true">&rsaquo;</span>
+                        <span class="sb-tree-label" id="businessClient">...</span>
+                      </a>
+                      <div class="business-owner-controls">
+                        <select id="businessOwnerSelect" class="business-owner-select" aria-label="Responsável comercial do negócio">
+                          <option value="">Responsável comercial</option>
+                        </select>
+                      </div>
+                      <span class="business-total-badge" title="Valor total do negócio">
+                        <span class="business-total-badge-label">Total</span>
+                        <span class="business-total-badge-values">
+                          <strong id="businessTotalValue">R$ 0,00</strong>
+                          <span id="businessTotalMargin" class="business-total-badge-meta">Margem final: -</span>
+                        </span>
+                        <button id="openAccountMatrixBtn" class="btn icon-btn business-total-matrix-btn" type="button" aria-label="Planejamento de custo">
+                          <span class="icon-lines" aria-hidden="true"></span>
+                          <span class="icon-alert" aria-hidden="true"></span>
+                        </button>
+                      </span>
+                      <div id="businessTeamControls" class="business-team-controls">
+                        <select id="businessTeamSelect" class="business-team-select" aria-label="Equipe do negócio">
+                          <option value="Analistas comerciais">Analistas comerciais</option>
+                          <option value="Adm comercial">Adm comercial</option>
+                          <option value="Analistas Engenharia">Analistas Engenharia</option>
+                          <option value="Adm Engenharia">Adm Engenharia</option>
+                          <option value="Analistas Operacoes">Analistas Operações</option>
+                          <option value="Adm Operacoes">Adm Operações</option>
+                          <option value="Geral">Geral</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="business-main-date">
+                      <p class="label" data-i18n="business.date">Data</p>
+                      <p class="value" id="businessDate">...</p>
+                    </div>
+                  </div>
+                  <div class="business-main-briefing">
+                    <p class="label" data-i18n="business.project_briefing">Briefing do projeto</p>
+                    <p class="value pre-wrap" id="businessBriefing" data-i18n="business.loading_briefing">Carregando briefing do projeto...</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="meta-row-inline" hidden>
+              <div class="meta-card wide">
+                <p class="label" data-i18n="business.description">Descrição</p>
+                <p class="value" id="businessDescription" data-i18n="business.loading_description">Carregando descrição do negócio...</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <div class="hero-right-metrics">
+              <div class="meta-card crosschecking-opportunity-card" id="businessCrosscheckingCard">
+                <div class="crosschecking-opportunity-head">
+                  <p class="label">Crosschecking da oportunidade</p>
+                  <div class="crosschecking-opportunity-actions">
+                    <button id="openCrosscheckingBtn" class="btn icon-btn crosschecking-open-btn" type="button" aria-label="Crosschecking" title="Crosschecking">
+                      <img class="ico ico-16" src="assets/icons/clipboard-check.svg" alt="" aria-hidden="true">
+                      <span id="crosscheckingIncompleteBadge" class="crosschecking-incomplete-badge" aria-hidden="true" hidden>!</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="crosschecking-opportunity-body">
+                  <p class="muted-s" id="businessTotalHint" data-i18n="business.total_hint">Somatorio das formacoes de preco.</p>
+                  <div class="crosschecking-opportunity-steps">
+                    <div class="crosschecking-opportunity-row">
+                      <span class="key">MD</span>
+                      <strong class="value cross-step-status is-x" id="businessCrossStepMd">x</strong>
+                    </div>
+                    <div class="crosschecking-opportunity-row">
+                      <span class="key">Leitura segmentada</span>
+                      <strong class="value cross-step-status is-x" id="businessCrossStepMdSegmented">x</strong>
+                    </div>
+                    <div class="crosschecking-opportunity-row">
+                      <span class="key">Formacao de preco</span>
+                      <strong class="value cross-step-status is-x" id="businessCrossStepPricing">x</strong>
+                    </div>
+                    <div class="crosschecking-opportunity-row">
+                      <span class="key">Proposta Tecnica/comercial</span>
+                      <strong class="value cross-step-status is-x" id="businessCrossStepProposal">x</strong>
+                    </div>
+                    <div class="crosschecking-opportunity-row">
+                      <span class="key">Contrato</span>
+                      <strong class="value cross-step-status is-x" id="businessCrossStepContract">x</strong>
+                    </div>
+                  </div>
+                  <p class="muted-s" id="businessCrosscheckingProgress">0/5 etapas executadas.</p>
+                </div>
+              </div>
+              <div class="meta-card sharepoint-card" id="businessSharePointCard">
+                <div class="sharepoint-card-head">
+                  <p class="label">SharePoint</p>
+                  <div class="sharepoint-head-actions">
+                    <button class="sharepoint-open-link-btn" id="toggleSharePointPanelBtn" type="button" aria-label="Colapsar painel SharePoint" title="Colapsar painel SharePoint">
+                      <span aria-hidden="true">-</span>
+                    </button>
+                    <button class="sharepoint-open-link-btn" id="businessSharePointOpenFolderLinkBtn" type="button" aria-label="Abrir pasta no SharePoint" title="Abrir pasta no SharePoint">
+                      <img class="ico ico-16" src="assets/icons/export.svg" alt="" aria-hidden="true">
+                    </button>
+                    <label class="sharepoint-upload-btn" aria-label="Upload" title="Upload">
+                      <input id="businessSharePointFileInput" type="file" multiple>
+                      <img class="ico ico-16" src="assets/icons/upload.svg" alt="" aria-hidden="true">
+                    </label>
+                  </div>
+                </div>
+                <div class="sharepoint-area-tabs" id="businessSharePointAreaTabs" role="tablist" aria-label="Área de arquivos">
+                  <button class="sharepoint-area-tab is-active" type="button" data-area="comercial">Comercial</button>
+                  <button class="sharepoint-area-tab" type="button" data-area="operacoes">Operações</button>
+                </div>
+                <div class="sharepoint-tabs" id="businessSharePointTabs" role="tablist" aria-label="Abas de arquivos">
+                  <button class="sharepoint-tab is-active" type="button" data-area="comercial" data-tab="comercial-entradas">Entradas</button>
+                  <button class="sharepoint-tab" type="button" data-area="comercial" data-tab="comercial-saidas">Saídas</button>
+                  <button class="sharepoint-tab" type="button" data-area="operacoes" data-tab="operacoes-entradas" hidden>Entradas</button>
+                  <button class="sharepoint-tab" type="button" data-area="operacoes" data-tab="operacoes-saidas" hidden>Saídas</button>
+                </div>
+                <div class="sharepoint-folder-row">
+                  <div class="sharepoint-folder-path" id="businessSharePointFolderPath" aria-label="Caminho atual da pasta"></div>
+                  <div class="sharepoint-folder-actions">
+                    <button class="sharepoint-icon-btn danger" id="businessSharePointDeleteBtn" type="button" aria-label="Excluir selecionados" title="Excluir selecionados">
+                      <img class="ico ico-14" src="assets/icons/delete.svg" alt="" aria-hidden="true">
+                    </button>
+                    <button class="sharepoint-icon-btn folder-plus" id="businessSharePointNewFolderBtn" type="button" aria-label="Nova pasta" title="Nova pasta">
+                      <span class="folder-plus-icon" aria-hidden="true">
+                        <img src="assets/folder-2x3.svg" alt="">
+                        <span class="plus-mark">+</span>
+                      </span>
+                    </button>
+                  </div>
+                </div>
+                <div id="businessSharePointDrop" class="sharepoint-drop">Arraste arquivos aqui</div>
+                <ul id="businessSharePointFiles" class="sharepoint-file-list">
+                  <li class="sharepoint-file-empty">Carregando arquivos...</li>
+                </ul>
+              </div>
+            </div>
+            <div class="ploomes-wrap">
+              <div class="stat-card ploomes-card">
+                <div class="ploomes-card-head">
+	                  <p class="label" data-i18n="business.ploomes">Ploomes</p>
+                    <div class="ploomes-head-actions">
+                      <button id="togglePloomesPanelBtn" class="btn sm ploomes-collapse-btn" type="button" aria-label="Colapsar painel Ploomes" title="Colapsar painel Ploomes">-</button>
+	                  <a id="ploomesLinkBtn" class="btn ploomes-link" href="#" target="_blank" rel="noopener" aria-disabled="true" data-i18n="business.go_to_ploomes">Ir para o Ploomes</a>
+                    </div>
+                </div>
+                <div class="ploomes-grid">
+                  <div class="ploomes-item">
+                  <p class="label" data-i18n="business.ploomes_id">Ploomes ID</p>
+                    <p class="value" id="businessPloomesId">...</p>
+                  </div>
+                  <div class="ploomes-item">
+                  <p class="label" data-i18n="business.stage">Estágio</p>
+                    <p class="value" id="businessPloomesStage">...</p>
+                  </div>
+                  <div class="ploomes-item">
+                  <p class="label" data-i18n="business.status">Status</p>
+                    <p class="value" id="businessPloomesStatus">...</p>
+                  </div>
+                </div>
+                <p class="muted-s" data-i18n="business.crm_summary">Resumo do pipeline e status do CRM.</p>
+              </div>
+            </div>
+            <div id="heroCollapsedRails" class="hero-collapsed-rails" hidden>
+              <button id="expandSharePointPanelRail" class="hero-collapsed-rail sharepoint-collapsed-rail" type="button" hidden aria-label="Expandir painel SharePoint" title="Expandir painel SharePoint">
+                SharePoint
+              </button>
+              <button id="expandPloomesPanelRail" class="hero-collapsed-rail ploomes-collapsed-rail" type="button" hidden aria-label="Expandir painel Ploomes" title="Expandir painel Ploomes">
+                Ploomes
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap card quote-panel business-quotes">
+
+        <div class="quotes-header">
+          <div>
+            <h3 data-i18n="business.proposals_of_business">Propostas deste negócio</h3>
+            <p class="muted" style="margin:4px 0 0;" data-i18n="business.filter_by_date_scope">Filtre por data ou escopo</p>
+          </div>
+          <div class="quotes-actions">
+            <button id="homeCreateBtn" data-open-wizard class="btn primary" type="button" data-i18n="business.new_proposal_btn">Nova proposta</button>
+            <button id="openOrganogramBtn" class="btn organogram-trigger-btn" type="button">
+              <span data-role="label" data-i18n="business.organogram_btn">Organogramas</span>
+              <span id="organogramCountBadge" class="count-badge hide-zero" aria-live="polite" hidden>0</span>
+            </button>
+            <button id="exportQqpBtn" class="btn qqp-export-btn" type="button" data-i18n="business.export_qqp_btn">Exportar QQP</button>
+          </div>
+        </div>
+
+        <div class="filters-row filters-elevated">
+          <label><span data-i18n="business.filter_from">De</span>
+            <input type="date" id="filterStartDate">
+          </label>
+          <label><span data-i18n="business.filter_to">Até</span>
+            <input type="date" id="filterEndDate">
+          </label>
+          <label><span data-i18n="business.filter_scope">Escopo</span>
+            <select id="filterOwnerScope">
+              <option value="all" data-i18n="business.scope_all">Todas</option>
+              <option value="mine" data-i18n="business.scope_mine">Minhas propostas</option>
+            </select>
+          </label>
+          <div class="mini-card inline">
+            <div class="label" data-i18n="business.found">Encontradas</div>
+            <div class="value" data-proposal-count>0</div>
+          </div>
+        </div>
+
+        <div class="business-table-wrap">
+          <table class="business-table quotes-table" aria-label="Tabela de propostas" data-i18n-aria-label="business.table.aria">
+            <thead>
+              <tr>
+                <th class="cell-icon" data-i18n="business.table.type">Tipo</th>
+                <th data-i18n="business.table.title">T&iacute;tulo</th>
+                <th class="cell-center" data-i18n="business.table.versions">Vers&otilde;es</th>
+                <th data-i18n="business.table.created_at">Criada em</th>
+                <th data-i18n="business.table.updated_at">Atualizada</th>
+                <th class="cell-value" data-i18n="business.table.total">Total</th>
+                <th data-i18n="business.table.consolidated">Consolidado</th>
+                <th data-i18n="business.table.pricing_model">Modelo de preco</th>
+                <th data-i18n="business.table.margin">Margem</th>
+                <th class="cell-center" data-i18n="business.table.include_price">Contabiliza preco</th>
+                <th class="cell-center" data-i18n="business.table.actions">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="recentQuotesList">
+              <tr class="empty-row">
+                <td colspan="11" data-i18n="business.loading_latest_quotes">Carregando últimas cotações...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="createWizard" class="wizard-modal wizard-hide" role="dialog" aria-modal="true">
+    <div class="wizard-panel">
+      <div class="wizard-header">
+        <h3 id="wizardTitle" data-i18n="business.wizard.title">O que você deseja criar?</h3>
+        <p id="wizardSubtitle" data-i18n="business.wizard.subtitle">Selecione o tipo de documento para começar.</p>
+      </div>
+
+      <div id="wizardStepSelect" class="wizard-step">
+        <div class="wizard-options">
+          <div class="wizard-option" data-type="histogram">
+            <div>
+              <span data-i18n="business.wizard.types.histogram.title">Histograma</span><br />
+              <small data-i18n="business.wizard.types.histogram.desc">Planilha de custos e vers&otilde;es.</small>
+            </div>
+            <img src="assets/icons/histogram.svg" alt="" class="ico ico-20">
+          </div>
+          <div class="wizard-option" data-type="cronogram">
+            <div>
+              <span data-i18n="business.wizard.types.cronogram.title">Cronograma</span><br />
+              <small data-i18n="business.wizard.types.cronogram.desc">Planejamento de entregas.</small>
+            </div>
+            <img src="assets/icons/calendar.svg" alt="" class="ico ico-20">
+          </div>
+          <div class="wizard-option" data-type="tecproposal">
+            <div>
+              <span data-i18n="business.wizard.types.tecproposal.title">Proposta t&eacute;cnica</span><br />
+              <small data-i18n="business.wizard.types.tecproposal.desc">Documento narrativo.</small>
+            </div>
+            <img src="assets/icons/sparkle.svg" alt="" class="ico ico-20">
+          </div>
+          <div class="wizard-option" data-type="qqpsimplificada">
+            <div>
+              <span data-i18n="business.wizard.types.qqp.title">QQP simplificada</span><br />
+              <small data-i18n="business.wizard.types.qqp.desc">Precifica&ccedil;&atilde;o r&aacute;pida em tabela.</small>
+            </div>
+            <img src="assets/icons/cash.svg" alt="" class="ico ico-20">
+          </div>
+          
+          <div class="wizard-option" data-type="ciclofinanceiro">
+            <div>
+              <span data-i18n="business.wizard.types.ciclofinanceiro.title">Ciclo financeiro</span><br />
+              <small data-i18n="business.wizard.types.ciclofinanceiro.desc">Fluxo diario, resumo e simulacao Price.</small>
+            </div>
+            <img src="assets/icons/coins.svg" alt="" class="ico ico-20">
+          </div>
+        </div>
+      </div>
+
+      <div id="wizardStepDetails" class="wizard-step wizard-hide">
+        <div class="wizard-fields">
+          <label><span data-i18n="business.wizard.selected_type">Tipo selecionado</span> <input id="wizardTypePreview" type="text" disabled /></label>
+          <!-- <label>Número do documento <input id="wizardNumber" type="text" placeholder="Ex: 2025-001" /></label> -->
+          <label><span data-i18n="business.wizard.title_label">Título</span> <input id="wizardTitleInput" type="text" placeholder="Nome do documento" data-i18n-placeholder="business.wizard.title_placeholder" /></label>
+          <label><span data-i18n="business.wizard.description_label">Descrição do documento (Opcional)</span>
+            <textarea id="wizardDescription" rows="3" placeholder="Breve descrição" data-i18n-placeholder="business.wizard.description_placeholder"></textarea>
+          </label>
+        </div>
+      </div>
+
+      <div class="wizard-footer">
+        <div class="wizard-dots">
+          <span class="wizard-dot" id="dotStep1"></span>
+          <span class="wizard-dot" id="dotStep2"></span>
+        </div>
+        <div class="wizard-actions">
+          <button class="btn ghost" type="button" id="wizardBackBtn" data-i18n="business.wizard.back_btn">Voltar</button>
+          <button class="btn" type="button" id="wizardNextBtn" data-i18n="business.wizard.next_btn">Avan&ccedil;ar</button>
+          <button class="btn primary wizard-hide" type="button" id="wizardCreateBtn" data-i18n="business.wizard.create_btn">Criar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="organogramModal" class="modal" hidden>
+    <div class="panel organogram-panel" role="dialog" aria-modal="true" aria-labelledby="organogramModalTitle">
+      <header>
+        <h3 id="organogramModalTitle" data-i18n="business.organogram.title">Organogramas</h3>
+        <button class="btn sm" id="organogramCloseBtn" type="button" aria-label="Fechar" data-i18n="business.close">Fechar</button>
+      </header>
+      <div class="content organogram-content">
+        <div class="organogram-toolbar">
+          <label>
+            <span data-i18n="business.organogram.selector_label">Organograma</span>
+            <select id="organogramSelect"></select>
+          </label>
+          <button id="organogramNewBtn" class="btn sm" type="button" data-i18n="business.organogram.new_btn">Novo</button>
+          <label>
+            <span data-i18n="business.organogram.name_label">Nome</span>
+            <input id="organogramNameInput" type="text" maxlength="120" placeholder="Ex: Estrutura comercial">
+          </label>
+          <label>
+            <span data-i18n="business.organogram.levels_label">Quantidade de niveis</span>
+            <input id="organogramLevelsInput" type="number" min="1" max="12" step="1" value="1">
+          </label>
+        </div>
+        <div class="organogram-layout">
+          <aside class="organogram-sidebar">
+            <p class="organogram-sidebar-title" data-i18n="business.organogram.level_rows_title">Configuracao dos niveis</p>
+            <div id="organogramLevelRows" class="organogram-level-rows"></div>
+            <div class="organogram-import">
+              <label for="organogramHistogramSelect" data-i18n="business.organogram.import_label">Importar de histograma</label>
+              <select id="organogramHistogramSelect"></select>
+              <button id="organogramImportBtn" class="btn sm" type="button" data-i18n="business.organogram.import_btn">Importar funcoes</button>
+              <p id="organogramImportStatus" class="muted-s" data-i18n="business.organogram.import_hint">Importa os titulos das funcoes cadastradas no histograma.</p>
+            </div>
+          </aside>
+          <section class="organogram-stage-wrap">
+            <div class="organogram-stage-toolbar">
+              <div class="organogram-zoom-controls" role="group" aria-label="Controle de zoom do organograma">
+                <button id="organogramZoomOutBtn" class="btn sm" type="button" aria-label="Reduzir zoom">-</button>
+                <span id="organogramZoomLabel" class="organogram-zoom-label" aria-live="polite">100%</span>
+                <button id="organogramZoomInBtn" class="btn sm" type="button" aria-label="Aumentar zoom">+</button>
+              </div>
+              <button id="organogramExportPngToolbarBtn" class="btn sm" type="button" data-i18n="business.organogram.export_png_btn">Exportar PNG</button>
+            </div>
+            <div id="organogramStage" class="organogram-stage">
+              <svg id="organogramLines" class="organogram-lines" aria-hidden="true"></svg>
+              <div id="organogramCanvas" class="organogram-canvas"></div>
+            </div>
+          </section>
+        </div>
+      </div>
+      <footer>
+        <span class="muted" id="organogramSummary">-</span>
+        <div class="organogram-footer-actions">
+          <button class="btn" id="organogramCloseFooterBtn" type="button" data-i18n="business.close">Fechar</button>
+          <button class="btn" id="organogramExportPngBtn" type="button" data-i18n="business.organogram.export_png_btn">Exportar PNG</button>
+          <button class="btn primary" id="organogramSaveBtn" type="button" data-i18n="business.save">Salvar</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div id="accountMatrixModal" class="modal" hidden>
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="accountMatrixTitle">
+      <header>
+        <h3 id="accountMatrixTitle" style="margin:0">
+          <img class="ico ico-18" src="assets/icons/clipboard-check.svg" alt="">
+          <span>Previsão de custos por conta controle</span>
+        </h3>
+        <div class="account-matrix-header-actions">
+          <button class="btn sm" id="accountMatrixExportPdf" type="button" data-i18n="business.account_matrix.export_pdf">Exportar PDF</button>
+          <button class="btn sm" id="accountMatrixSaveState" type="button" data-i18n="business.account_matrix.save_state">Salvar state</button>
+          <button class="btn sm" id="accountMatrixExport" type="button" data-i18n="business.account_matrix.export_excel">Exportar Excel</button>
+          <button class="btn sm" id="accountMatrixClose" type="button" aria-label="Fechar" data-i18n="business.close">Fechar</button>
+        </div>
+      </header>
+      <div class="content">
+        <div class="account-matrix-controls">
+          <label>
+            <span data-i18n="business.account_matrix.start_month">M&ecirc;s de in&iacute;cio</span>
+            <select id="accountMatrixStartMonth">
+              <option value="" data-i18n="business.select">Selecione</option>
+              <option value="1">Jan</option>
+              <option value="2">Fev</option>
+              <option value="3">Mar</option>
+              <option value="4">Abr</option>
+              <option value="5">Mai</option>
+              <option value="6">Jun</option>
+              <option value="7">Jul</option>
+              <option value="8">Ago</option>
+              <option value="9">Set</option>
+              <option value="10">Out</option>
+              <option value="11">Nov</option>
+              <option value="12">Dez</option>
+            </select>
+          </label>
+          <label>
+            <span data-i18n="business.account_matrix.duration_months">Duração (meses)</span>
+            <input id="accountMatrixDuration" type="number" min="1" max="60" step="1" value="">
+          </label>
+          <label class="toggle">
+            <input id="accountMatrixManualToggle" type="checkbox">
+            <span class="toggle-track" aria-hidden="true"></span>
+            <span class="toggle-text" data-i18n="business.account_matrix.manual_edit">Edição manual</span>
+          </label>
+          <button class="btn sm" id="accountMatrixAutoFill" type="button" data-i18n="business.account_matrix.auto_fill">Preenchimento automático</button>
+        </div>
+        <div id="accountMatrixLoading" class="muted" hidden data-i18n="business.account_matrix.loading">Carregando contas controle...</div>
+        <div class="account-matrix-table-wrap">
+          <table class="account-matrix-table" id="accountMatrixTable">
+            <thead>
+              <tr id="accountMatrixHeaderRow">
+                <th data-i18n="business.account_matrix.control_account">Conta controle</th>
+              </tr>
+            </thead>
+            <tbody id="accountMatrixBody"></tbody>
+            <tfoot>
+              <tr id="accountMatrixMonthTotalRow"></tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+      <footer>
+        <div class="account-matrix-footer-meta">
+          <div class="muted" data-i18n="business.account_matrix.footer_hint">Use o preenchimento automático para distribuir valores por mês.</div>
+          <div class="account-matrix-footer-totals">
+            <div class="account-matrix-footer-total">
+              <span data-i18n="business.account_matrix.grand_total">Total geral</span>
+              <strong id="accountMatrixGrandTotal">R$ 0,00</strong>
+            </div>
+            <div class="account-matrix-footer-total">
+              <span data-i18n="business.account_matrix.filled_total">Total preenchido</span>
+              <strong id="accountMatrixFilledTotal">R$ 0,00</strong>
+            </div>
+          </div>
+        </div>
+        <button class="btn" id="accountMatrixCloseFooter" type="button" data-i18n="business.close">Fechar</button>
+      </footer>
+    </div>
+  </div>
+  <div id="crosscheckingModal" class="modal" hidden>
+    <div class="panel crosschecking-panel" role="dialog" aria-modal="true" aria-labelledby="crosscheckingTitle">
+      <header>
+        <h3 id="crosscheckingTitle">Crosschecking</h3>
+        <button class="btn sm" id="crosscheckingCloseBtn" type="button" aria-label="Fechar">Fechar</button>
+      </header>
+      <div class="content crosschecking-content">
+        <div class="crosschecking-intro">
+          <p class="muted" id="crosscheckingSubtitle">Valide os pontos tecnicos e comerciais antes de exportar.</p>
+        </div>
+        <form id="crosscheckingForm" class="crosschecking-form"></form>
+      </div>
+      <footer>
+        <span class="muted" id="crosscheckingSaveStatus">Preencha os campos para salvar automaticamente.</span>
+        <div class="crosschecking-footer-actions">
+          <button class="btn" id="crosscheckingCloseFooterBtn" type="button">Fechar</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+  <div id="businessNotesModal" class="modal" hidden>
+    <div class="panel interaction-notes-panel" role="dialog" aria-modal="true" aria-labelledby="businessNotesTitle">
+      <header>
+        <h3 id="businessNotesTitle" data-i18n="business.notes.title">Registros de interação</h3>
+        <button class="btn sm" id="businessNotesClose" type="button" aria-label="Fechar" data-i18n="business.close">Fechar</button>
+      </header>
+      <div class="content">
+        <section id="businessNotesPaneInteractions" class="interaction-notes">
+          <label class="li-box-title" for="businessInteractionFeed" data-i18n="business.notes.records">Registros de interação</label>
+          <div id="businessInteractionFeed" class="interaction-notes-feed" aria-live="polite"></div>
+
+          <label class="li-box-title" for="businessInteractionInput" data-i18n="business.notes.new_record">Novo registro</label>
+          <textarea id="businessInteractionInput" rows="3" placeholder="Digite um registro de interação..." data-i18n-placeholder="business.notes.input_placeholder"></textarea>
+          <div id="businessInteractionAttachments" class="interaction-notes-attachments" hidden></div>
+          <div id="businessInteractionUploadStatus" class="interaction-notes-upload-status muted" aria-live="polite" hidden></div>
+          <div class="interaction-notes-actions">
+            <span class="muted" data-i18n="business.notes.tip">Dica: use Ctrl+Enter para adicionar. Cole imagem com Ctrl+V.</span>
+            <label class="cb" for="businessInteractionLessonToggle">
+              <input id="businessInteractionLessonToggle" type="checkbox">
+              <span data-i18n="business.notes.mark_lesson">Marcar como lição aprendida</span>
+            </label>
+            <button class="btn icon mic-btn" id="businessInteractionMicBtn" type="button" title="Transcrever audio" data-i18n-title="business.notes.transcribe_audio">
+              <img src="assets/icons/mic.svg" alt="" class="ico ico-16">
+            </button>
+            <button class="btn primary" id="businessInteractionAdd" type="button" data-i18n="business.notes.add_record">Adicionar registro</button>
+          </div>
+      </section>
+      </div>
+      <footer>
+        <span class="muted" id="businessNotesCount" data-i18n="business.notes.count_zero">0 registros</span>
+        <button class="btn" id="businessNotesCloseFooter" type="button" data-i18n="business.close">Fechar</button>
+      </footer>
+    </div>
+  </div>
+
+  <script src="./vendor/xlsx.full.min.js"></script>
+  <script type="module" src="../src/business.js"></script>
+</body>
+
+</html>

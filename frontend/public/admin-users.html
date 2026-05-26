@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin - Gestão de Usuários e Permissões</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-page" data-admin-page="users">
+  <div class="shell">
+    <div id="sidebar-container"></div>
+
+    <main class="content" id="adminContent" hidden>
+      <section class="wrap card admin-hero">
+        <div class="admin-hero__grid">
+          <div>
+            <span class="eyebrow-pill">smartCPQ · Admin</span>
+            <p class="muted" style="margin:6px 0 2px; font-weight:700; letter-spacing:0.01em;">Olá, <span id="homeUsername">usuário</span></p>
+            <h1>Gestão de Usuários e Permissões</h1>
+            <p class="dashboard-subline">Controle visualização, edição e acesso por equipe e por usuário.</p>
+            <div class="hero-actions">
+              <a class="btn ghost" href="/public/admin.html">Voltar para seções</a>
+            </div>
+          </div>
+          <div class="home-hero__panel">
+            <p class="panel-title">Resumo</p>
+            <div class="mini-card">
+              <div class="label">Usuários carregados</div>
+              <div class="value" id="userCount">-</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap card">
+        <div class="admin-form-header">
+          <div>
+            <h2>Permissões de equipe</h2>
+            <p class="muted" style="margin:0;">Padrões usados quando o usuário herda permissão da equipe.</p>
+          </div>
+          <span class="admin-status" id="teamPolicyStatus"></span>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Equipe</th>
+                <th>Visualização - Negócios</th>
+                <th>Edição - Negócios</th>
+                <th>Visualização - Contratos</th>
+                <th>Edição - Contratos</th>
+                <th>Acesso a páginas</th>
+                <th>Ações</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="teamPolicyTableBody">
+              <tr>
+                <td colspan="8" class="muted">Carregando permissões de equipe...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="wrap card">
+        <div class="admin-form-header">
+          <div>
+            <h2>Usuários</h2>
+            <p class="muted" style="margin:0;">Gerencie usuários e permissões.</p>
+          </div>
+          <button class="btn primary" type="button" id="openCreateUserModalBtn">Novo usuário</button>
+        </div>
+        <div class="filters-row">
+          <label>Buscar usuário
+            <input type="search" id="userSearch" placeholder="Nome ou e-mail">
+          </label>
+          <div class="mini-card">
+            <div class="label">Listados</div>
+            <div class="value" id="userCountInline">-</div>
+          </div>
+        </div>
+        <p class="muted" style="margin:10px 0 0;">Senhas não podem ser visualizadas. Use "Definir senha" para redefinir.</p>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Usuário</th>
+                <th>Email</th>
+                <th>Telefones</th>
+                <th>Equipe</th>
+                <th>Visualização - Negócios</th>
+                <th>Edição - Negócios</th>
+                <th>Visualização - Contratos</th>
+                <th>Edição - Contratos</th>
+                <th>Acesso a páginas</th>
+                <th>Nova senha</th>
+                <th>Ações</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="userTableBody">
+              <tr>
+                <td colspan="12" class="muted">Carregando usuários...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="wrap card">
+        <div class="admin-form-header">
+          <div>
+            <h2>Dashboard de uso dos usuarios</h2>
+            <p class="muted" style="margin:0;">Visao consolidada de atividade por pagina.</p>
+          </div>
+          <div class="hero-actions" style="gap:8px;">
+            <button class="btn" type="button" id="openActivityChartsModalBtn">Ver graficos</button>
+            <button class="btn" type="button" id="openActivityLogModalBtn">Ver logs</button>
+            <button class="btn primary" type="button" id="activityReportRefreshBtn">Atualizar</button>
+          </div>
+        </div>
+        <span class="admin-status" id="activityReportStatus"></span>
+
+        <div class="filters-row" style="margin-top:10px;">
+          <div class="mini-card">
+            <div class="label">Usuarios com atividade</div>
+            <div class="value" id="activityReportUsersCount">-</div>
+          </div>
+          <div class="mini-card">
+            <div class="label">Paginas rastreadas</div>
+            <div class="value" id="activityReportPagesCount">-</div>
+          </div>
+          <div class="mini-card">
+            <div class="label">Tela aberta (total)</div>
+            <div class="value" id="activityReportTotalOpen">-</div>
+          </div>
+          <div class="mini-card">
+            <div class="label">Mouse ativo (total)</div>
+            <div class="value" id="activityReportTotalActive">-</div>
+          </div>
+        </div>
+        <p class="muted" style="margin:8px 0 0;">Gerado em: <span id="activityReportGeneratedAt">-</span></p>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Pagina</th>
+                <th>Usuarios</th>
+                <th>Tela aberta</th>
+                <th>Mouse ativo</th>
+              </tr>
+            </thead>
+            <tbody id="activityReportTableBody">
+              <tr>
+                <td colspan="4" class="muted">Carregando relatorio...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="admin-modal" id="createUserModal" aria-hidden="true">
+    <div class="admin-modal__dialog admin-modal__dialog--wide" role="dialog" aria-modal="true" aria-labelledby="createUserModalTitle">
+      <div class="admin-modal__header">
+        <h3 id="createUserModalTitle">Novo usuário</h3>
+        <button type="button" class="btn" id="createUserModalCloseBtn">Fechar</button>
+      </div>
+      <span class="admin-status" id="createUserStatus"></span>
+      <form class="admin-form-grid" id="createUserForm" autocomplete="off">
+        <label>Nome
+          <input type="text" id="newUserFirstName" required>
+        </label>
+        <label>Sobrenome
+          <input type="text" id="newUserLastName" required>
+        </label>
+        <label>E-mail
+          <input type="email" id="newUserEmail" required>
+        </label>
+        <label>Telefones
+          <textarea id="newUserPhones" class="admin-input" rows="3" placeholder="Um telefone por linha"></textarea>
+        </label>
+        <label>Senha
+          <input type="password" id="newUserPassword" required autocomplete="new-password">
+        </label>
+        <label>Equipe
+          <select id="newUserTeam">
+            <option value="Analistas comerciais">Analistas comerciais</option>
+            <option value="Adm comercial">Adm comercial</option>
+            <option value="Analistas Engenharia">Analistas Engenharia</option>
+            <option value="Adm Engenharia">Adm Engenharia</option>
+            <option value="Analistas Operacoes">Analistas Operações</option>
+            <option value="Adm Operacoes">Adm Operações</option>
+            <option value="Adm">Adm</option>
+            <option value="Adm master">Adm master</option>
+          </select>
+        </label>
+        <label>Visualização de negócios
+          <select id="newUserPermission">
+            <option value="__inherit__">Herdar da equipe</option>
+            <option value="Apenas seus negocios">Apenas seus negócios</option>
+            <option value="Apenas negocios da sua equipe">Apenas negócios da sua equipe</option>
+            <option value="Todos os negocios">Todos os negócios</option>
+          </select>
+        </label>
+        <label>Edição de negócios
+          <select id="newUserEditPermission">
+            <option value="__inherit__">Herdar da equipe</option>
+            <option value="Apenas seus negocios">Apenas seus negócios</option>
+            <option value="Apenas negocios da sua equipe">Apenas negócios da sua equipe</option>
+            <option value="Todos os negocios">Todos os negócios</option>
+          </select>
+        </label>
+        <label>Visualização de contratos
+          <select id="newUserContractPermission">
+            <option value="__inherit__">Herdar da equipe</option>
+            <option value="Apenas seus contratos">Apenas seus contratos</option>
+            <option value="Apenas contratos da sua equipe">Apenas contratos da sua equipe</option>
+            <option value="Todos os contratos">Todos os contratos</option>
+          </select>
+        </label>
+        <label>Edição de contratos
+          <select id="newUserContractEditPermission">
+            <option value="__inherit__">Herdar da equipe</option>
+            <option value="Apenas seus contratos">Apenas seus contratos</option>
+            <option value="Apenas contratos da sua equipe">Apenas contratos da sua equipe</option>
+            <option value="Todos os contratos">Todos os contratos</option>
+          </select>
+        </label>
+        <fieldset class="full create-page-access">
+          <legend>Acesso a páginas</legend>
+          <label class="create-page-access__inherit">
+            <input type="checkbox" id="newUserInheritPageAccess" checked>
+            Herdar da equipe
+          </label>
+          <div class="create-page-access__options">
+            <label class="create-page-access__option">
+              <input type="checkbox" name="newUserPageAccess" value="dashboard">
+              Dashboard
+            </label>
+            <label class="create-page-access__option">
+              <input type="checkbox" name="newUserPageAccess" value="allBusinesses">
+              Todos os negócios
+            </label>
+            <label class="create-page-access__option">
+              <input type="checkbox" name="newUserPageAccess" value="operations">
+              Operações
+            </label>
+            <label class="create-page-access__option">
+              <input type="checkbox" name="newUserPageAccess" value="lessonsLearned">
+              Lições aprendidas
+            </label>
+            <label class="create-page-access__option">
+              <input type="checkbox" name="newUserPageAccess" value="onlineRepository">
+              Repositório online
+            </label>
+          </div>
+        </fieldset>
+        <div class="full admin-modal__actions">
+          <button type="button" class="btn" id="createUserModalCancelBtn">Cancelar</button>
+          <button class="btn primary" type="submit" id="createUserBtn">Criar usuário</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="admin-modal" id="pageAccessModal" aria-hidden="true">
+    <div class="admin-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="pageAccessModalTitle">
+      <h3 id="pageAccessModalTitle">Acesso a páginas</h3>
+      <label id="pageAccessModalInheritRow" style="display:none; align-items:center; gap:8px; font-size:13px; font-weight:700;">
+        <input type="checkbox" id="pageAccessModalInheritCheck">
+        Herdar da equipe
+      </label>
+      <div class="admin-modal__checks" id="pageAccessModalChecks">
+        <label><input type="checkbox" value="dashboard"> Dashboard</label>
+        <label><input type="checkbox" value="allBusinesses"> Todos os negócios</label>
+        <label><input type="checkbox" value="operations"> Operações</label>
+        <label><input type="checkbox" value="lessonsLearned"> Lições aprendidas</label>
+        <label><input type="checkbox" value="onlineRepository"> Repositório online</label>
+      </div>
+      <div class="admin-modal__actions">
+        <button type="button" class="btn" id="pageAccessModalCancelBtn">Cancelar</button>
+        <button type="button" class="btn primary" id="pageAccessModalSaveBtn">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-modal" id="activityLogModal" aria-hidden="true">
+    <div class="admin-modal__dialog admin-modal__dialog--wide" role="dialog" aria-modal="true" aria-labelledby="activityLogModalTitle">
+      <div class="admin-modal__header">
+        <h3 id="activityLogModalTitle">Log de atividade</h3>
+        <button type="button" class="btn" id="activityLogModalCloseBtn">Fechar</button>
+      </div>
+      <div class="catalog-actions" style="margin-top:0;">
+        <span class="admin-status" id="activityLogStatus"></span>
+        <button class="btn" type="button" id="activityLogRefreshBtn">Atualizar logs</button>
+      </div>
+      <p class="muted" style="margin:0;">Gerado em: <span id="activityLogGeneratedAt">-</span></p>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Usuario</th>
+              <th>Email</th>
+              <th>Pagina</th>
+              <th>Negocio</th>
+              <th>Eventos</th>
+              <th>Tela aberta</th>
+              <th>Mouse ativo</th>
+              <th>Ultimo evento</th>
+            </tr>
+          </thead>
+          <tbody id="activityLogTableBody">
+            <tr>
+              <td colspan="8" class="muted">Carregando logs...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-modal" id="activityChartsModal" aria-hidden="true">
+    <div class="admin-modal__dialog admin-modal__dialog--wide" role="dialog" aria-modal="true" aria-labelledby="activityChartsModalTitle">
+      <div class="admin-modal__header">
+        <h3 id="activityChartsModalTitle">Graficos de atividade</h3>
+        <button type="button" class="btn" id="activityChartsModalCloseBtn">Fechar</button>
+      </div>
+      <div class="catalog-actions" style="margin-top:0;">
+        <span class="admin-status" id="activityChartsStatus"></span>
+        <button class="btn" type="button" id="activityChartsRefreshBtn">Atualizar dados</button>
+      </div>
+      <div class="catalog-inline-form" style="margin:0;">
+        <label for="activityChartViewSelect">Visao
+          <select id="activityChartViewSelect">
+            <option value="page_open">Tempo por pagina (tela aberta)</option>
+            <option value="open_vs_mouse">Tela aberta x mouse ativo</option>
+            <option value="user_ranking">Ranking por usuario</option>
+          </select>
+        </label>
+        <label for="activityChartUserSelect">Usuario
+          <select id="activityChartUserSelect">
+            <option value="">Todos os usuarios</option>
+          </select>
+        </label>
+      </div>
+      <p class="muted" style="margin:0;">Gerado em: <span id="activityChartsGeneratedAt">-</span></p>
+      <div id="activityChartPanel" class="catalog-block">
+        <div class="muted">Carregue o relatorio para visualizar os graficos.</div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../src/admin.js"></script>
+</body>
+</html>

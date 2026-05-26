@@ -1,0 +1,53 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="auth.signup.page_title">Cadastro - smartCPQ</title>
+  <link rel="stylesheet" href="css/styleLogin.css">
+</head>
+
+<body>
+  <div class="login-container">
+    <div style="display:flex; justify-content:flex-end; margin-bottom:8px;">
+      <select data-locale-switcher aria-label="Language">
+        <option value="pt-BR" data-i18n="common.portuguese">Portugues</option>
+        <option value="en-US" data-i18n="common.english">English</option>
+      </select>
+    </div>
+
+    <h1 data-i18n="auth.signup.heading">Cadastre-se no smartCPQ</h1>
+    <form id="signup-form">
+      <div class="form-group">
+        <label for="firstName" data-i18n="auth.signup.first_name">Nome</label>
+        <input type="text" id="firstName" name="firstName" required>
+      </div>
+      <div class="form-group">
+        <label for="lastName" data-i18n="auth.signup.last_name">Sobrenome</label>
+        <input type="text" id="lastName" name="lastName" required>
+      </div>
+      <div class="form-group">
+        <label for="email" data-i18n="auth.signup.email">Email</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+      <div class="form-group">
+        <label for="password" data-i18n="auth.signup.password">Senha</label>
+        <input type="password" id="password" name="password" required>
+      </div>
+      <div class="form-group">
+        <label for="confirmPassword" data-i18n="auth.signup.confirm_password">Confirmar Senha</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" required>
+      </div>
+
+      <button class="submit-button" type="submit" data-i18n="auth.signup.submit">Cadastrar</button>
+    </form>
+    <div id="error-message" class="error-message"></div>
+    <div class="signup-link">
+      <p><span data-i18n="auth.signup.has_account">Ja tem uma conta?</span> <a href="/public/login.html" data-i18n="auth.signup.login_link">Faca login</a></p>
+    </div>
+  </div>
+  <script type="module" src="/src/views/login/signup.js"></script>
+</body>
+
+</html>

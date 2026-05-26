@@ -1,0 +1,134 @@
+/* RESET */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* BASE */
+body {
+  font-family: Roboto, Arial, sans-serif;
+  color: #262626;
+  background: #ffffff;
+}
+
+.page {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 40mm 25mm;
+  margin: auto;
+  page-break-after: always;
+}
+
+/* CAPA */
+.cover {
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+  position: relative;
+}
+
+.cover-content {
+  position: absolute;
+  bottom: 80px;
+  left: 60px;
+}
+
+.cover-label {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+/* SEÇÃO ESCURA */
+.dark {
+  background: #1b3d77;
+  color: #ffffff;
+}
+
+.dark a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* TIPOGRAFIA */
+h1 {
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-size: 16px;
+  color: #1b3d77;
+  margin-top: 30px;
+  margin-bottom: 10px;
+}
+
+p {
+  font-size: 11pt;
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+/* HEADER COM IMAGEM */
+.section-header {
+  background-size: cover;
+  background-position: center;
+  padding: 60px;
+  margin-bottom: 30px;
+}
+
+.section-header h1 {
+  color: #ffffff;
+}
+
+/* SUMÁRIO */
+.toc {
+  margin-top: 40px;
+}
+
+.toc a {
+  display: block;
+  font-size: 13px;
+  color: #000000;
+  text-decoration: none;
+  margin-bottom: 8px;
+}
+
+/* TABELA */
+.pricing {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.pricing th {
+  background: #547dae;
+  color: #ffffff;
+  padding: 10px;
+  text-align: center;
+}
+
+.pricing td {
+  background: #f3f3f3;
+  padding: 10px;
+  text-align: center;
+}
+
+/* UTILIDADES */
+.full-width {
+  width: 100%;
+  display: block;
+}
+
+.small {
+  font-size: 10pt;
+}
+
+.name {
+  font-size: 14pt;
+  font-weight: bold;
+}
+
+.role {
+  font-style: italic;
+}

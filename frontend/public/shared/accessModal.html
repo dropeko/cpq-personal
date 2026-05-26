@@ -1,0 +1,24 @@
+<div class="panel" role="dialog" aria-modal="true" aria-labelledby="accessTitle">
+  <header>
+    <h3 id="accessTitle" style="margin:0">
+      <img class="ico ico-18" src="assets/icons/person.svg" alt="">
+      <span data-i18n="shared.modals.access.title">Gerenciar acesso ao histograma</span>
+    </h3>
+    <button class="btn sm" id="accessClose" type="button" aria-label="Fechar" data-i18n="shared.close" data-i18n-aria-label="shared.close">Fechar</button>
+  </header>
+  <div class="content">
+    <div class="muted" style="margin-bottom:6px" data-i18n="shared.modals.access.description">
+      Veja quem tem acesso e marque/desmarque usuários.
+    </div>
+    <div>
+      <h4 class="li-box-title" data-i18n="shared.modals.access.select_users">Selecione usuários com acesso</h4>
+      <ul id="accessList" style="margin-bottom:12px"></ul>
+    </div>
+    <div id="accessError" class="error-message" style="margin-bottom: 12px;" hidden></div>
+  </div>
+  <footer>
+    <div class="muted" data-i18n="shared.modals.access.footer_hint">Apenas usuários marcados podem visualizar ou editar este histograma.</div>
+    <button class="btn" id="accessReset" type="button" data-i18n="shared.modals.access.reset">Resetar seleção</button>
+    <button class="btn primary" id="accessOk" type="button" data-i18n="shared.save">Salvar</button>
+  </footer>
+</div>

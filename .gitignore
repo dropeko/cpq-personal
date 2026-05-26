@@ -1,0 +1,29 @@
+server/node_modules
+# Node environment
+node_modules/
+.env
+.env.local
+.env.*.local
+.devcontainer/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+frontend/CPQ3.0/
+CPQ3.0/
+
+# server
+server/.env
+server/node_modules
+coverage/
+mongodb.bat
+frontend/export/
+backend/logs/
+backend/public/uploads/
+backend/images/
+backend/mds/
+
+.env.aws
+.elasticbeanstalk/
+Carregando
+*.gz
+*.archive

@@ -1,0 +1,523 @@
+.fc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 6px;
+  border-radius: 14px;
+  background: #f8f9fb;
+}
+
+.fc-header h1 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.25rem;
+}
+
+.fc-header .sub {
+  color: #667085;
+  font-size: 0.92rem;
+}
+
+.fc-section {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 14px;
+  background: #ffffff;
+  box-shadow: none;
+}
+
+.fc-section-title h2 {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+  color: #111827;
+  letter-spacing: 0.01em;
+}
+
+.fc-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.fc-panel {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 10px;
+  min-width: 0;
+  box-shadow: none;
+}
+
+.fc-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.fc-inline-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.fc-link-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+  background: #f9fafb;
+  color: #374151;
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.fc-link-toggle input {
+  margin: 0;
+}
+
+.fc-panel-head h3 {
+  margin: 0;
+  font-size: 0.98rem;
+  color: #111827;
+}
+
+.fc-params-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.fc-params-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.86rem;
+  color: #374151;
+}
+
+.fc-params-grid input {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 9px;
+  background: #ffffff;
+  box-shadow: none;
+}
+
+.fc-params-grid input:focus,
+.fc-table td input:focus,
+.fc-quad-edit-input:focus {
+  outline: none;
+  border-color: #9ca3af;
+  box-shadow: 0 0 0 2px rgba(156, 163, 175, 0.2);
+}
+
+.fc-table-wrap {
+  overflow: auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: none;
+}
+
+.fc-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 820px;
+}
+
+.fc-table th,
+.fc-table td {
+  border-bottom: 1px solid #eceff3;
+  padding: 7px 8px;
+  font-size: 0.84rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.fc-table thead th {
+  position: sticky;
+  top: 0;
+  background: #f3f4f6;
+  color: #374151;
+  font-weight: 600;
+  z-index: 1;
+}
+
+.fc-table tbody tr:nth-child(even) td {
+  background: #fcfcfd;
+}
+
+.fc-table td input {
+  width: 100%;
+  min-width: 120px;
+}
+
+.fc-col-actions {
+  width: 36px;
+  min-width: 36px;
+  text-align: center;
+}
+
+.fc-col-actions .btn {
+  min-width: auto;
+  padding: 2px 6px;
+}
+
+.fc-flow-kpis,
+.fc-price-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.fc-kpi {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 10px;
+  box-shadow: none;
+}
+
+.fc-kpi-label {
+  display: block;
+  color: #6b7280;
+  font-size: 0.8rem;
+  margin-bottom: 4px;
+}
+
+.fc-kpi strong {
+  font-size: 0.95rem;
+  color: #111827;
+}
+
+.fc-dailyflow-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin: 2px 0 10px;
+}
+
+.fc-chart-wrap {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #ffffff;
+  margin-bottom: 10px;
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.fc-chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px;
+  border-bottom: 1px solid #eceff3;
+  background: #f9fafb;
+}
+
+.fc-chart-head h3 {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.fc-chart-legend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.fc-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: #4b5563;
+}
+
+.fc-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.fc-legend-cost {
+  background: #dc2626;
+}
+
+.fc-legend-revenue {
+  background: #16a34a;
+}
+
+.fc-chart-canvas {
+  position: relative;
+  height: clamp(320px, 42vh, 430px);
+  padding: 8px 10px 6px;
+  background: #ffffff;
+}
+
+#fcEvolutionChart {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.fc-chart-bg {
+  fill: #ffffff;
+}
+
+.fc-chart-grid-line {
+  stroke: #e5e7eb;
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+}
+
+.fc-chart-grid-line-base {
+  stroke: #d1d5db;
+  stroke-dasharray: none;
+}
+
+.fc-chart-axis-line {
+  stroke: #9ca3af;
+  stroke-width: 1;
+}
+
+.fc-chart-axis-label {
+  fill: #6b7280;
+  font-size: 11px;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.fc-chart-axis-label-y {
+  fill: #5d6b84;
+  font-size: 10px;
+}
+
+.fc-chart-axis-label-x {
+  fill: #4b5563;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.fc-chart-end-guide {
+  stroke: #d1d5db;
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+
+.fc-chart-area {
+  fill-rule: nonzero;
+}
+
+.fc-chart-area-cost {
+  fill: rgba(225, 29, 72, 0.12);
+}
+
+.fc-chart-area-revenue {
+  fill: rgba(22, 163, 74, 0.12);
+}
+
+.fc-chart-series {
+  fill: none;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: url(#fcChartLineShadow);
+}
+
+.fc-chart-series-cost {
+  stroke: #e11d48;
+}
+
+.fc-chart-series-revenue {
+  stroke: #16a34a;
+}
+
+.fc-chart-point {
+  stroke-width: 1.6;
+}
+
+.fc-chart-point-cost {
+  fill: #e11d48;
+  stroke: #ffffff;
+}
+
+.fc-chart-point-revenue {
+  fill: #16a34a;
+  stroke: #ffffff;
+}
+
+.fc-chart-point-muted {
+  opacity: 0.45;
+}
+
+.fc-chart-chip .fc-chart-chip-bg {
+  stroke-width: 1;
+}
+
+.fc-chart-chip .fc-chart-chip-text {
+  fill: #ffffff;
+  font-size: 10.5px;
+  font-weight: 600;
+  font-family: "Segoe UI", Arial, sans-serif;
+  letter-spacing: 0.2px;
+}
+
+.fc-chart-chip-cost .fc-chart-chip-bg {
+  fill: #e11d48;
+  stroke: #be123c;
+}
+
+.fc-chart-chip-revenue .fc-chart-chip-bg {
+  fill: #16a34a;
+  stroke: #15803d;
+}
+
+.fc-chart-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+  font-size: 0.88rem;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.fc-quad-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.fc-quad {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: none;
+}
+
+.fc-quad-title {
+  background: #f3f4f6;
+  color: #111827;
+  font-weight: 600;
+  text-transform: none;
+  font-size: 0.9rem;
+  padding: 9px 10px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.fc-quad-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.fc-quad-table th,
+.fc-quad-table td {
+  padding: 6px 8px;
+  font-size: 0.84rem;
+  border-bottom: 1px solid #eceff3;
+}
+
+.fc-quad-table th {
+  background: #f9fafb;
+  color: #374151;
+  text-align: left;
+  font-weight: 500;
+}
+
+.fc-quad-table td {
+  background: #ffffff;
+  color: #111827;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.fc-quad-table tr[data-summary-key] th,
+.fc-quad-table tr[data-summary-key] td {
+  cursor: help;
+}
+
+.fc-quad-edit-input {
+  width: 100%;
+  min-width: 112px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 3px 6px;
+  text-align: right;
+  background: #ffffff;
+  color: #111827;
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.fc-quad-edit-input:focus {
+  border-color: #9ca3af;
+  background: #ffffff;
+}
+
+.fc-quad-table tr:last-child th,
+.fc-quad-table tr:last-child td {
+  border-bottom: none;
+}
+
+.fc-quad-divider td {
+  padding: 0;
+  height: 6px;
+  background: #f3f4f6;
+  border-bottom: 1px solid #eceff3;
+}
+
+.fc-empty-row {
+  text-align: center;
+  color: #6b7280;
+  font-style: italic;
+}
+
+@media (max-width: 1200px) {
+  .fc-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .fc-params-grid,
+  .fc-flow-kpis,
+  .fc-price-kpis {
+    grid-template-columns: 1fr;
+  }
+
+  .fc-chart-canvas {
+    height: clamp(280px, 38vh, 340px);
+  }
+
+  .fc-chart-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .fc-quad-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1400px) and (min-width: 901px) {
+  .fc-quad-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

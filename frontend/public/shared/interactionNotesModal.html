@@ -1,0 +1,32 @@
+<div class="panel interaction-notes-panel" role="dialog" aria-modal="true" aria-labelledby="interactionNotesTitle">
+  <header>
+    <h3 id="interactionNotesTitle">Registros de interação</h3>
+    <button class="btn sm" id="interactionNotesClose" type="button" aria-label="Fechar">Fechar</button>
+  </header>
+  <div class="content">
+    <div class="interaction-notes">
+      <label class="li-box-title" for="interactionNotesFeed">Registros de interação</label>
+      <div id="interactionNotesFeed" class="interaction-notes-feed" aria-live="polite"></div>
+
+      <label class="li-box-title" for="interactionNotesInput">Novo registro</label>
+      <textarea id="interactionNotesInput" rows="3" placeholder="Digite um registro de interação..."></textarea>
+      <div id="interactionNotesAttachments" class="interaction-notes-attachments" hidden></div>
+      <div id="interactionNotesUploadStatus" class="interaction-notes-upload-status muted" aria-live="polite" hidden></div>
+      <div class="interaction-notes-actions">
+        <span class="muted">Dica: use Ctrl+Enter para adicionar. Cole imagem com Ctrl+V.</span>
+        <label class="cb" for="interactionNotesLessonToggle">
+          <input id="interactionNotesLessonToggle" type="checkbox">
+          <span>Marcar como licao aprendida</span>
+        </label>
+        <button class="btn icon mic-btn" id="interactionNotesMicBtn" type="button" title="Transcrever audio">
+          <img src="assets/icons/mic.svg" alt="" class="ico ico-16">
+        </button>
+        <button class="btn primary" id="interactionNotesAdd" type="button">Adicionar registro</button>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <span class="muted" id="interactionNotesCount">0 registros</span>
+    <button class="btn" id="interactionNotesCloseFooter" type="button">Fechar</button>
+  </footer>
+</div>

@@ -1,0 +1,98 @@
+<aside class="sidebar" id="sidebar">
+  <style></style>
+  <div class="sb-head">
+    <img src="assets/logo.png" alt="ISQ" class="sb-logo">
+    <div class="sb-title">SalesHub</div>
+  </div>
+  <button class="sb-toggle" id="sbToggle" aria-label="Recolher/Expandir" data-i18n-aria-label="shared.sidebar.toggle">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M8 4l8 8-8 8" />
+    </svg>
+  </button>
+  <nav class="sb-nav">
+    <div class="sb-userbox">
+      <div class="sb-userline">
+        <div class="sb-username" id="sbUsername"><span data-i18n="shared.sidebar.hello">Olá,</span> ...</div>
+        <a class="sb-profile-btn" id="sbProfileBtn" href="/public/user-profile.html" aria-label="Abrir página do usuário" title="Página do usuário">
+          <img id="sbProfilePhoto" src="assets/icons/person.svg" alt="" aria-hidden="true">
+        </a>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button id="logoutButton" class="btn sm ghost" type="button" data-i18n="shared.sidebar.logout">Sair</button>
+      </div>
+    </div>
+    <a class="sb-item is-link" id="sbDashboardLink" href="/public/dashboard.html">
+      <img class="sb-ico" src="assets/icons/histogram.svg" alt="">
+      <span class="sb-label" data-i18n="shared.sidebar.dashboard">Dashboard</span>
+    </a>
+    <a class="sb-item is-link" id="sbOperationsLink" href="/public/operations.html">
+      <img class="sb-ico" src="assets/icons/assignment.svg" alt="">
+      <span class="sb-label">Operações</span>
+    </a>
+    <a class="sb-item is-link" id="sbClientsLink" href="/public/all-clients.html">
+      <img class="sb-ico" src="assets/icons/people.svg" alt="">
+      <span class="sb-label">Todos os clientes</span>
+    </a>
+    <a class="sb-item is-link" id='sbBusinessLink' href="/public/all-business.html">
+      <img class="sb-ico" src="assets/icons/cash.svg" alt="">
+      <span class="sb-label" data-i18n="shared.sidebar.all_businesses">Todos os negócios</span>
+    </a>
+    <a class="sb-item is-link" id="sbLessonsLink" href="/public/licoes-aprendidas.html">
+      <img class="sb-ico" src="assets/icons/tag.svg" alt="">
+      <span class="sb-label" data-i18n="shared.sidebar.lessons_learned">Lições aprendidas</span>
+    </a>
+    <a class="sb-item is-link" id="sbRepositoryLink" href="/public/repository-explorer.html">
+      <img class="sb-ico" src="assets/icons/upload.svg" alt="">
+      <span class="sb-label">Repositório Online</span>
+    </a>
+    <div class="sb-group" id="sbBusiness">
+      <div class="sb-sub" id="grp-propostas-list" hidden>
+        <span class="sb-subitem-empty" data-i18n="shared.sidebar.loading_businesses">Carregando negócios...</span>
+      </div>
+    </div>
+    <div class="sb-spacer" aria-hidden="true"></div>
+    <button id="newBusinessBtn" class="btn primary" data-i18n="shared.sidebar.create_business">Criar novo negócio</button>
+    <a class="sb-item is-link" id="sbAdminLink" href="/public/admin.html" hidden>
+      <img class="sb-ico" src="assets/icons/person.svg" alt="">
+      <span class="sb-label" data-i18n="shared.sidebar.admin">Admin</span>
+    </a>
+  </nav>
+</aside>
+
+<div id="createWizard" class="wizard-modal wizard-hide" role="dialog" aria-modal="true">
+  <div class="wizard-panel">
+    <div class="wizard-header">
+      <h3 id="wizardTitle" data-i18n="shared.sidebar.wizard.title">Criar novo Negócio</h3>
+    </div>
+    <form id="simpleWizardForm" class="wizard-fields" autocomplete="off">
+      <label class="wizard-toggle">
+        <input id="wizardAllowNoCrm" type="checkbox" />
+        <span class="wizard-toggle-ui" aria-hidden="true"></span>
+        <span class="wizard-toggle-text">
+          <span class="wizard-toggle-title" data-i18n="shared.sidebar.wizard.allow_no_crm">Permitir criacao sem CRM</span>
+          <span class="wizard-toggle-note" data-i18n="shared.sidebar.wizard.allow_no_crm_note">Use apenas em casos especificos.</span>
+        </span>
+      </label>
+      <label><span data-i18n="shared.sidebar.wizard.client_crm">Cliente (CRM)</span>
+        <input id="wizardClient" class="crm-input" type="text" list="wizardClientOptions" placeholder="Selecione ou digite" data-i18n-placeholder="shared.sidebar.wizard.select_or_type" required autocomplete="off" />
+        <datalist id="wizardClientOptions"></datalist>
+        <small id="wizardClientStatus" class="muted crm-help" data-i18n="shared.sidebar.wizard.loading_clients">Carregando lista de clientes...</small>
+      </label>
+      <label><span data-i18n="shared.sidebar.wizard.crm_deal_title">Título (deal do CRM)</span>
+        <input id="wizardTitleInput" class="crm-input" type="text" list="wizardDealOptions" placeholder="Selecione um negócio do CRM" data-i18n-placeholder="shared.sidebar.wizard.select_crm_deal" required autocomplete="off" />
+        <datalist id="wizardDealOptions"></datalist>
+        <small id="wizardDealStatus" class="muted crm-help" data-i18n="shared.sidebar.wizard.loading_deals">Carregando negócios...</small>
+      </label>
+      <label><span data-i18n="shared.sidebar.wizard.date">Data</span>
+        <input id="wizardYear" type="date" required />
+      </label>
+      <label><span data-i18n="shared.sidebar.wizard.description_optional">Descrição (opcional)</span>
+        <textarea id="wizardDescription" rows="3" placeholder="Descreva o negócio" data-i18n-placeholder="shared.sidebar.wizard.describe_business"></textarea>
+      </label>
+      <div class="wizard-actions">
+        <button class="btn ghost" type="button" id="wizardCancelBtn" data-i18n="shared.sidebar.wizard.cancel">Cancelar</button>
+        <button class="btn primary" type="submit" id="wizardCreateBtn" data-i18n="shared.sidebar.wizard.create">Criar</button>
+      </div>
+    </form>
+  </div>
+</div>

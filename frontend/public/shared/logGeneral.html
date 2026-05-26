@@ -1,0 +1,44 @@
+<div id="logGenModal" class="modal" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="logGenTitle" style="min-width:760px;max-width:920px">
+    <header class="lg-head" style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+      <h3 id="logGenTitle" class="lg-title" style="margin:0;display:flex;align-items:center;gap:8px">
+        <img class="ico ico-18" src="assets/icons/van.svg" alt="">
+        <span>Logística geral</span>
+      </h3>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="btn sm icon icon-badge-btn js-open-notes" type="button" aria-label="Registro de interação">
+          <img class="ico ico-16" src="assets/icons/assignment.svg" alt="">
+          <span class="count-badge badge-danger hide-zero interaction-notes-badge" aria-live="polite" hidden>0</span>
+        </button>
+        <button class="btn sm" id="logGenClose" type="button" aria-label="Fechar">Fechar</button>
+      </div>
+    </header>
+
+    <div class="content lg-content" style="min-height:340px">
+      <div id="logGenEmpty" class="lg-empty" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:12px">
+        <div class="muted">Nenhum item de logística geral adicionado.</div>
+        <button id="logGenAddCentered" class="btn primary" type="button" style="font-weight:600">Adicionar item</button>
+      </div>
+
+      <div id="logGenListWrap" hidden>
+        <div class="lg-toolbar">
+          <div class="muted">Inclua passagens, locações pontuais, translados etc.</div>
+          <button id="logGenAdd" class="btn sm" type="button">Adicionar item</button>
+        </div>
+
+        <!-- grade de cards -->
+        <div id="logGenCards" class="lg-cards"></div>
+
+        <!-- total -->
+        <div class="lg-total muted">
+          Total: <b>R$ <span id="logGenTotal">0,00</span></b>
+        </div>
+      </div>
+    </div>
+
+    <footer class="lg-foot" style="display:flex;justify-content:flex-end;gap:8px">
+      <button class="btn" id="logGenCancel" type="button">Cancelar</button>
+      <button class="btn primary" id="logGenOk" type="button">OK</button>
+    </footer>
+  </div>
+</div>

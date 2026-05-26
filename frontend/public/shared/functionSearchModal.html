@@ -1,0 +1,41 @@
+<div class="panel" role="dialog" aria-modal="true" aria-labelledby="functionSearchTitle">
+  <header>
+    <h3 id="functionSearchTitle" data-i18n="shared.modals.function_search.title">Selecionar Funcoes</h3>
+    <button class="btn sm" id="functionSearchClose" type="button" aria-label="Fechar" data-i18n="shared.close" data-i18n-aria-label="shared.close">Fechar</button>
+  </header>
+  <div class="content">
+    <div class="modal-tabs">
+      <button class="btn sm tab-btn active" id="functionSearchTabRoles" type="button" data-i18n="shared.modals.function_search.roles_tab">Funcoes</button>
+      <button class="btn sm tab-btn" id="functionSearchTabOther" type="button" hidden data-i18n="shared.modals.function_search.other_costs_tab">Outros custos</button>
+    </div>
+
+    <div id="functionSearchPaneRoles">
+      <input type="text" id="functionSearchInput" placeholder="Pesquisar funções..." data-i18n-placeholder="shared.modals.function_search.search_roles" style="width: 100%; margin-bottom: 12px;" />
+      <div id="functionSearchList" class="func-list" style="max-height: 300px; overflow-y: auto;">
+      </div>
+    </div>
+
+    <div id="functionSearchPaneOther" hidden>
+      <input type="text" id="otherCostSearchInput" placeholder="Buscar item em outras categorias..." data-i18n-placeholder="shared.modals.function_search.search_other" style="width: 100%; margin-bottom: 10px;" />
+      <div id="otherCostSearchList" class="func-list" style="max-height: 180px; overflow-y: auto; margin-bottom: 10px;">
+      </div>
+      <div id="otherCostSelected" class="muted" style="margin-bottom: 10px" data-i18n="shared.modals.function_search.select_item_above">Selecione um item acima.</div>
+      <div class="other-cost-assoc">
+        <div>
+          <label class="muted" for="otherCostLinkSelect" data-i18n="shared.modals.function_search.associate_function">Associar a função</label>
+          <select id="otherCostLinkSelect"></select>
+        </div>
+        <div>
+          <label class="muted" for="otherCostMultiplier" data-i18n="shared.modals.function_search.multiplier">Multiplicador</label>
+          <input id="otherCostMultiplier" type="number" min="0" step="0.01" value="1" />
+        </div>
+      </div>
+      <div style="margin-top:10px;display:flex;gap:8px;justify-content:flex-end">
+        <button class="btn primary" id="otherCostAddBtn" type="button" disabled data-i18n="shared.add">Adicionar</button>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <button class="btn" id="functionSearchCancel" type="button" data-i18n="shared.cancel">Cancelar</button>
+  </footer>
+</div>

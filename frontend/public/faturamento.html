@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Faturamento - smartCPQ</title>
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    body.home-page {
+      font-family: 'Space Grotesk', 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background:
+        radial-gradient(1400px 700px at -10% -10%, #e6f6ff 0%, transparent 55%),
+        radial-gradient(1200px 640px at 110% 0%, #dff6f0 0%, transparent 60%),
+        var(--bg);
+      color: var(--text);
+    }
+    body.home-page .content {
+      padding: 22px 26px 32px;
+      display: grid;
+      gap: 16px;
+    }
+    body.home-page .wrap.card {
+      border-radius: 18px;
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      box-shadow: 0 14px 40px rgba(15, 23, 42, 0.08);
+      background: var(--panel);
+      width: 100%;
+      max-width: none;
+      margin: 0;
+    }
+    .billing-hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(520px 360px at 15% 15%, rgba(255,255,255,0.3), transparent 60%),
+        linear-gradient(125deg, #0f172a 0%, #1e3a8a 45%, #14b8a6 100%);
+      color: var(--text);
+      padding: 18px;
+      isolation: isolate;
+    }
+    .billing-hero h1 {
+      margin: 8px 0 6px;
+      font-size: 28px;
+      letter-spacing: -0.01em;
+    }
+    .billing-subline {
+      margin: 0;
+      color: rgba(226, 245, 255, 0.85);
+      max-width: 760px;
+      line-height: 1.5;
+    }
+    .billing-stats {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .billing-stat {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 10px 12px;
+    }
+    .billing-stat .label {
+      display: block;
+      font-size: 12px;
+      color: rgba(226, 245, 255, 0.84);
+    }
+    .billing-stat .value {
+      display: block;
+      margin-top: 4px;
+      font-size: 22px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .billing-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .billing-toolbar-left {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .billing-toolbar select,
+    .billing-toolbar input {
+      min-height: 40px;
+      border-radius: 10px;
+      border: 1px solid #d6deeb;
+      background: #fff;
+      padding: 9px 12px;
+      font: inherit;
+      color: #0f172a;
+    }
+    .billing-toolbar input {
+      min-width: 280px;
+    }
+    .billing-status {
+      min-height: 20px;
+      font-size: 13px;
+      color: #475569;
+      margin-bottom: 8px;
+    }
+    .billing-status.error {
+      color: #b91c1c;
+    }
+    .billing-status.success {
+      color: #166534;
+    }
+    .billing-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      background: #fff;
+    }
+    .billing-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1220px;
+    }
+    .billing-table th,
+    .billing-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+      vertical-align: top;
+      font-size: 13px;
+    }
+    .billing-table th {
+      background: #f8fafc;
+      color: #334155;
+      font-weight: 700;
+    }
+    .billing-table tr:last-child td {
+      border-bottom: none;
+    }
+    .billing-table-empty {
+      text-align: center;
+      color: #64748b;
+      padding: 14px 10px;
+    }
+    .billing-status-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border: 1px solid transparent;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .billing-status-badge.pending {
+      background: #fff7ed;
+      color: #9a3412;
+      border-color: #fed7aa;
+    }
+    .billing-status-badge.completed {
+      background: #ecfdf3;
+      color: #166534;
+      border-color: #bbf7d0;
+    }
+    .billing-action {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .billing-action input {
+      width: 160px;
+      min-height: 34px;
+      border: 1px solid #d6deeb;
+      border-radius: 8px;
+      padding: 6px 8px;
+      font: inherit;
+    }
+    .billing-project-link {
+      color: #0f172a;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .billing-project-link:hover {
+      text-decoration: underline;
+    }
+    @media (max-width: 1120px) {
+      .billing-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 720px) {
+      body.home-page .content {
+        padding: 18px;
+      }
+      .billing-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .billing-toolbar-left {
+        width: 100%;
+      }
+      .billing-toolbar select,
+      .billing-toolbar input {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body class="home-page">
+  <div class="shell">
+    <div id="sidebar-container"></div>
+
+    <main class="content">
+      <section class="wrap card billing-hero">
+        <div>
+          <p class="muted" style="margin:0; font-weight:700; letter-spacing:0.01em;">Operações · Faturamento</p>
+          <h1>Boletins de medição e faturamento</h1>
+          <p class="billing-subline">Acompanhe BMs pendentes e finalizados, informe o número da nota fiscal e conclua o fluxo.</p>
+          <div class="billing-stats">
+            <div class="billing-stat">
+              <span class="label">Total de boletins</span>
+              <span class="value" id="billingStatTotal">0</span>
+            </div>
+            <div class="billing-stat">
+              <span class="label">Pendentes</span>
+              <span class="value" id="billingStatPending">0</span>
+            </div>
+            <div class="billing-stat">
+              <span class="label">Concluídos</span>
+              <span class="value" id="billingStatCompleted">0</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap card">
+        <div class="billing-toolbar">
+          <div class="billing-toolbar-left">
+            <select id="billingStatusFilter" aria-label="Filtrar status">
+              <option value="all">Todos os status</option>
+              <option value="pendente">Pendentes</option>
+              <option value="concluido">Concluídos</option>
+            </select>
+            <input id="billingSearchInput" type="search" placeholder="Buscar por projeto, centro de custo ou contato">
+          </div>
+          <button class="btn ghost" id="billingRefreshBtn" type="button">Atualizar</button>
+        </div>
+
+        <div class="billing-status" id="billingPageStatus"></div>
+
+        <div class="billing-table-wrap">
+          <table class="billing-table">
+            <thead>
+              <tr>
+                <th>Projeto</th>
+                <th>Data da medição</th>
+                <th>Centro de custo</th>
+                <th>Contato para envio do BM</th>
+                <th>Valor</th>
+                <th>Comentários</th>
+                <th>Nº da nota fiscal</th>
+                <th>Status</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+            <tbody id="billingTableBody">
+              <tr><td colspan="9" class="billing-table-empty">Carregando boletins...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="../src/faturamento.js"></script>
+</body>
+</html>

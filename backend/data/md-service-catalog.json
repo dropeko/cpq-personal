@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "services": [
+    {
+  "code": "SE01.01.01",
+  "name": "IRIS",
+  "segmentCategory": "IRIS",
+  "aliases": [
+    "SE01.01.01 - IRIS"
+  ],
+  "keywords": [
+    "iris"
+  ],
+  "description": "",
+  "laborNotes": "MÃO DE OBRA:\n\n* 1 Inspetor de Equipamentos Pleno (nível máximo)\n* 1 Auxiliar",
+  "logisticsNotes": "KIT TÉCNICA:\n\n* CA-01 – Aluguel de Equipamentos:\n  * Notebook para apoio à execução e registro das atividades",
+  "otherCostNotes": "* CA-02 - Depreciação:\n  * Equipamento de inspeção ECTANE®3\n* CA-03 – Licenças:\n  * Licença IRIS e CP (Magnifi® STD 12)\n* CA-09 – Acessórios Técnicos:\n  * Sonda de saturação magnética (EDDIFY)\n  * Sonda convencional\n  * Bloco padrão IRIS",
+  "notes": ""
+},
+    {
+      "code": "SE01.01.02",
+      "name": "Correntes Parasitas",
+      "segmentCategory": "CP",
+      "aliases": [
+        "SE01.01.02 - Correntes Parasitas",
+        "Eddy Current"
+      ],
+      "keywords": [
+        "correntes parasitas",
+        "eddy current"
+      ],
+      "description": "",
+      "laborNotes": "",
+      "logisticsNotes": "",
+      "otherCostNotes": "",
+      "notes": ""
+    },
+    {
+      "code": "SE01.01.03",
+      "name": "Ultrassom Convencional",
+      "segmentCategory": "Outros",
+      "aliases": [
+        "SE01.01.03 - Ultrassom Convencional",
+        "UT Convencional"
+      ],
+      "keywords": [
+        "ultrassom convencional",
+        "ut convencional"
+      ],
+      "description": "",
+      "laborNotes": "",
+      "logisticsNotes": "",
+      "otherCostNotes": "",
+      "notes": ""
+    },
+    {
+      "code": "SE01.01.04",
+      "name": "LP",
+      "segmentCategory": "LP",
+      "aliases": [
+        "SE01.01.04 - LP",
+        "Liquido Penetrante"
+      ],
+      "keywords": [
+        "lp",
+        "liquido penetrante"
+      ],
+      "description": "",
+      "laborNotes": "",
+      "logisticsNotes": "",
+      "otherCostNotes": "",
+      "notes": ""
+    },
+    {
+      "code": "SE01.01.05",
+      "name": "PM",
+      "segmentCategory": "PM",
+      "aliases": [
+        "SE01.01.05 - PM",
+        "Particulas Magneticas"
+      ],
+      "keywords": [
+        "pm",
+        "particulas magneticas"
+      ],
+      "description": "",
+      "laborNotes": "",
+      "logisticsNotes": "",
+      "otherCostNotes": "",
+      "notes": ""
+    },
+    {
+      "code": "SE01.01.06",
+      "name": "Campo Remoto",
+      "segmentCategory": "Outros",
+      "aliases": [
+        "SE01.01.06 - Campo Remoto",
+        "Remote Field"
+      ],
+      "keywords": [
+        "campo remoto",
+        "remote field"
+      ],
+      "description": "",
+      "laborNotes": "",
+      "logisticsNotes": "",
+      "otherCostNotes": "",
+      "notes": ""
+    },
+    {
+      "code": "SE01.01.07",
+      "name": "ECA/PECA",
+      "segmentCategory": "CP",
+      "aliases": [
+        "SE01.01.07 - ECA/PECA"
+      ],
+      "keywords": [
+        "eca",
+        "peca"
+      ],
+      "description": "",
+      "laborNotes": "",
+      "logisticsNotes": "",
+      "otherCostNotes": "",
+      "notes": ""
+    },
+    {
+      "code": "SE01.01.08",
+      "name": "Phased Array",
+      "segmentCategory": "Outros",
+      "aliases": [
+        "SE01.01.08 - Phased Array",
+        "PAUT"
+      ],
+      "keywords": [
+        "phased array",
+        "paut"
+      ],
+      "description": "",
+      "laborNotes": "",
+      "logisticsNotes": "",
+      "otherCostNotes": "",
+      "notes": ""
+    },
+    {
+      "code": "SE01.01.09",
+      "name": "TOFD",
+      "segmentCategory": "Outros",
+      "aliases": [
+        "SE01.01.09 - TOFD"
+      ],
+      "keywords": [
+        "tofd"
+      ],
+      "description": "",
+      "laborNotes": "",
+      "logisticsNotes": "",
+      "otherCostNotes": "",
+      "notes": ""
+    },
+    {
+      "code": "SE01.01.10",
+      "name": "Ondas Guiadas",
+      "segmentCategory": "GW",
+      "aliases": [
+        "SE01.01.10 - Ondas Guiadas",
+        "Guided Waves"
+      ],
+      "keywords": [
+        "ondas guiadas",
+        "guided waves"
+      ],
+      "description": "",
+      "laborNotes": "",
+      "logisticsNotes": "",
+      "otherCostNotes": "",
+      "notes": ""
+    },
+    {
+      "code": "SE01.01.11",
+      "name": "Inspecao Visual",
+      "segmentCategory": "Inspecao Visual",
+      "aliases": [
+        "SE01.01.11 - Inspecao Visual",
+        "Visual"
+      ],
+      "keywords": [
+        "inspecao visual",
+        "visual"
+      ],
+      "description": "",
+      "laborNotes": "",
+      "logisticsNotes": "",
+      "otherCostNotes": "",
+      "notes": ""
+    },
+    {
+      "code": "SE01.01.12",
+      "name": "ACFM",
+      "segmentCategory": "CP",
+      "aliases": [
+        "SE01.01.12 - ACFM"
+      ],
+      "keywords": [
+        "acfm"
+      ],
+      "description": "",
+      "laborNotes": "",
+      "logisticsNotes": "",
+      "otherCostNotes": "",
+      "notes": ""
+    },
+    {
+      "code": "SE01.01.13",
+      "name": "C-Scan Robotizado",
+      "segmentCategory": "Outros",
+      "aliases": [
+        "SE01.01.13 - C-Scan Robotizado"
+      ],
+      "keywords": [
+        "c-scan robotizado",
+        "cscan robotizado"
+      ],
+      "description": "",
+      "laborNotes": "",
+      "logisticsNotes": "",
+      "otherCostNotes": "",
+      "notes": ""
+    },
+    {
+      "code": "SE01.01.14",
+      "name": "EMAT",
+      "segmentCategory": "Outros",
+      "aliases": [
+        "SE01.01.14 - EMAT"
+      ],
+      "keywords": [
+        "emat"
+      ],
+      "description": "",
+      "laborNotes": "",
+      "logisticsNotes": "",
+      "otherCostNotes": "",
+      "notes": ""
+    },
+    {
+      "code": "SE01.01.15",
+      "name": "MFL",
+      "segmentCategory": "Outros",
+      "aliases": [
+        "SE01.01.15 - MFL"
+      ],
+      "keywords": [
+        "mfl"
+      ],
+      "description": "",
+      "laborNotes": "",
+      "logisticsNotes": "",
+      "otherCostNotes": "",
+      "notes": ""
+    }
+  ]
+}

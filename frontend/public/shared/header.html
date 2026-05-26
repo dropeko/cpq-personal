@@ -1,0 +1,39 @@
+<nav class="doc-path" id="docBreadcrumb" aria-label="Caminho do documento" data-i18n-aria-label="shared.header.doc_path_aria" hidden>
+  <span class="doc-crumb" id="crumbYear" data-i18n="shared.header.year">Ano</span>
+  <span class="doc-sep">&gt;</span>
+  <span class="doc-crumb" id="crumbClient" data-i18n="shared.header.client">Cliente</span>
+  <span class="doc-sep">&gt;</span>
+  <a class="doc-crumb link" id="crumbBusiness" aria-label="Voltar para o negócio" data-i18n="shared.header.business" data-i18n-aria-label="shared.header.back_to_business">Negócio</a>
+  <span class="doc-sep">&gt;</span>
+  <span class="doc-crumb current" id="crumbProposal" data-i18n="shared.header.proposal">Proposta</span>
+</nav>
+<input id="proposalTitle" class="title-input" placeholder="Título da proposta" data-i18n-placeholder="shared.header.proposal_title_placeholder" />
+
+<div class="meta-row">
+  <label class="meta-field">
+    <span class="muted" data-i18n="shared.header.business_client">Cliente do negócio</span>
+    <span id="businessClient"></span>
+  </label>
+  <label class="meta-field">
+    <span class="muted" data-i18n="shared.header.business_title">Título do negócio</span>
+    <span id="businessTitle"></span>
+  </label>
+  <label class="meta-field">
+    <span class="muted" data-i18n="shared.header.owner">Responsavel</span>
+    <span id="proposalOwner"></span>
+  </label>
+
+  <label class="meta-field">
+    <span class="muted" data-i18n="shared.header.date">Data</span>
+    <input id="proposalDate" type="date" />
+  </label>
+
+  <div class="meta-field toggle-field">
+    <span class="muted" data-i18n="shared.header.consolidated">Consolidado</span>
+    <label class="toggle">
+      <input id="consolidatedToggle" type="checkbox" />
+      <span class="toggle-track" aria-hidden="true"></span>
+      <span id="consolidatedLabel" class="toggle-text" data-i18n="shared.header.disabled">Desativado</span>
+    </label>
+  </div>
+</div>

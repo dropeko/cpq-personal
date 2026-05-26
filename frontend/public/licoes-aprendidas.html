@@ -1,0 +1,506 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lições aprendidas - smartCPQ</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <style>
+    body.home-page {
+      font-family: 'Space Grotesk', 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background:
+        radial-gradient(1400px 700px at -10% -10%, #dff7f1 0%, transparent 55%),
+        radial-gradient(1200px 640px at 110% 0%, #d8e9ff 0%, transparent 60%),
+        var(--bg);
+      color: var(--text);
+    }
+    body.home-page .content {
+      padding: 22px 26px 32px;
+      display: grid;
+      gap: 16px;
+    }
+    body.home-page .wrap.card {
+      border-radius: 18px;
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      box-shadow: 0 14px 40px rgba(15, 23, 42, 0.08);
+      background: var(--panel);
+      width: 100%;
+      max-width: none;
+      margin: 0;
+    }
+    .home-hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(120deg, #0ea5e9, #22d3ee 35%, #b8e1d9 100%);
+      color: #0b2430;
+      padding: 16px 18px 18px;
+      isolation: isolate;
+    }
+    .home-hero::after,
+    .home-hero::before {
+      content: '';
+      position: absolute;
+      inset: -60px auto auto 50%;
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(255,255,255,0.38), transparent 60%);
+      filter: blur(10px);
+      opacity: 0.6;
+      z-index: 0;
+    }
+    .home-hero::before {
+      inset: auto -120px -200px auto;
+      width: 540px;
+      height: 540px;
+      background: radial-gradient(circle, rgba(255,255,255,0.28), transparent 65%);
+    }
+    .home-hero__grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #0b2430;
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .home-hero h1 {
+      margin: 0 0 6px;
+      font-size: 28px;
+      letter-spacing: -0.01em;
+    }
+    .dashboard-subline {
+      margin: 0 0 14px;
+      color: #073043;
+      font-size: 14px;
+      max-width: 560px;
+      line-height: 1.5;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .hero-actions .btn {
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 15px;
+      box-shadow: 0 10px 30px rgba(8, 47, 73, 0.15);
+    }
+    .hero-actions .btn.primary {
+      background: #0f766e;
+      border-color: #0f766e;
+      color: #e7fffb;
+    }
+    .hero-actions .btn.ghost {
+      background: rgba(255,255,255,0.24);
+      color: #0b2430;
+      border-color: rgba(255,255,255,0.45);
+    }
+    .home-hero__panel {
+      background: rgba(255,255,255,0.9);
+      border-radius: 16px;
+      padding: 12px 14px;
+      border: 1px solid rgba(255,255,255,0.6);
+      box-shadow: 0 18px 38px rgba(8, 47, 73, 0.12);
+      display: grid;
+      gap: 10px;
+      align-self: stretch;
+    }
+    .home-hero__panel-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    .home-hero__summary {
+      display: grid;
+      gap: 10px;
+    }
+    .panel-title {
+      margin: 0;
+      font-size: 15px;
+      color: #0f172a;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .mini-card {
+      border: 1px solid #dbeafe;
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: #f5faff;
+      display: grid;
+      gap: 4px;
+      text-align: left;
+      min-width: 160px;
+    }
+    .mini-card .label {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .mini-card .value {
+      font-weight: 800;
+      font-size: 20px;
+      color: #0f172a;
+    }
+    .lessons-table-wrap {
+      width: 100%;
+      overflow: auto;
+      margin-top: 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+    .lessons-table {
+      width: max(100%, 980px);
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+    .lessons-table th,
+    .lessons-table td {
+      border-bottom: 1px solid var(--line);
+      padding: 10px 12px;
+      font-size: 13px;
+      vertical-align: top;
+    }
+    .lessons-table th {
+      background: #f8fafc;
+      text-align: left;
+      font-size: 12px;
+      letter-spacing: 0.02em;
+      color: #334155;
+    }
+    .lessons-table .cell-content {
+      max-width: 520px;
+      white-space: normal;
+      color: #0f172a;
+      font-weight: 500;
+    }
+    .lessons-table .cell-category,
+    .lessons-table .cell-subcategory {
+      max-width: 220px;
+      white-space: normal;
+      color: #0f172a;
+      font-weight: 600;
+    }
+    .lessons-table .cell-business {
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .simple-lesson-panel .interaction-notes{
+      gap: 12px;
+    }
+    .simple-lesson-panel textarea{
+      min-height: 120px;
+    }
+    .simple-lesson-actions{
+      justify-content: space-between;
+    }
+    .simple-lesson-actions .btn{
+      min-width: 160px;
+    }
+    .lesson-assign-block{
+      display: grid;
+      gap: 6px;
+      padding: 10px;
+      border: 1px dashed var(--line);
+      border-radius: 10px;
+      background: #f8fafc;
+    }
+    .lesson-assign-block input{
+      width: 100%;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+    .lesson-edit-panel{
+      width: min(940px, 95vw);
+    }
+    .lesson-edit-header{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .lesson-edit-header-text{
+      display: grid;
+      gap: 4px;
+    }
+    .lesson-edit-header-text p{
+      margin: 0;
+      font-size: 12px;
+    }
+    .lesson-edit-header-actions{
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lesson-edit-header-actions .btn.primary{
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      box-shadow: 0 10px 24px rgba(15, 118, 110, 0.2);
+    }
+    .lesson-edit-form{
+      display: grid;
+      gap: 14px;
+      padding: 12px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+    }
+    .lesson-edit-form textarea{
+      min-height: 120px;
+      background: #fff;
+    }
+    .lesson-edit-grid{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .lesson-edit-grid label{
+      display: grid;
+      gap: 6px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #64748b;
+      font-weight: 700;
+    }
+    .lesson-edit-grid select,
+    .lesson-edit-grid input,
+    .lesson-edit-grid textarea{
+      font-weight: 500;
+      color: var(--text);
+      font-size: 13px;
+      background: #fff;
+      border-radius: 10px;
+    }
+    .lesson-edit-grid .lesson-edit-span{
+      grid-column: 1 / -1;
+    }
+    .lesson-edit-actions{
+      margin-left: auto;
+      display: flex;
+      gap: 8px;
+    }
+    .btn.danger{
+      color: #b91c1c;
+      border-color: #fecaca;
+      background: #fff5f5;
+    }
+    .btn.danger:hover{
+      background: #fee2e2;
+    }
+    .lessons-table .empty-row td {
+      text-align: center;
+      color: var(--muted);
+      padding: 18px 14px;
+    }
+    .lessons-row {
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .lessons-row:hover {
+      background: #f8fafc;
+    }
+    @media (max-width: 1024px) {
+      .home-hero__grid { grid-template-columns: 1fr; }
+      body.home-page .content { padding: 18px; }
+      .home-hero__panel-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body class="home-page">
+  <div class="shell">
+    <div id="sidebar-container"></div>
+
+    <main class="content">
+      <section class="wrap card home-hero">
+        <div class="home-hero__grid">
+          <div>
+            <h1>Lições aprendidas</h1>
+            <p class="muted" style="margin:0 0 6px; font-weight:700; letter-spacing:0.01em;">Ola, <span id="homeUsername">usuario</span></p>
+            <p class="dashboard-subline">Registros de interacao marcados como lição aprendida em todos os negocios.</p>
+            <div class="hero-actions">
+              <button class="btn primary" id="lessonCreateBtn" type="button">Nova lição</button>
+              <a class="btn ghost" href="/public/dashboard.html">Voltar ao dashboard</a>
+              <a class="btn ghost" href="/public/all-business.html">Todos os negocios</a>
+            </div>
+          </div>
+          <div class="home-hero__panel">
+            <p class="panel-title">Resumo rapido</p>
+            <div class="home-hero__panel-grid">
+              <div class="home-hero__summary">
+                <div class="mini-card">
+                  <div class="label">Lições listadas</div>
+                  <div class="value" id="lessonCount">-</div>
+                </div>
+                <div class="mini-card">
+                  <div class="label">Negócios com lições</div>
+                  <div class="value" id="lessonBusinessCount">-</div>
+                </div>
+                <div class="mini-card">
+                  <div class="label">Filtro</div>
+                  <div class="value" id="scopeLabel">Todos</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap card quote-panel">
+        <div class="quotes-header">
+          <div>
+            <h3>Lições aprendidas</h3>
+            <p class="muted" style="margin:4px 0 0;">Lista de registros marcados como lição aprendida.</p>
+          </div>
+          <span class="pill">Atualizacao automatica</span>
+        </div>
+
+        <div class="filters-row">
+          <label>Buscar
+            <input type="search" id="lessonSearch" placeholder="Conteudo, negocio, cliente ou autor">
+          </label>
+          <label>Negocio
+            <select id="lessonBusinessSelect">
+              <option value="">Sem negocio (lição avulsa)</option>
+            </select>
+          </label>
+          <div class="scope-toggle" id="lessonsScopeToggle" aria-label="Escopo de negocios">
+            <span class="scope-option" id="lessonsScopeLabelAll">Todos os negocios</span>
+            <label class="toggle">
+              <input id="lessonsScopeToggleInput" type="checkbox">
+              <span class="toggle-track" aria-hidden="true"></span>
+            </label>
+            <span class="scope-option" id="lessonsScopeLabelMine">Meus negocios</span>
+          </div>
+          <div class="mini-card">
+            <div class="label">Listadas</div>
+            <div class="value" id="lessonCountInline">-</div>
+          </div>
+        </div>
+
+        <div class="lessons-table-wrap">
+          <table class="lessons-table" aria-label="Tabela de lições aprendidas">
+            <thead>
+              <tr>
+                <th>Lição</th>
+                <th>Categoria</th>
+                <th>Subcategoria</th>
+                <th>Negocio</th>
+                <th>Cliente</th>
+                <th>Autor</th>
+                <th>Data</th>
+              </tr>
+            </thead>
+            <tbody id="lessonList">
+              <tr class="empty-row"><td colspan="7">Carregando lições...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="businessNotesModal" class="modal" hidden>
+    <div class="panel interaction-notes-panel simple-lesson-panel" role="dialog" aria-modal="true" aria-labelledby="businessNotesTitle">
+      <header>
+        <h3 id="businessNotesTitle">Nova lição aprendida</h3>
+        <button class="btn sm" id="businessNotesClose" type="button" aria-label="Fechar">Fechar</button>
+      </header>
+      <div class="content">
+        <section class="interaction-notes simple-lesson-entry">
+          <div class="lesson-assign-block">
+            <label class="li-box-title" for="lessonBusinessAssignInput">Atribuir a negocio (opcional)</label>
+            <input id="lessonBusinessAssignInput" list="lessonBusinessAssignList" placeholder="Buscar negocio para vincular">
+            <datalist id="lessonBusinessAssignList"></datalist>
+            <span class="muted">Deixe vazio para registrar sem negocio.</span>
+          </div>
+          <label class="li-box-title" for="businessInteractionInput">Descreva a lição aprendida</label>
+          <textarea id="businessInteractionInput" rows="4" placeholder="Descreva a lição aprendida..."></textarea>
+          <div id="businessInteractionUploadStatus" class="interaction-notes-upload-status muted" aria-live="polite" hidden></div>
+          <div class="interaction-notes-actions simple-lesson-actions">
+            <span class="muted">Dica: use Ctrl+Enter para adicionar.</span>
+            <button class="btn icon mic-btn" id="businessInteractionMicBtn" type="button" title="Transcrever audio">
+              <img src="assets/icons/mic.svg" alt="" class="ico ico-16">
+            </button>
+            <button class="btn primary" id="businessInteractionAdd" type="button">Registrar lição</button>
+          </div>
+        </section>
+      </div>
+      <footer>
+        <button class="btn" id="businessNotesCloseFooter" type="button">Fechar</button>
+      </footer>
+    </div>
+  </div>
+
+  <div id="lessonEditModal" class="modal" hidden>
+    <div class="panel lesson-edit-panel" role="dialog" aria-modal="true" aria-labelledby="lessonEditTitle">
+      <header class="lesson-edit-header">
+        <div class="lesson-edit-header-text">
+          <h3 id="lessonEditTitle">Editar lição aprendida</h3>
+          <p class="muted">Atualize todos os campos e salve as alterações.</p>
+        </div>
+        <div class="lesson-edit-header-actions">
+          <button class="btn primary" id="lessonEditSave" type="button">Salvar alterações</button>
+          <button class="btn sm" id="lessonEditClose" type="button" aria-label="Fechar">Fechar</button>
+        </div>
+      </header>
+      <div class="content">
+        <form id="lessonEditForm" class="lesson-edit-form">
+          <label class="li-box-title" for="lessonEditContent">Lição aprendida</label>
+          <textarea id="lessonEditContent" rows="4" placeholder="Atualize a lição aprendida..."></textarea>
+          <div class="lesson-edit-grid">
+            <label for="lessonEditOwner">Responsavel
+              <select id="lessonEditOwner"></select>
+            </label>
+            <label for="lessonEditDate">Data
+              <input type="datetime-local" id="lessonEditDate">
+            </label>
+            <label for="lessonEditCategory">Categoria
+              <select id="lessonEditCategory"></select>
+            </label>
+            <label for="lessonEditSubcategory">Subcategoria
+              <select id="lessonEditSubcategory"></select>
+            </label>
+            <label class="lesson-edit-span" for="lessonEditJustification">Justificativa
+              <textarea id="lessonEditJustification" rows="3" placeholder="Motivo tecnico da classificacao."></textarea>
+            </label>
+            <label class="lesson-edit-span" for="lessonEditBusinessInput">Atribuir a negocio (opcional)
+              <input id="lessonEditBusinessInput" list="lessonEditBusinessList" placeholder="Buscar negocio para vincular">
+              <datalist id="lessonEditBusinessList"></datalist>
+            </label>
+          </div>
+          <div id="lessonEditStatus" class="interaction-notes-upload-status muted" aria-live="polite" hidden></div>
+        </form>
+      </div>
+      <footer>
+        <button class="btn danger" id="lessonEditDelete" type="button">Excluir lição</button>
+        <button class="btn" id="lessonEditCancel" type="button">Cancelar</button>
+      </footer>
+    </div>
+  </div>
+
+  <script type="module" src="../src/licoes-aprendidas.js"></script>
+</body>
+
+</html>

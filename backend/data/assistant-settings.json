@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "assistant-settings-v1",
+  "md": {
+    "briefingKey": "briefing",
+    "responseField": "resposta",
+    "statusField": "status",
+    "statusValues": [
+      "ok",
+      "x"
+    ],
+    "items": [
+      {
+        "key": "prazo_pagamento",
+        "label": "Prazo de pagamento",
+        "group": ""
+      },
+      {
+        "key": "duracao_contrato",
+        "label": "Duracao do contrato",
+        "group": ""
+      },
+      {
+        "key": "clausula_reajuste_multa_12m",
+        "label": "Clausula reajuste/multa > 12m",
+        "group": ""
+      },
+      {
+        "key": "clausula_multa",
+        "label": "Clausula de multa",
+        "group": ""
+      },
+      {
+        "key": "adicional_periculosidade_insalubridade",
+        "label": "Adicional periculosidade/insalubridade",
+        "group": ""
+      },
+      {
+        "key": "processo_integracao_documentos",
+        "label": "Processo de integracao/documentos",
+        "group": ""
+      },
+      {
+        "key": "necessidade_epi_extra",
+        "label": "Necessidade de EPI extra",
+        "group": ""
+      },
+      {
+        "key": "local_prestacao_servico",
+        "label": "Local de prestacao de servico",
+        "group": ""
+      },
+      {
+        "key": "mobilizacao_canteiro_obras",
+        "label": "Mobilizacao de canteiro/obras",
+        "group": ""
+      },
+      {
+        "key": "programa_saude_especifico",
+        "label": "Programa de saude especifico",
+        "group": ""
+      },
+      {
+        "key": "data_visita_obrigatoria",
+        "label": "Data visita obrigatoria",
+        "group": "datas_relevantes"
+      },
+      {
+        "key": "data_entrega_proposta",
+        "label": "Data entrega proposta",
+        "group": "datas_relevantes"
+      },
+      {
+        "key": "prazo_mobilizacao",
+        "label": "Prazo mobilizacao",
+        "group": "datas_relevantes"
+      },
+      {
+        "key": "condicoes_subcontratacao",
+        "label": "Condicoes de subcontratacao",
+        "group": ""
+      },
+      {
+        "key": "qualificacoes_necessarias",
+        "label": "Qualificacoes necessarias",
+        "group": ""
+      },
+      {
+        "key": "moeda_cotada",
+        "label": "Moeda cotada",
+        "group": ""
+      },
+      {
+        "key": "horario_trabalho",
+        "label": "Horario de trabalho",
+        "group": ""
+      },
+      {
+        "key": "responsabilidade_reparo_manutencao",
+        "label": "Responsabilidade de reparo/manutencao",
+        "group": ""
+      },
+      {
+        "key": "equipe_necessaria",
+        "label": "Equipe necessária",
+        "group": ""
+      },
+      {
+        "key": "necessidade_de_ambulancia",
+        "label": "Necessidade de ambulancia",
+        "group": ""
+      }
+    ]
+  }
+}

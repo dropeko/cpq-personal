@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" role="img" aria-label="Pasta">
+  <rect x="18" y="88" width="164" height="156" rx="22" fill="#f7d06b" />
+  <path d="M30 102v-18c0-10 8-18 18-18h36c8 0 15-3 20-8l9-9c5-5 12-8 20-8h19c10 0 18 8 18 18v43H30z" fill="#ffd978" />
+  <path d="M30 114h140" stroke="#fce4a0" stroke-width="8" stroke-linecap="round" />
+</svg>

@@ -1,0 +1,126 @@
+{
+  "id": "PROP-IRIS-001",
+  "nome": "Proposta Técnica - Inspeção por IRIS",
+  "proposalType": "IRIS",
+  "descricaoResumida": "Inspeção por IRIS em trocadores de calor",
+  "servicoDesc": "Execução de inspeção por IRIS (Internal Rotary Inspection System) para avaliação de integridade de tubos de trocadores de calor.",
+  "objetivo": "Estabelecer as condições técnicas e comerciais para execução de inspeção por IRIS, visando identificar perdas de espessura, corrosão e degradações internas em tubos, contribuindo para a integridade e confiabilidade operacional dos equipamentos.",
+  "escopo": [
+    "Mobilização da equipe técnica e equipamentos",
+    "Integração e treinamentos obrigatórios",
+    "Execução de inspeção IRIS nos tubos especificados",
+    "Verificação das condições de limpeza e inundação dos tubos",
+    "Coleta e processamento de dados de espessura",
+    "Análise técnica dos resultados obtidos",
+    "Emissão de relatório preliminar",
+    "Elaboração de relatório final com laudos e recomendações"
+  ],
+  "foraEscopo": [
+    "Montagem de andaimes ou meios de acesso",
+    "Limpeza e preparo dos tubos",
+    "Desmontagem ou montagem de equipamentos",
+    "Fornecimento de gerador de energia",
+    "Execução de reparos",
+    "Laudos de vida remanescente não contratados",
+    "Fornecimento de relatórios impressos",
+    "Fornecimento de canteiro de obras",
+    "Transporte interno de equipamentos",
+    "Ensaios adicionais não previstos"
+  ],
+  "metodologiaIntro": "A inspeção por IRIS é realizada com o uso de uma sonda rotativa inserida no interior dos tubos, utilizando água como meio acoplante para transmissão do sinal ultrassônico, permitindo a identificação precisa de perdas de espessura e descontinuidades.",
+  "metodologiaEtapas": [
+    "Mobilização da equipe e equipamentos",
+    "Integração e treinamentos obrigatórios",
+    "Acesso ao local de inspeção",
+    "Verificação da limpeza e inundação dos tubos",
+    "Montagem e configuração do sistema IRIS",
+    "Execução das medições tubo a tubo",
+    "Processamento dos dados coletados",
+    "Análise preliminar dos resultados",
+    "Emissão de relatório preliminar",
+    "Elaboração do relatório final"
+  ],
+  "entregaveis": [
+    "Relatório preliminar com dados coletados",
+    "Relatório final com análise técnica",
+    "Laudo de integridade dos tubos",
+    "Mapas de espessura",
+    "Planilhas de medições",
+    "Certificados de calibração dos equipamentos",
+    "Registro fotográfico (quando aplicável)",
+    "Arquivos digitais com dados brutos"
+  ],
+  "premissas": [
+    "A contratante fornecerá documentação técnica necessária",
+    "Os serviços serão realizados em dias úteis com jornada de 8 horas",
+    "Os tubos estarão limpos e preparados para inspeção",
+    "A contratante fornecerá energia elétrica e água",
+    "Acesso aos equipamentos será garantido",
+    "Condições de segurança conforme PPRA e PCMSO",
+    "Liberação de acesso antes da mobilização",
+    "Disponibilização de ponto de apoio",
+    "Desmontagens serão responsabilidade da contratante",
+    "Tubos deverão estar inundados antes da inspeção"
+  ],
+  "responsabilidadesIsq": [
+    "Fornecimento de mão de obra qualificada",
+    "Fornecimento de equipamentos IRIS",
+    "Certificação e calibração dos equipamentos",
+    "Emissão de ART",
+    "Execução técnica dos serviços",
+    "Elaboração de relatórios técnicos",
+    "Fornecimento de EPIs básicos",
+    "Transporte da equipe",
+    "Hospedagem e alimentação da equipe",
+    "Suporte técnico durante todo o projeto"
+  ],
+  "responsabilidadesCliente": [
+    "Garantir acesso aos equipamentos",
+    "Preparar e limpar os tubos",
+    "Fornecer energia elétrica",
+    "Fornecer água e infraestrutura",
+    "Disponibilizar técnico de segurança",
+    "Fornecer documentação técnica",
+    "Apoiar na logística interna",
+    "Autorizar início das atividades",
+    "Liberar equipamentos para ensaio",
+    "Fornecer atestados de capacidade técnica"
+  ],
+  "prazoExecucao": "5 dias",
+  "diasMobilizacao": "30 dias",
+  "prazoContrato": "30 dias",
+  "jornada": "8 horas",
+  "prazoPagamentoDias": "30 dias",
+  "validadePropostaDias": "30 dias",
+  "prazoAvaliacaoDocumentosDias": "5 dias",
+  "indiceReajuste": "IPCA",
+  "jurosMultas": "Multa de 2% e juros de 1% ao mês por atraso",
+  "valueTable": {
+    "columns": {
+      "item": "Item",
+      "quantity": "Quantidade",
+      "unitPrice": "Valor Unitário",
+      "total": "Total"
+    },
+    "rows": {
+      "item": "Inspeção IRIS",
+      "quantity": "1",
+      "unitPrice": "",
+      "total": ""
+    }
+  },
+  "measurementPlan": [
+    {
+      "stage": "Mobilização",
+      "percent": "30%"
+    },
+    {
+      "stage": "Execução",
+      "percent": "40%"
+    },
+    {
+      "stage": "Entrega de Relatório",
+      "percent": "30%"
+    }
+  ]
+}

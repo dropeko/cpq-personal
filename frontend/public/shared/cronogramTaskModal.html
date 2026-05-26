@@ -1,0 +1,24 @@
+<div class="panel" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
+  <header>
+    <h3 id="taskModalTitle">Nova tarefa</h3>
+    <button class="btn sm" id="taskModalClose" type="button" aria-label="Fechar">Fechar</button>
+  </header>
+  <div class="content">
+    <label class="li-box-title" for="taskNameInput">Nome da tarefa</label>
+    <input id="taskNameInput" type="text" placeholder="Nome da tarefa" />
+    <label class="li-box-title" for="taskStageInput" style="margin-top:10px">Etapa</label>
+    <input id="taskStageInput" type="number" min="1" step="1" placeholder="1" />
+    <label class="li-box-title" for="taskPlaceSelect" style="margin-top:10px">Local de execução</label>
+    <select id="taskPlaceSelect">
+      <option value="campo">Campo</option>
+      <option value="escritorio">Escritorio</option>
+    </select>
+    <label class="li-box-title" for="taskPredecessorSelect" style="margin-top:10px">Predecessor</label>
+    <select id="taskPredecessorSelect"></select>
+    <div class="muted" style="margin-top:6px">Dica: pressione Enter para adicionar.</div>
+  </div>
+  <footer>
+    <button class="btn" id="taskModalCancel" type="button">Cancelar</button>
+    <button class="btn primary" id="taskModalSave" type="button">Adicionar</button>
+  </footer>
+</div>

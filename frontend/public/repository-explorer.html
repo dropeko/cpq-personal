@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repositorio Online | smartCPQ</title>
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/repository-explorer.css">
+</head>
+<body class="repo-page">
+  <div class="shell">
+    <div id="sidebar-container"></div>
+
+    <main class="content repo-content">
+      <section class="repo-hero">
+        <div class="repo-hero-head">
+          <div>
+            <p class="eyebrow">SharePoint Graph Explorer</p>
+            <h1>Repositorio Online</h1>
+            <p class="subtitle">
+              Navegue pelas pastas do projeto no SharePoint e localize arquivos de forma rapida.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="repoSetupSection" class="card setup-card" hidden>
+        <h2>Configurar repositorio</h2>
+        <p class="subtitle">
+          Nenhum repositorio cadastrado. Preencha os dados para mapear Site/Drive no banco.
+        </p>
+        <form id="repoSetupForm" class="setup-form">
+          <label>Nome
+            <input name="name" type="text" required placeholder="Ex: Engenharia de Propostas">
+          </label>
+          <label>Site ID (opcional se usar Host + Site Path)
+            <input name="siteId" type="text" placeholder="siteId">
+          </label>
+          <label>Drive ID
+            <input name="driveId" type="text" required placeholder="document library driveId">
+          </label>
+          <label>Root Folder ID (opcional)
+            <input name="rootFolderId" type="text" placeholder="id da pasta raiz do repositorio">
+          </label>
+          <label>Root Path (opcional)
+            <input name="rootPath" type="text" placeholder="Ex: repositorio/cpq">
+          </label>
+          <label>Hostname (opcional)
+            <input name="hostname" type="text" placeholder="tenant.sharepoint.com">
+          </label>
+          <label>Site Path (opcional)
+            <input name="sitePath" type="text" placeholder="/sites/MinhaArea">
+          </label>
+          <button class="btn primary" type="submit">Salvar repositorio</button>
+        </form>
+      </section>
+
+      <section id="explorerSection" class="card explorer-card" hidden>
+        <div class="toolbar">
+          <div class="toolbar-group repo-selector">
+            <label for="repoSelect">Repositorio</label>
+            <select id="repoSelect"></select>
+          </div>
+
+          <div class="toolbar-group search-group">
+            <label for="itemSearchInput">Buscar nesta pasta</label>
+            <input id="itemSearchInput" type="search" placeholder="Digite o nome do arquivo ou pasta">
+          </div>
+
+          <div class="toolbar-group actions">
+            <button id="newFolderBtn" class="btn ghost" type="button">Nova pasta</button>
+            <button id="syncBtn" class="btn ghost" type="button">Sincronizar delta</button>
+            <button id="refreshBtn" class="btn ghost" type="button">Atualizar</button>
+          </div>
+        </div>
+
+        <div class="path-line">
+          <span class="path-label">Caminho atual</span>
+          <strong id="currentPathLabel">/</strong>
+        </div>
+
+        <nav id="breadcrumbs" class="breadcrumbs" aria-label="Breadcrumb"></nav>
+
+        <div id="dropZone" class="drop-zone">
+          <div class="drop-zone-head">
+            <p class="drop-hint">Arraste arquivos para enviar para esta pasta.</p>
+            <span id="visibleItemsSummary" class="table-summary">0 de 0 itens</span>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nome</th>
+                  <th>Tipo</th>
+                  <th>Tamanho</th>
+                  <th>Modificado</th>
+                  <th>Acoes</th>
+                </tr>
+              </thead>
+              <tbody id="itemsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="previewModal" class="preview-modal" hidden>
+    <div class="preview-dialog">
+      <div class="preview-head">
+        <h3 id="previewTitle">Preview</h3>
+        <button id="closePreviewBtn" class="btn ghost" type="button">Fechar</button>
+      </div>
+      <iframe id="previewFrame" title="Pre-visualizacao"></iframe>
+      <p id="previewFallback" class="subtitle" hidden>
+        Nao foi possivel incorporar o preview.
+        <a id="previewLink" target="_blank" rel="noreferrer noopener">Abrir em nova aba</a>.
+      </p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script type="module" src="../src/repository-explorer.js"></script>
+</body>
+</html>

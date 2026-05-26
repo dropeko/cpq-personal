@@ -1,0 +1,181 @@
+<div id="logGenItemModal" class="modal" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="logGenItemTitle" style="min-width:560px;max-width:720px">
+    <header style="display:flex;align-items:center;justify-content:space-between">
+      <h3 id="logGenItemTitle" style="margin:0;display:flex;gap:8px;align-items:center">
+        <img class="ico ico-18" src="assets/icons/plus.svg" alt="">
+        <span>Novo item de logística</span>
+      </h3>
+      <button class="btn sm" id="lgimClose" type="button">Fechar</button>
+    </header>
+    <div class="content">
+      <div class="grid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div>
+          <label class="lbl">Tipo</label>
+          <select id="lgimType">
+            <option value="vehicle">Veículo</option>
+            <option value="plane">Avião</option>
+            <option value="bus">Ônibus</option>
+            <option value="uber">Uber/Taxi</option>
+            <option value="lodging">Hospedagem</option>
+            <option value="other">Outro</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl">Descrição</label>
+          <input id="lgimDesc" type="text" placeholder="Ex.: 2 passagens GRU → SSA">
+        </div>
+      </div>
+
+      <!-- Veículo -->
+      <fieldset id="lgimVehicle" style="margin-top:12px">
+        <legend>Veículo</legend>
+        <div class="grid" style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px">
+          <div><label class="lbl">Dias</label><input id="lgim_v_days" type="number" min="0" step="1" value="0"></div>
+          <div><label class="lbl">Diária (R$)</label><input id="lgim_v_daily" type="number" min="0" step="0.01" value="0"></div>
+          <div><label class="lbl">Km/dia</label><input id="lgim_v_kmday" type="number" min="0" step="1" value="0"></div>
+          <div><label class="lbl">Consumo (km/L)</label><input id="lgim_v_cons" type="number" min="0" step="0.01" value="0"></div>
+          <div><label class="lbl">Comb. (R$/L)</label><input id="lgim_v_fuel" type="number" min="0" step="0.01" value="0"></div>
+          <div><label class="lbl">Qtd. carros</label><input id="lgim_v_count" type="number" min="1" step="1" value="1"></div>
+        </div>
+      </fieldset>
+
+      <!-- Aéreo -->
+      <fieldset id="lgimPlane" style="margin-top:12px" hidden>
+        <legend>Aéreo</legend>
+        <div class="grid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">
+          <div><label class="lbl">Ida (R$)</label><input id="lgim_p_go" type="number" min="0" step="0.01" value="0"></div>
+          <div><label class="lbl">Volta (R$)</label><input id="lgim_p_back" type="number" min="0" step="0.01" value="0"></div>
+        </div>
+      </fieldset>
+
+      <!-- Ônibus -->
+      <fieldset id="lgimBus" style="margin-top:12px" hidden>
+        <legend>Ônibus</legend>
+        <div class="grid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">
+          <div><label class="lbl">Ida (R$)</label><input id="lgim_b_go" type="number" min="0" step="0.01" value="0"></div>
+          <div><label class="lbl">Volta (R$)</label><input id="lgim_b_back" type="number" min="0" step="0.01" value="0"></div>
+        </div>
+      </fieldset>
+
+      <!-- Uber/Taxi -->
+      <fieldset id="lgimUber" style="margin-top:12px" hidden>
+        <legend>Uber/Taxi</legend>
+        <div class="grid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">
+          <div><label class="lbl">Ida (R$)</label><input id="lgim_u_go" type="number" min="0" step="0.01" value="0"></div>
+          <div><label class="lbl">Volta (R$)</label><input id="lgim_u_back" type="number" min="0" step="0.01" value="0"></div>
+        </div>
+      </fieldset>
+
+      <!-- Hospedagem -->
+      <fieldset id="lgimLodging" style="margin-top:12px" hidden>
+        <legend>Hospedagem</legend>
+        <div class="muted" style="margin-bottom:8px">Distribua as funções por tipo de quarto.</div>
+        <div class="lod-role-table-wrap">
+          <table class="lod-role-table">
+            <thead>
+              <tr>
+                <th>Função</th>
+                <th style="text-align:right">Colaboradores</th>
+              </tr>
+            </thead>
+            <tbody id="lgim_lod_role_tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 4px">
+          <div>
+            <label class="lbl">Diárias</label>
+            <input id="lgim_lod_days" type="number" min="1" step="1" value="1">
+          </div>
+          <div class="muted" style="align-self:end">Auto (histograma/cronograma)</div>
+        </div>
+
+        <div class="lodging-section">
+          <div class="lodging-section-head">Quartos single</div>
+          <div class="lodging-grid">
+            <div>
+              <div class="lod-role-list" id="lgim_lod_single_list"></div>
+              <div class="lod-role-actions">
+                <button class="lod-picker-box" id="lgim_lod_single_picker" type="button">
+                  <span class="lod-picker-plus">+</span>
+                  <span class="lod-picker-label">Adicionar função</span>
+                </button>
+              </div>
+            </div>
+            <div>
+              <label class="lbl">Valor do quarto (R$)</label>
+              <input id="lgim_lod_single_price" type="number" min="0" step="0.01" value="0">
+            </div>
+            <div>
+              <label class="lbl">Qtd. quartos</label>
+              <input id="lgim_lod_single_rooms" type="number" min="0" value="0" readonly>
+            </div>
+          </div>
+        </div>
+
+        <div class="lodging-section">
+          <div class="lodging-section-head">Quartos duplos</div>
+          <div class="lodging-grid">
+            <div>
+              <div class="lod-role-list" id="lgim_lod_double_list"></div>
+              <div class="lod-role-actions">
+                <button class="lod-picker-box" id="lgim_lod_double_picker" type="button">
+                  <span class="lod-picker-plus">+</span>
+                  <span class="lod-picker-label">Adicionar função</span>
+                </button>
+              </div>
+            </div>
+            <div>
+              <label class="lbl">Valor do quarto (R$)</label>
+              <input id="lgim_lod_double_price" type="number" min="0" step="0.01" value="0">
+            </div>
+            <div>
+              <label class="lbl">Qtd. quartos</label>
+              <input id="lgim_lod_double_rooms" type="number" min="0" value="0" readonly>
+            </div>
+          </div>
+        </div>
+
+        <div class="lodging-section">
+          <div class="lodging-section-head">Quartos triplos</div>
+          <div class="lodging-grid">
+            <div>
+              <div class="lod-role-list" id="lgim_lod_triple_list"></div>
+              <div class="lod-role-actions">
+                <button class="lod-picker-box" id="lgim_lod_triple_picker" type="button">
+                  <span class="lod-picker-plus">+</span>
+                  <span class="lod-picker-label">Adicionar função</span>
+                </button>
+              </div>
+            </div>
+            <div>
+              <label class="lbl">Valor do quarto (R$)</label>
+              <input id="lgim_lod_triple_price" type="number" min="0" step="0.01" value="0">
+            </div>
+            <div>
+              <label class="lbl">Qtd. quartos</label>
+              <input id="lgim_lod_triple_rooms" type="number" min="0" value="0" readonly>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Outro -->
+      <fieldset id="lgimOther" style="margin-top:12px" hidden>
+        <legend>Outro</legend>
+        <div class="grid" style="display:grid;grid-template-columns:1fr;gap:10px">
+          <div><label class="lbl">Subtotal (R$)</label><input id="lgim_o_subtotal" type="number" min="0" step="0.01" value="0"></div>
+        </div>
+      </fieldset>
+
+      <div style="margin-top:12px;text-align:right" class="muted">
+        Subtotal estimado: <b>R$ <span id="lgimSubtotal">0,00</span></b>
+      </div>
+    </div>
+    <footer style="display:flex;justify-content:flex-end;gap:8px">
+      <button class="btn" id="lgimCancel" type="button">Cancelar</button>
+      <button class="btn primary" id="lgimOk" type="button">Adicionar</button>
+    </footer>
+  </div>
+</div>
+

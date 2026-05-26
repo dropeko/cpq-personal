@@ -1,0 +1,24 @@
+<div class="panel" role="dialog" aria-modal="true" aria-labelledby="duplicateQuoteTitle">
+  <header>
+    <h3 id="duplicateQuoteTitle" style="margin:0">
+      <img class="ico ico-18" src="assets/icons/save_as.svg" alt="">
+      <span>Duplicar cotação</span>
+    </h3>
+    <button class="btn sm" id="duplicateQuoteClose" type="button" aria-label="Fechar">Fechar</button>
+  </header>
+  <div class="content">
+    <div class="muted" style="margin-bottom:6px">
+      Defina o título da nova cotação.
+    </div>
+    <div>
+      <label class="li-box-title" for="duplicateQuoteTitleInput">Título da nova cotação</label>
+      <input id="duplicateQuoteTitleInput" type="text" placeholder="Digite o título da nova cotação" style="width:100%;margin-bottom:12px" />
+    </div>
+    <div id="duplicateQuoteError" class="error-message" style="margin-bottom: 12px;" hidden></div>
+  </div>
+  <footer>
+    <div class="muted">A nova cotação será criada no mesmo negócio.</div>
+    <button class="btn" id="duplicateQuoteCancel" type="button">Cancelar</button>
+    <button class="btn primary" id="duplicateQuoteOk" type="button">Duplicar</button>
+  </footer>
+</div>

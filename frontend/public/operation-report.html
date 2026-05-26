@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Relatorio de operacoes - smartCPQ</title>
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/operation-report.css">
+</head>
+<body class="home-page">
+  <div class="shell">
+    <div id="sidebar-container"></div>
+
+    <main class="content">
+      <section class="wrap card">
+        <div class="report-page-head">
+          <div>
+            <a id="reportBackToProjectLink" class="btn ghost" href="/public/operations.html">Voltar para projeto</a>
+            <h1 id="operationReportPageTitle">Relatorio diario de obra (RDO)</h1>
+            <p class="report-page-subline" id="operationReportProjectInfo">Projeto: -</p>
+          </div>
+          <div class="report-page-actions">
+            <button class="btn primary" type="submit" form="operationReportForm" id="operationReportSaveBtn">Salvar relatorio</button>
+          </div>
+        </div>
+      </section>
+
+      <form id="operationReportForm" class="report-form" autocomplete="off">
+        <section class="report-block">
+          <h2>Detalhes do relatorio</h2>
+          <article class="report-details-table">
+            <div class="report-details-left">
+              <div class="report-logo-wrap">
+                <img src="assets/logo-isq.svg" alt="Logo ISQ">
+              </div>
+              <p class="report-title-center">Relatorio Diario de Obra (RDO)</p>
+              <div class="report-work-row">
+                <label for="reportProjectCodeInput">Obra</label>
+                <input id="reportProjectCodeInput" type="text" placeholder="Codigo da obra">
+              </div>
+            </div>
+            <div class="report-details-right">
+              <div class="report-right-field">
+                <label for="reportNumberInput">Relatorio n*</label>
+                <input id="reportNumberInput" type="number" min="1" step="1" required>
+              </div>
+              <div class="report-right-field">
+                <label for="reportDateInput">Data</label>
+                <input id="reportDateInput" type="date" required>
+              </div>
+              <div class="report-right-field">
+                <label for="reportWeekdayInput">Dia da semana</label>
+                <input id="reportWeekdayInput" type="text" readonly>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="report-block">
+          <h2>Horario de trabalho</h2>
+          <div class="work-hours-grid">
+            <div class="field-grid">
+              <label for="reportWorkStartInput">Entrada</label>
+              <input id="reportWorkStartInput" type="time">
+            </div>
+            <div class="field-grid">
+              <label for="reportWorkEndInput">Saida</label>
+              <input id="reportWorkEndInput" type="time">
+            </div>
+            <div class="field-grid">
+              <label for="reportBreakStartInput">Intervalo entrada</label>
+              <input id="reportBreakStartInput" type="time">
+            </div>
+            <div class="field-grid">
+              <label for="reportBreakEndInput">Intervalo saida</label>
+              <input id="reportBreakEndInput" type="time">
+            </div>
+          </div>
+        </section>
+
+        <section class="report-block">
+          <h2>Condicao climatica</h2>
+          <div class="weather-layout">
+            <div class="weather-panel">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tempo</th>
+                    <th>Condicoes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><label class="weather-option-row"><input id="weatherEnableMorning" type="checkbox" checked>Manha</label></td>
+                    <td>
+                      <label class="weather-option-row"><input type="radio" name="weatherConditionMorning" value="claro" checked>Claro</label>
+                      <label class="weather-option-row"><input type="radio" name="weatherConditionMorning" value="nublado">Nublado</label>
+                      <label class="weather-option-row"><input type="radio" name="weatherConditionMorning" value="chuvoso">Chuvoso</label>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><label class="weather-option-row"><input id="weatherEnableAfternoon" type="checkbox" checked>Tarde</label></td>
+                    <td>
+                      <label class="weather-option-row"><input type="radio" name="weatherConditionAfternoon" value="claro" checked>Claro</label>
+                      <label class="weather-option-row"><input type="radio" name="weatherConditionAfternoon" value="nublado">Nublado</label>
+                      <label class="weather-option-row"><input type="radio" name="weatherConditionAfternoon" value="chuvoso">Chuvoso</label>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><label class="weather-option-row"><input id="weatherEnableNight" type="checkbox">Noite</label></td>
+                    <td>
+                      <label class="weather-option-row"><input type="radio" name="weatherConditionNight" value="claro" checked>Claro</label>
+                      <label class="weather-option-row"><input type="radio" name="weatherConditionNight" value="nublado">Nublado</label>
+                      <label class="weather-option-row"><input type="radio" name="weatherConditionNight" value="chuvoso">Chuvoso</label>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="weather-panel">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Condicao</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <label class="weather-option-row"><input type="radio" name="weatherWorkabilityMorning" value="praticavel" checked>Praticavel</label>
+                      <label class="weather-option-row"><input type="radio" name="weatherWorkabilityMorning" value="impraticavel">Impraticavel</label>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <label class="weather-option-row"><input type="radio" name="weatherWorkabilityAfternoon" value="praticavel" checked>Praticavel</label>
+                      <label class="weather-option-row"><input type="radio" name="weatherWorkabilityAfternoon" value="impraticavel">Impraticavel</label>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <label class="weather-option-row"><input type="radio" name="weatherWorkabilityNight" value="praticavel" checked>Praticavel</label>
+                      <label class="weather-option-row"><input type="radio" name="weatherWorkabilityNight" value="impraticavel">Impraticavel</label>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="field-grid">
+              <label for="weatherRainIndexInput">Indice pluviometrico (mm)</label>
+              <input id="weatherRainIndexInput" type="number" min="0" step="0.1" placeholder="Ex.: 5.30">
+            </div>
+          </div>
+        </section>
+
+        <section class="report-block">
+          <div class="list-section-head">
+            <h3>Mao de obra (<span data-section-count="labor">0</span>)</h3>
+            <button class="btn primary" type="button" data-add-section="labor">+ Adicionar</button>
+          </div>
+          <div class="list-items" id="reportListLabor"></div>
+        </section>
+
+        <section class="report-block">
+          <div class="list-section-head">
+            <h3>Equipamentos (<span data-section-count="equipments">0</span>)</h3>
+            <button class="btn primary" type="button" data-add-section="equipments">+ Adicionar</button>
+          </div>
+          <div class="list-items" id="reportListEquipments"></div>
+        </section>
+
+        <section class="report-block">
+          <div class="list-section-head">
+            <h3>Atividades (<span data-section-count="activities">0</span>)</h3>
+            <button class="btn primary" type="button" data-add-section="activities">+ Adicionar</button>
+          </div>
+          <div class="list-items" id="reportListActivities"></div>
+        </section>
+
+        <section class="report-block">
+          <div class="list-section-head">
+            <h3>Ocorrencias (<span data-section-count="occurrences">0</span>)</h3>
+            <button class="btn primary" type="button" data-add-section="occurrences">+ Adicionar</button>
+          </div>
+          <div class="list-items" id="reportListOccurrences"></div>
+        </section>
+
+        <section class="report-block">
+          <div class="list-section-head">
+            <h3>Comentarios (<span data-section-count="comments">0</span>)</h3>
+            <button class="btn primary" type="button" data-add-section="comments">+ Adicionar</button>
+          </div>
+          <div class="list-items" id="reportListComments"></div>
+        </section>
+
+        <section class="report-block">
+          <div class="list-section-head">
+            <h3>Fotos (<span data-section-count="photos">0</span>)</h3>
+            <button class="btn primary" type="button" data-add-section="photos">+ Adicionar</button>
+          </div>
+          <div class="list-items" id="reportListPhotos"></div>
+        </section>
+
+        <section class="report-block">
+          <div class="list-section-head">
+            <h3>Anexos (<span data-section-count="attachments">0</span>)</h3>
+            <button class="btn primary" type="button" data-add-section="attachments">+ Adicionar</button>
+          </div>
+          <div class="list-items" id="reportListAttachments"></div>
+        </section>
+
+        <div class="report-footer">
+          <span id="operationReportStatus" class="report-status"></span>
+          <button class="btn primary" type="submit" id="operationReportSaveBtnFooter">Salvar relatorio</button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <div class="template-modal" id="laborTemplateModal" hidden>
+    <article class="template-modal-card" role="dialog" aria-modal="true" aria-labelledby="laborTemplateTitle">
+      <header class="template-modal-head">
+        <h3 id="laborTemplateTitle">Adicionar mao de obra <span>(Padrao)</span></h3>
+        <button class="template-close-btn" type="button" data-modal-close="labor">&times;</button>
+      </header>
+      <div class="template-modal-body">
+        <div class="template-toolbar">
+          <input class="template-input" id="laborTemplateSearchInput" type="search" placeholder="Pesquisa">
+          <select class="template-select" id="laborTemplateGroupSelect">
+            <option value="all">Todos os grupos</option>
+            <option value="own">Mao de Obra Propria</option>
+            <option value="custom">Personalizado</option>
+            <option value="thirdParty">Terceiros</option>
+          </select>
+        </div>
+        <div>
+          <p class="template-muted"><strong id="laborTemplateGroupLabel">Mao de Obra Propria</strong></p>
+          <div class="template-list" id="laborTemplateList"></div>
+        </div>
+      </div>
+      <footer class="template-foot">
+        <button class="btn ghost" id="laborTemplateAddCustomBtn" type="button">Adicionar nova mao de obra</button>
+        <div class="template-actions">
+          <button class="btn ghost" type="button" data-modal-close="labor">Fechar</button>
+          <button class="btn primary" id="laborTemplateSaveBtn" type="button">Salvar</button>
+        </div>
+      </footer>
+    </article>
+  </div>
+
+  <div class="template-modal" id="equipmentTemplateModal" hidden>
+    <article class="template-modal-card" role="dialog" aria-modal="true" aria-labelledby="equipmentTemplateTitle">
+      <header class="template-modal-head">
+        <h3 id="equipmentTemplateTitle">Adicionar equipamento</h3>
+        <button class="template-close-btn" type="button" data-modal-close="equipments">&times;</button>
+      </header>
+      <div class="template-modal-body">
+        <input class="template-input" id="equipmentTemplateSearchInput" type="search" placeholder="Pesquisa">
+        <div class="template-list" id="equipmentTemplateList"></div>
+      </div>
+      <footer class="template-foot">
+        <button class="btn ghost" id="equipmentTemplateAddCustomBtn" type="button">Adicionar novo equipamento</button>
+        <div class="template-actions">
+          <button class="btn ghost" type="button" data-modal-close="equipments">Fechar</button>
+          <button class="btn primary" id="equipmentTemplateSaveBtn" type="button">Salvar</button>
+        </div>
+      </footer>
+    </article>
+  </div>
+
+  <div class="template-modal" id="activityTemplateModal" hidden>
+    <article class="template-modal-card" role="dialog" aria-modal="true" aria-labelledby="activityTemplateTitle">
+      <header class="template-modal-head">
+        <h3 id="activityTemplateTitle">Adicionar atividade <span>(Avulsa)</span></h3>
+        <button class="template-close-btn" type="button" data-modal-close="activities">&times;</button>
+      </header>
+      <div class="template-modal-body">
+        <div class="template-field">
+          <label for="activityTemplateDescriptionInput">Descricao *</label>
+          <textarea class="template-textarea" id="activityTemplateDescriptionInput"></textarea>
+        </div>
+        <label class="template-checkbox-line" for="activityTemplateMoreOptionsInput">
+          <input id="activityTemplateMoreOptionsInput" type="checkbox">
+          Exibir mais opcoes
+        </label>
+        <div class="template-inline-grid is-hidden" id="activityTemplateMoreFields">
+          <div class="template-field">
+            <label for="activityTemplatePercentInput">Porcentagem (%)</label>
+            <input class="template-input" id="activityTemplatePercentInput" type="number" min="0" max="100" step="0.01">
+          </div>
+          <div class="template-field">
+            <label for="activityTemplateStatusSelect">Status</label>
+            <select class="template-select" id="activityTemplateStatusSelect">
+              <option value="Em andamento">Em andamento</option>
+              <option value="Concluida">Concluida</option>
+              <option value="Pendente">Pendente</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <footer class="template-foot">
+        <span></span>
+        <div class="template-actions">
+          <button class="btn ghost" type="button" data-modal-close="activities">Fechar</button>
+          <button class="btn primary" id="activityTemplateSaveBtn" type="button">Salvar</button>
+        </div>
+      </footer>
+    </article>
+  </div>
+
+  <div class="template-modal" id="occurrenceTemplateModal" hidden>
+    <article class="template-modal-card" role="dialog" aria-modal="true" aria-labelledby="occurrenceTemplateTitle">
+      <header class="template-modal-head">
+        <h3 id="occurrenceTemplateTitle">Adicionar ocorrencia</h3>
+        <button class="template-close-btn" type="button" data-modal-close="occurrences">&times;</button>
+      </header>
+      <div class="template-modal-body">
+        <div class="template-field">
+          <label for="occurrenceTemplateDescriptionInput">Descricao *</label>
+          <textarea class="template-textarea" id="occurrenceTemplateDescriptionInput"></textarea>
+        </div>
+        <div class="template-field">
+          <label for="occurrenceTemplateTagSelect">Tipos de ocorrencia (tags)</label>
+          <select class="template-select" id="occurrenceTemplateTagSelect">
+            <option value="">Selecione as tags</option>
+            <option value="Seguranca">Seguranca</option>
+            <option value="Qualidade">Qualidade</option>
+            <option value="Atraso">Atraso</option>
+            <option value="Equipamento">Equipamento</option>
+          </select>
+        </div>
+        <label class="template-checkbox-line" for="occurrenceTemplateMoreOptionsInput">
+          <input id="occurrenceTemplateMoreOptionsInput" type="checkbox">
+          Exibir mais opcoes
+        </label>
+        <div class="template-field is-hidden" id="occurrenceTemplateMoreFields">
+          <label for="occurrenceTemplateExtraInput">Observacao adicional</label>
+          <textarea class="template-textarea" id="occurrenceTemplateExtraInput"></textarea>
+        </div>
+      </div>
+      <footer class="template-foot">
+        <button class="btn ghost" id="occurrenceTemplateAddTagBtn" type="button">Adicionar nova tag</button>
+        <div class="template-actions">
+          <button class="btn ghost" type="button" data-modal-close="occurrences">Fechar</button>
+          <button class="btn primary" id="occurrenceTemplateSaveBtn" type="button">Salvar</button>
+        </div>
+      </footer>
+    </article>
+  </div>
+
+  <script type="module" src="../src/operation-report.js"></script>
+</body>
+</html>
+

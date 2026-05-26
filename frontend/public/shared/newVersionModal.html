@@ -1,0 +1,28 @@
+<div class="panel" role="dialog" aria-modal="true" aria-labelledby="newVersionTitle">
+  <header>
+    <h3 id="newVersionTitle" style="margin:0">
+      <img class="ico ico-18" src="assets/icons/add.svg" alt="">
+      <span data-i18n="shared.modals.new_version.title">Gerenciar versões do documento</span>
+    </h3>
+    <button class="btn sm" id="newVersionClose" type="button" aria-label="Fechar" data-i18n="shared.close" data-i18n-aria-label="shared.close">Fechar</button>
+  </header>
+  <div class="content">
+    <div class="muted" style="margin-bottom:6px" data-i18n="shared.modals.new_version.description">
+      Selecione a versão base e defina o nome da nova versão.
+    </div>
+    <div>
+      <label class="li-box-title" for="newVersionBaseSelect" data-i18n="shared.modals.new_version.base_version">Versao base</label>
+      <select id="newVersionBaseSelect" style="margin-bottom:12px;width:100%"></select>
+    </div>
+    <div>
+      <label class="li-box-title" for="newVersionName" data-i18n="shared.modals.new_version.new_version_name">Nome da nova versão</label>
+      <input id="newVersionName" type="text" placeholder="Digite o nome da nova versão" data-i18n-placeholder="shared.modals.new_version.name_placeholder" style="width:100%;margin-bottom:12px" />
+    </div>
+    <div id="newVersionError" class="error-message" style="margin-bottom: 12px;" hidden></div>
+  </div>
+  <footer>
+    <div class="muted" data-i18n="shared.modals.new_version.footer_hint">A nova versão será criada a partir da versão selecionada.</div>
+    <button class="btn" id="newVersionCancel" type="button" data-i18n="shared.cancel">Cancelar</button>
+    <button class="btn primary" id="newVersionOk" type="button" data-i18n="shared.modals.new_version.create_btn">Criar versão</button>
+  </footer>
+</div>

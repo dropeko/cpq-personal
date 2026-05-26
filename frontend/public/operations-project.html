@@ -1,0 +1,2657 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Projeto de Operações - smartCPQ</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <style>
+    body.home-page {
+      --repo-bg: #f3f7fc;
+      --repo-panel: #ffffff;
+      --repo-line: #d9e4f3;
+      --repo-text: #0f172a;
+      --repo-muted: #4f5d75;
+      --repo-brand: #0f766e;
+      --repo-brand-strong: #115e59;
+      --repo-warning: #b45309;
+      --repo-danger: #be123c;
+      --repo-soft: #edf3ff;
+      font-family: 'Space Grotesk', 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color: var(--repo-text);
+      background:
+        radial-gradient(1200px 500px at -12% -12%, rgba(14, 165, 233, 0.2), transparent 58%),
+        radial-gradient(1100px 520px at 112% -8%, rgba(52, 211, 153, 0.16), transparent 56%),
+        var(--repo-bg);
+    }
+    .content {
+      padding: 14px 26px 32px;
+      display: grid;
+      gap: 10px;
+    }
+    .wrap.card {
+      border-radius: 18px;
+      padding: 16px 18px;
+      border: 1px solid var(--repo-line);
+      box-shadow: 0 14px 40px rgba(15, 23, 42, 0.08);
+      background: var(--repo-panel);
+      width: 100%;
+      max-width: none;
+      margin: 0;
+    }
+    .project-header {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+      color: var(--repo-text);
+      isolation: isolate;
+      display: grid;
+      gap: 10px;
+    }
+    .project-header > .project-top-actions {
+      justify-content: flex-start;
+      padding-right: min(62%, 660px);
+    }
+    .project-header .wrap.card,
+    .project-header .meta-card {
+      border-color: var(--repo-line);
+      box-shadow: none;
+      background: #ffffff;
+    }
+    .project-header-corner-meta {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      z-index: 2;
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      max-width: min(62%, 660px);
+    }
+    .project-corner-item {
+      border: 1px solid var(--repo-line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.34);
+      padding: 6px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 34px;
+      max-width: 100%;
+    }
+    .project-corner-item .label {
+      margin: 0;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      color: var(--repo-muted);
+      white-space: nowrap;
+    }
+    .project-corner-item .value {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--repo-text);
+      min-width: 0;
+      word-break: break-word;
+    }
+    .project-corner-item .origin-business-link {
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: inline-block;
+      max-width: 300px;
+    }
+    .project-origin-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .project-corner-edit-btn {
+      width: 32px;
+      min-width: 32px;
+      height: 32px;
+      padding: 0;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: none;
+      flex: 0 0 auto;
+    }
+    .project-corner-edit-btn .ico {
+      width: 15px;
+      height: 15px;
+    }
+    .project-corner-item.stage-corner {
+      position: relative;
+    }
+    .stage-badge-btn {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      font: inherit;
+    }
+    .stage-badge-btn:disabled {
+      cursor: default;
+      opacity: 0.75;
+    }
+    .stage-quick-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      min-width: 210px;
+      border: 1px solid #c8d7ee;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+      padding: 6px;
+      display: grid;
+      gap: 4px;
+      z-index: 15;
+    }
+    .stage-quick-menu[hidden] {
+      display: none;
+    }
+    .stage-quick-option {
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: #f8fbff;
+      color: #0f172a;
+      text-align: left;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 10px;
+      cursor: pointer;
+    }
+    .stage-quick-option:hover {
+      background: #eff6ff;
+      border-color: #c8d7ee;
+    }
+    .stage-quick-option.is-current {
+      background: #dbeafe;
+      border-color: #93c5fd;
+      color: #1d4ed8;
+    }
+    .project-top-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .project-breadcrumb-row {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      min-height: 38px;
+    }
+    .project-breadcrumb-row .doc-path {
+      align-items: center;
+      gap: 8px;
+    }
+    .project-breadcrumb-row .doc-crumb.current {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--repo-text);
+      line-height: 1.15;
+    }
+    .project-breadcrumb-row .doc-sep {
+      color: #94a3b8;
+    }
+    .project-top-actions .btn {
+      border-radius: 12px;
+      padding: 10px 14px;
+      box-shadow: 0 10px 30px rgba(8, 47, 73, 0.12);
+    }
+    .project-top-actions .btn.icon-only {
+      width: 44px;
+      min-width: 44px;
+      height: 44px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .project-top-actions .btn.icon-only .ico {
+      width: 18px;
+      height: 18px;
+    }
+    .project-header::before,
+    .project-header::after {
+      content: '';
+      position: absolute;
+      border-radius: 999px;
+      pointer-events: none;
+      display: none;
+    }
+    .project-header::before {
+      width: 380px;
+      height: 380px;
+      right: -120px;
+      top: -140px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.38), transparent 60%);
+    }
+    .project-header::after {
+      width: 320px;
+      height: 320px;
+      left: -80px;
+      bottom: -160px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.28), transparent 65%);
+    }
+    .project-header-layout {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 10px;
+      align-items: stretch;
+    }
+    .project-header h1 {
+      margin: 8px 0 4px;
+      color: var(--repo-text);
+      font-size: 28px;
+      letter-spacing: -0.01em;
+    }
+    .header-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      background: var(--repo-soft);
+      color: #0f4d77;
+    }
+    .header-subline {
+      margin: 0;
+      max-width: 720px;
+      color: var(--repo-muted);
+      line-height: 1.5;
+    }
+    .header-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      background: var(--repo-soft);
+      color: #0f4d77;
+    }
+    .hero-pill.stage {
+      background: rgba(15, 118, 110, 0.12);
+      border-color: rgba(15, 118, 110, 0.28);
+    }
+    .project-header[data-stage="Contrato em andamento"] .hero-pill.stage {
+      background: rgba(180, 83, 9, 0.12);
+      border-color: rgba(180, 83, 9, 0.28);
+    }
+    .project-header[data-stage="Contrato encerrado"] .hero-pill.stage,
+    .project-header[data-stage="Fechamento"] .hero-pill.stage {
+      background: rgba(15, 118, 110, 0.12);
+      border-color: rgba(15, 118, 110, 0.28);
+    }
+    .hero-pill.meta {
+      background: #f8fbff;
+    }
+    .header-card.billing-summary-card {
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+    }
+    .header-card.billing-summary-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(8, 47, 73, 0.14);
+      border-color: rgba(15, 118, 110, 0.35);
+    }
+    .header-card.billing-summary-card:focus-visible {
+      outline: 2px solid rgba(15, 118, 110, 0.55);
+      outline-offset: 2px;
+    }
+    .header-card.billing-summary-card.is-disabled {
+      cursor: default;
+      opacity: 0.75;
+      transform: none;
+      box-shadow: none;
+    }
+    .origin-business-link {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+    }
+    .origin-business-link.is-disabled {
+      text-decoration: none;
+      opacity: 0.7;
+      pointer-events: none;
+      cursor: default;
+    }
+    .project-header-side {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+      align-items: stretch;
+    }
+    .project-header-info-card,
+    .project-header-side .sharepoint-card {
+      height: 100%;
+      min-height: 340px;
+    }
+    .project-header-info-card {
+      border: 1px solid var(--repo-line);
+      border-radius: 12px;
+      padding: 12px;
+      background: #f8fbff;
+      box-shadow: none;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      gap: 10px;
+    }
+    .project-combined-info-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: start;
+    }
+    .project-combined-info-grid .project-field:nth-child(2),
+    .project-combined-info-grid .project-field:nth-child(11),
+    .project-combined-info-grid .project-static-field {
+      grid-column: span 2;
+    }
+    .project-stage-tracker {
+      border: 1px solid var(--repo-line);
+      border-radius: 14px;
+      background: #ffffff;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+      padding: 12px 16px;
+      display: grid;
+      grid-template-columns: auto minmax(24px, 1fr) auto minmax(24px, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+    }
+    .project-stage-step {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--repo-muted);
+      font-weight: 700;
+      min-width: 0;
+    }
+    .project-stage-index {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      flex: 0 0 auto;
+    }
+    .project-stage-name {
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .project-stage-line {
+      height: 2px;
+      border-radius: 999px;
+      background: #e2e8f0;
+    }
+    .project-stage-step.is-complete,
+    .project-stage-step.is-active {
+      color: var(--repo-brand-strong);
+    }
+    .project-stage-step.is-complete .project-stage-index,
+    .project-stage-step.is-active .project-stage-index {
+      background: var(--repo-brand);
+      border-color: var(--repo-brand-strong);
+      color: #ffffff;
+    }
+    .project-stage-step.is-active .project-stage-index {
+      box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.16);
+    }
+    .project-stage-line.is-complete {
+      background: var(--repo-brand);
+    }
+    .project-page-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 0;
+      padding: 0;
+      border: 1px solid var(--repo-line);
+      border-bottom: none;
+      border-radius: 12px 12px 0 0;
+      background: #f8fbff;
+      width: fit-content;
+      box-shadow: none;
+      transform: translateY(1px);
+      overflow: hidden;
+    }
+    .project-page-tab {
+      border: 1px solid transparent;
+      border-bottom: none;
+      border-radius: 0;
+      background: transparent;
+      color: #475569;
+      cursor: pointer;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      min-width: 136px;
+      padding: 12px 20px 13px;
+    }
+    .project-page-tab + .project-page-tab {
+      border-left-color: var(--repo-line);
+    }
+    .project-page-tab:hover {
+      background: #ffffff;
+      color: #0f172a;
+    }
+    .project-page-tab.is-active {
+      background: #ffffff;
+      border-color: transparent;
+      color: var(--repo-brand-strong);
+      box-shadow: inset 0 2px 0 rgba(15, 118, 110, 0.26);
+    }
+    .project-tab-panel {
+      display: grid;
+      gap: 16px;
+    }
+    .project-tab-panel[hidden] {
+      display: none;
+    }
+    .project-control-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+    }
+    .project-control-block {
+      border: 1px solid var(--repo-line);
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 10px;
+      display: grid;
+      gap: 8px;
+      align-content: start;
+    }
+    .project-control-block h3 {
+      margin: 0;
+      font-size: 13px;
+      color: var(--repo-brand-strong);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .project-control-block .project-page-tabs {
+      width: 100%;
+      box-shadow: none;
+    }
+    .project-control-block .project-page-tab {
+      flex: 1 1 0;
+    }
+    .project-control-actions-grid {
+      display: grid;
+      gap: 8px;
+    }
+    .pending-map-card {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 12px;
+      align-items: center;
+      max-width: 560px;
+    }
+    .pending-map-chart {
+      width: 92px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: conic-gradient(var(--repo-brand) 0deg, var(--repo-brand) 0deg, #e2e8f0 0deg 360deg);
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.08);
+    }
+    .pending-map-chart::after {
+      content: '';
+      width: 58px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.06);
+      grid-area: 1 / 1;
+    }
+    .pending-map-value {
+      grid-area: 1 / 1;
+      position: relative;
+      z-index: 1;
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .pending-map-copy {
+      display: grid;
+      gap: 8px;
+      min-width: 0;
+    }
+    .pending-map-copy p {
+      margin: 0;
+    }
+    .pending-map-status {
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+    }
+    .pending-map-detail {
+      font-size: 12px;
+      color: var(--repo-muted);
+      line-height: 1.45;
+    }
+    .pending-map-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .project-finance-panel {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .project-finance-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .project-finance-chart {
+      position: relative;
+      width: 100%;
+      min-height: 220px;
+      font-family: var(--font-sans, 'Space Grotesk', 'Inter', system-ui, sans-serif);
+    }
+    .project-finance-line-chart {
+      width: 100%;
+      min-height: 220px;
+      display: block;
+    }
+    .project-finance-empty {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      text-align: center;
+      color: var(--repo-muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .project-finance-empty[hidden] {
+      display: none;
+    }
+    .project-finance-chart-bg {
+      fill: var(--color-background-primary, #ffffff);
+      rx: 4px;
+    }
+    .project-finance-axis-grid {
+      stroke: var(--color-border-tertiary, #e2e8f0);
+      stroke-width: 0.5;
+    }
+    .project-finance-axis-line {
+      stroke: var(--color-border-primary, #cbd5e1);
+      stroke-width: 0.8;
+    }
+    .project-finance-axis-label {
+      font-size: 10px;
+      fill: var(--color-text-secondary, #64748b);
+      font-family: inherit;
+    }
+    .project-finance-series {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .project-finance-series-cost {
+      stroke: #e24b4a;
+      stroke-width: 1.8;
+    }
+    .project-finance-series-revenue {
+      stroke: #5dcaa5;
+      stroke-width: 1.5;
+      stroke-dasharray: 5 3;
+    }
+    .project-finance-series-executed {
+      stroke: #1d9e75;
+      stroke-width: 2;
+    }
+    .project-finance-series-shadow-executed {
+      fill: url(#pf-grad-exec);
+    }
+    .project-finance-series-shadow-cost {
+      fill: url(#pf-grad-cost);
+    }
+    .project-finance-end-point {
+      stroke: var(--color-background-primary, #ffffff);
+      stroke-width: 2;
+    }
+    .project-finance-end-point-cost {
+      fill: #e24b4a;
+      r: 3.5;
+    }
+    .project-finance-end-point-revenue {
+      fill: #5dcaa5;
+      r: 3.5;
+    }
+    .project-finance-end-point-executed {
+      fill: #1d9e75;
+      r: 4;
+    }
+    .project-finance-legend {
+      font-size: 10px;
+      fill: var(--color-text-secondary, #64748b);
+      font-family: inherit;
+    }
+    .project-files-sharepoint-card {
+      min-height: 520px;
+      border-radius: 14px;
+      box-shadow: 0 14px 40px rgba(15, 23, 42, 0.08);
+    }
+    .project-main-split {
+      display: grid;
+      grid-template-columns: minmax(280px, 1fr) minmax(0, 2fr);
+      gap: 12px;
+      align-items: start;
+    }
+    .project-main-left,
+    .project-main-right {
+      min-width: 0;
+    }
+    .project-main-right {
+      display: grid;
+      gap: 0;
+      align-items: start;
+    }
+    .project-main-right > .project-page-tabs {
+      width: min(100%, 280px);
+      border-bottom-color: transparent;
+    }
+    .project-main-right > .project-page-tabs + .project-workspace-card {
+      border-top-left-radius: 0;
+    }
+    .project-workspace-card {
+      display: grid;
+      gap: 14px;
+    }
+    .project-details.project-workspace-card .section-head {
+      margin-bottom: 0;
+    }
+    .project-workspace-title-tabs {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .project-info-layout {
+      display: grid;
+      gap: 12px;
+    }
+    .project-info-layout .project-combined-info-grid {
+      grid-template-columns: 1fr;
+    }
+    .project-info-layout .project-combined-info-grid .project-field,
+    .project-info-layout .project-combined-info-grid .project-static-field {
+      grid-column: auto;
+    }
+    .project-info-layout .project-combined-info-grid .project-field:nth-child(6),
+    .project-info-layout .project-combined-info-grid .project-field:nth-child(7),
+    .project-info-layout .project-combined-info-grid .project-static-field {
+      grid-column: auto;
+    }
+    .project-header-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .project-header-card-head .label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--repo-muted);
+      font-weight: 700;
+      margin: 0;
+    }
+    .project-header-info-card .project-grid {
+      gap: 8px;
+      align-content: start;
+    }
+    .project-header-info-card .project-field {
+      border-bottom-color: rgba(148, 163, 184, 0.28);
+      padding-bottom: 8px;
+    }
+    .project-header-info-card .project-field label,
+    .project-static-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--repo-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 0;
+    }
+    .project-header-info-card .project-read-value {
+      color: #0f172a;
+    }
+    .project-header-info-card textarea.project-input {
+      min-height: 76px;
+    }
+    .project-static-field {
+      display: grid;
+      gap: 3px;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.28);
+      padding-bottom: 8px;
+    }
+    .project-static-field:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .project-customer-qna-value {
+      white-space: pre-wrap;
+      line-height: 1.45;
+    }
+    .header-card {
+      border: 1px solid var(--repo-line);
+      border-radius: 12px;
+      padding: 10px;
+      background: #f8fbff;
+      min-height: 74px;
+      display: grid;
+      align-content: center;
+      gap: 4px;
+    }
+    .header-card .label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--repo-muted);
+      font-weight: 700;
+      margin: 0;
+    }
+    .header-card .value {
+      font-size: 14px;
+      color: #0b2430;
+      font-weight: 700;
+      word-break: break-word;
+      margin: 0;
+    }
+    .project-details .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .project-details h3 {
+      margin: 0;
+    }
+    .project-columns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .info-column {
+      border: 1px solid var(--repo-line);
+      border-radius: 14px;
+      padding: 14px 14px 12px;
+      background:
+        linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+      display: grid;
+      gap: 10px;
+      align-content: start;
+    }
+    .info-column h4 {
+      margin: 0;
+      font-size: 14px;
+      color: var(--repo-brand-strong);
+      letter-spacing: 0.01em;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #e6edf8;
+    }
+    .project-grid {
+      display: grid;
+      gap: 10px;
+    }
+    .project-service-crosschecking-grid {
+      gap: 12px;
+    }
+    .project-service-crosschecking-section {
+      border: 1px solid var(--repo-line);
+      border-radius: 12px;
+      padding: 10px;
+      background: #ffffff;
+      display: grid;
+      gap: 8px;
+    }
+    .project-service-crosschecking-section.is-empty {
+      border-color: #facc15;
+      background: #fef9c3;
+    }
+    .project-service-crosschecking-section.is-empty .project-service-crosschecking-title {
+      color: #713f12;
+    }
+    .project-service-crosschecking-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .project-service-crosschecking-title {
+      margin: 0;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--repo-brand-strong);
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .project-service-crosschecking-toggle {
+      border: 1px solid var(--repo-line);
+      border-radius: 999px;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      font-weight: 700;
+      color: var(--repo-brand-strong);
+      background: #f8fbff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .project-service-crosschecking-toggle:hover {
+      border-color: #c8d7ee;
+      background: #f1f7ff;
+    }
+    .project-service-crosschecking-toggle .arrow {
+      font-size: 14px;
+      line-height: 1;
+      transform: rotate(0deg);
+      transition: transform 0.12s ease;
+    }
+    .project-service-crosschecking-toggle.is-expanded .arrow {
+      transform: rotate(90deg);
+    }
+    .project-service-crosschecking-section.is-empty .project-service-crosschecking-toggle {
+      border-color: #facc15;
+      background: #fef3c7;
+      color: #713f12;
+    }
+    .project-service-crosschecking-fields {
+      display: grid;
+      gap: 8px;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 8px;
+    }
+    .project-service-crosschecking-field {
+      display: grid;
+      gap: 3px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+    .project-service-crosschecking-field:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .project-service-crosschecking-field .label {
+      margin: 0;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--repo-muted);
+      font-weight: 700;
+    }
+    .project-service-crosschecking-field .value {
+      margin: 0;
+      color: #0f172a;
+      white-space: pre-wrap;
+      line-height: 1.45;
+    }
+    .project-actions-column .project-grid {
+      gap: 8px;
+    }
+    .project-action-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      font: inherit;
+      appearance: none;
+      color: #0f172a;
+      border: 1px solid #dbe5f4;
+      border-radius: 12px;
+      padding: 12px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+    }
+    .project-action-card:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08);
+      border-color: #c8d7ee;
+    }
+    .project-action-card:disabled {
+      opacity: 0.66;
+      cursor: default;
+    }
+    .project-action-icon-wrap {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid rgba(15, 118, 110, 0.18);
+      background: rgba(15, 118, 110, 0.08);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+    }
+    .project-action-icon {
+      width: 19px;
+      height: 19px;
+      object-fit: contain;
+    }
+    .project-action-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      margin-left: auto;
+      background: #facc15;
+      border: 1px solid #ca8a04;
+      color: #111827;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex: 0 0 auto;
+    }
+    .project-action-card.is-irregular .project-action-dot {
+      background: #dc2626;
+      border-color: #b91c1c;
+      color: #ffffff;
+    }
+    .project-action-card.is-completed .project-action-dot {
+      background: var(--repo-brand);
+      border-color: #15803d;
+      color: #ffffff;
+    }
+    .project-action-card.is-completed .project-action-icon-wrap {
+      background: rgba(22, 163, 74, 0.1);
+      border-color: rgba(22, 163, 74, 0.22);
+    }
+    .project-action-card.is-irregular .project-action-icon-wrap {
+      background: rgba(220, 38, 38, 0.08);
+      border-color: rgba(220, 38, 38, 0.2);
+    }
+    .project-action-body {
+      display: grid;
+      gap: 2px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .project-action-label {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.4;
+      color: #0f172a;
+      font-weight: 600;
+    }
+    .project-action-status {
+      margin: 0;
+      font-size: 12px;
+      color: #a16207;
+      font-weight: 700;
+    }
+    .project-action-status.is-irregular {
+      color: #b91c1c;
+    }
+    .project-action-status.is-completed {
+      color: #166534;
+    }
+    .project-action-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(15, 23, 42, 0.42);
+    }
+    .project-action-modal.is-open {
+      display: flex;
+    }
+    .project-action-modal-card {
+      width: min(96vw, 1240px);
+      max-height: min(92vh, 920px);
+      overflow: auto;
+      border-radius: 16px;
+      border: 1px solid var(--repo-line);
+      background: #ffffff;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.2);
+      padding: 16px;
+      display: grid;
+      gap: 14px;
+    }
+    .project-action-modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .project-action-modal-title {
+      margin: 0;
+      font-size: 18px;
+      color: #0f172a;
+    }
+    .project-action-modal-subtitle {
+      margin: 4px 0 0;
+      color: #475569;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .project-action-modal-meta {
+      border: 1px dashed #dbe5f4;
+      border-radius: 12px;
+      padding: 12px;
+      background: #f8fafc;
+      display: grid;
+      gap: 6px;
+    }
+    .project-action-modal-meta p {
+      margin: 0;
+    }
+    .project-action-modal-meta .status-value {
+      font-weight: 700;
+      color: #a16207;
+    }
+    .project-action-modal-meta .status-value.is-irregular {
+      color: #b91c1c;
+    }
+    .project-action-modal-meta .status-value.is-completed {
+      color: #166534;
+    }
+    .project-action-modal-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+    .project-action-modal[data-mode="launcher"] .project-action-modal-meta,
+    .project-action-modal[data-mode="launcher"] .risk-matrix-panel,
+    .project-action-modal[data-mode="launcher"] .opening-meeting-panel,
+    .project-action-modal[data-mode="launcher"] .art-request-panel,
+    .project-action-modal[data-mode="launcher"] .project-action-generic-panel,
+    .project-action-modal[data-mode="launcher"] .project-action-modal-actions {
+      display: none;
+    }
+    .project-action-modal[data-mode="action"] .project-action-modal-list {
+      display: none;
+    }
+    .project-action-card.is-active {
+      border-color: rgba(15, 118, 110, 0.52);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+    .risk-matrix-panel {
+      border: 1px solid #dbe5f4;
+      border-radius: 12px;
+      background: #f8fafc;
+      padding: 12px;
+      display: grid;
+      gap: 12px;
+    }
+    .art-request-panel {
+      border: 1px solid #dbe5f4;
+      border-radius: 12px;
+      background: #f8fafc;
+      padding: 12px;
+      display: grid;
+      gap: 8px;
+    }
+    .art-request-panel label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--repo-brand-strong);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .art-request-panel textarea {
+      width: 100%;
+      min-height: 120px;
+      border: 1px solid #d6deeb;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font: inherit;
+      resize: vertical;
+      color: #0f172a;
+      background: #ffffff;
+    }
+    .art-request-save-status {
+      min-height: 18px;
+      margin: 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--repo-muted);
+    }
+    .art-request-save-status.is-error {
+      color: #b91c1c;
+    }
+    .art-request-save-status.is-success {
+      color: #166534;
+    }
+    .project-action-generic-panel {
+      border: 1px solid #dbe5f4;
+      border-radius: 12px;
+      background: #f8fafc;
+      padding: 14px;
+      color: #475569;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .project-action-generic-panel p {
+      margin: 0;
+    }
+    .risk-matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .risk-matrix-section {
+      border: 1px solid #dbe5f4;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 10px;
+      display: grid;
+      gap: 8px;
+      align-content: start;
+    }
+    .risk-matrix-section h4 {
+      margin: 0;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #0f172a;
+    }
+    .risk-matrix-field {
+      display: grid;
+      gap: 4px;
+    }
+    .risk-matrix-field label {
+      margin: 0;
+      font-size: 11px;
+      color: #475569;
+      font-weight: 700;
+    }
+    .risk-matrix-field select {
+      border: 1px solid #c8d7ee;
+      border-radius: 8px;
+      background: #ffffff;
+      min-height: 34px;
+      padding: 6px 8px;
+      font: inherit;
+      color: #0f172a;
+    }
+    .risk-matrix-result {
+      display: grid;
+      gap: 6px;
+      border: 1px dashed #c8d7ee;
+      border-radius: 10px;
+      padding: 10px;
+      background: #ffffff;
+    }
+    .risk-matrix-result p {
+      margin: 0;
+      font-size: 13px;
+      color: #0f172a;
+    }
+    .risk-matrix-result strong {
+      color: #0f172a;
+    }
+    .risk-matrix-result .risk-level-low {
+      color: #166534;
+    }
+    .risk-matrix-result .risk-level-medium {
+      color: #a16207;
+    }
+    .risk-matrix-result .risk-level-high {
+      color: #b91c1c;
+    }
+    .risk-matrix-save-status {
+      margin: 0;
+      font-size: 12px;
+      color: var(--repo-muted);
+      min-height: 18px;
+    }
+    .risk-matrix-save-status.is-error {
+      color: #b91c1c;
+    }
+    .risk-matrix-save-status.is-success {
+      color: #166534;
+    }
+    .opening-meeting-panel {
+      border: 1px solid #dbe5f4;
+      border-radius: 12px;
+      background: #f8fafc;
+      padding: 12px;
+      display: grid;
+      gap: 12px;
+      max-height: min(68vh, 720px);
+      overflow: auto;
+    }
+    .opening-meeting-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .opening-meeting-tab {
+      border: 1px solid #dbe5f4;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #475569;
+      cursor: pointer;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 8px 11px;
+      white-space: nowrap;
+    }
+    .opening-meeting-tab.is-active {
+      background: rgba(15, 118, 110, 0.1);
+      border-color: rgba(15, 118, 110, 0.38);
+      color: var(--repo-brand-strong);
+    }
+    .opening-meeting-participant-picker select {
+      width: min(100%, 520px);
+      border: 1px solid #d6deeb;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font: inherit;
+      background: #ffffff;
+      color: #0f172a;
+    }
+    .opening-meeting-participant-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .opening-meeting-participant-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid #dbe5f4;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 10px;
+    }
+    .opening-meeting-participant-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: rgba(15, 118, 110, 0.12);
+      color: var(--repo-brand-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      flex: 0 0 auto;
+    }
+    .opening-meeting-participant-body {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .opening-meeting-participant-name,
+    .opening-meeting-participant-meta,
+    .opening-meeting-participant-empty {
+      margin: 0;
+    }
+    .opening-meeting-participant-name {
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .opening-meeting-participant-meta,
+    .opening-meeting-participant-empty {
+      color: var(--repo-muted);
+      font-size: 12px;
+    }
+    .opening-meeting-block {
+      border: 1px solid #dbe5f4;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 10px;
+      display: grid;
+      gap: 8px;
+    }
+    .opening-meeting-block h4 {
+      margin: 0;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #0f172a;
+    }
+    .opening-meeting-participant-input {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px;
+      align-items: center;
+    }
+    .opening-meeting-participant-input input {
+      border: 1px solid #c8d7ee;
+      border-radius: 8px;
+      background: #ffffff;
+      min-height: 34px;
+      padding: 6px 8px;
+      font: inherit;
+      color: #0f172a;
+    }
+    .opening-meeting-participant-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+    }
+    .opening-meeting-participant-empty {
+      margin: 0;
+      font-size: 12px;
+      color: var(--repo-muted);
+    }
+    .opening-meeting-participant-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background: #f8fafc;
+    }
+    .opening-meeting-participant-name {
+      margin: 0;
+      font-size: 13px;
+      color: #0f172a;
+      word-break: break-word;
+    }
+    .opening-meeting-checklist {
+      display: grid;
+      gap: 8px;
+    }
+    .opening-meeting-checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      color: #0f172a;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .opening-meeting-checklist-item input[type="checkbox"] {
+      margin-top: 2px;
+      width: 16px;
+      height: 16px;
+      accent-color: #0ea5e9;
+      flex: 0 0 auto;
+    }
+    .opening-meeting-save-status {
+      margin: 0;
+      font-size: 12px;
+      color: var(--repo-muted);
+      min-height: 18px;
+    }
+    .opening-meeting-save-status.is-error {
+      color: #b91c1c;
+    }
+    .opening-meeting-save-status.is-success {
+      color: #166534;
+    }
+    .opening-meeting-form {
+      display: grid;
+      gap: 12px;
+    }
+    .opening-meeting-form-section {
+      border: 1px solid #dbe5f4;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 12px;
+      display: grid;
+      gap: 12px;
+    }
+    .opening-meeting-form-section h4 {
+      margin: 0;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--repo-brand-strong);
+    }
+    .opening-meeting-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .opening-meeting-field {
+      display: grid;
+      gap: 6px;
+      align-content: start;
+    }
+    .opening-meeting-field.is-wide {
+      grid-column: 1 / -1;
+    }
+    .opening-meeting-field label,
+    .opening-meeting-field-label {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      line-height: 1.35;
+    }
+    .opening-meeting-field-help {
+      margin: 0;
+      color: var(--repo-muted);
+      font-size: 11px;
+      line-height: 1.35;
+    }
+    .opening-meeting-field input,
+    .opening-meeting-field select,
+    .opening-meeting-field textarea {
+      width: 100%;
+      min-height: 38px;
+      border: 1px solid #c8d7ee;
+      border-radius: 9px;
+      background: #f8fafc;
+      padding: 8px 10px;
+      font: inherit;
+      color: #0f172a;
+    }
+    .opening-meeting-field textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+    .opening-meeting-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      min-height: 38px;
+    }
+    .opening-meeting-action-button {
+      min-height: 36px;
+      border-radius: 9px;
+    }
+    .opening-meeting-action-status {
+      color: var(--repo-muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .opening-meeting-option-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .opening-meeting-option {
+      min-height: 34px;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      background: #f8fafc;
+      padding: 6px 8px;
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      font-size: 12px;
+      color: #0f172a;
+      line-height: 1.3;
+    }
+    .opening-meeting-option input {
+      width: 15px;
+      height: 15px;
+      min-height: 0;
+      margin-top: 1px;
+      padding: 0;
+      accent-color: #0ea5e9;
+      flex: 0 0 auto;
+    }
+    .project-action-modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .project-billing-modal .project-action-modal-card {
+      width: min(100%, 1120px);
+      max-height: calc(100vh - 40px);
+      overflow: auto;
+    }
+    .project-billing-modal .billing-section {
+      display: grid;
+      gap: 12px;
+    }
+    .project-billing-modal .billing-head {
+      margin-bottom: 0;
+    }
+    .project-billing-modal .billing-head p {
+      margin: 0;
+    }
+    .project-field {
+      display: grid;
+      gap: 4px;
+      align-content: start;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+    .project-field:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .project-field.edit-only-field {
+      display: none;
+    }
+    body.project-editing .project-field.edit-only-field {
+      display: grid;
+    }
+    .project-field label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--repo-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .project-read-value {
+      min-height: 0;
+      border: none;
+      background: transparent;
+      padding: 0;
+      font: inherit;
+      color: #0f172a;
+      white-space: pre-wrap;
+      line-height: 1.5;
+    }
+    .project-input {
+      display: none;
+      width: 100%;
+      min-height: 42px;
+      border-radius: 10px;
+      border: 1px solid #d6deeb;
+      background: #fff;
+      padding: 10px 12px;
+      font: inherit;
+      color: #0f172a;
+    }
+    .project-input[type="number"] {
+      appearance: textfield;
+    }
+    .project-input[type="number"]::-webkit-outer-spin-button,
+    .project-input[type="number"]::-webkit-inner-spin-button {
+      margin: 0;
+      appearance: none;
+    }
+    .project-input[type="number"] {
+      -moz-appearance: textfield;
+    }
+    textarea.project-input {
+      min-height: 94px;
+      resize: vertical;
+    }
+    body.project-editing .project-input {
+      display: block;
+      background: #f8fafc;
+    }
+    body.project-editing .project-read-value:not(.always-visible) {
+      display: none;
+    }
+    body.project-editing .project-field {
+      border-bottom: none;
+      padding-bottom: 0;
+      gap: 6px;
+    }
+    body.project-editing .project-field label {
+      font-size: 13px;
+      color: #334155;
+      text-transform: none;
+      letter-spacing: normal;
+    }
+    .form-footer {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .footer-actions {
+      display: inline-flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .form-status {
+      font-size: 13px;
+      color: #475569;
+    }
+    .form-status.error {
+      color: #b91c1c;
+    }
+    .form-status.success {
+      color: #166534;
+    }
+    .billing-section h3 {
+      margin: 0;
+    }
+    .billing-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .billing-form {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .billing-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .billing-field {
+      display: grid;
+      gap: 6px;
+    }
+    .billing-field.is-wide {
+      grid-column: span 2;
+    }
+    .billing-field label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+    }
+    .billing-field input,
+    .billing-field textarea {
+      width: 100%;
+      min-height: 40px;
+      border: 1px solid #d6deeb;
+      border-radius: 10px;
+      background: #f8fafc;
+      padding: 10px 12px;
+      font: inherit;
+      color: #0f172a;
+    }
+    .billing-field textarea {
+      min-height: 86px;
+      resize: vertical;
+    }
+    .billing-form-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .billing-form-status {
+      font-size: 13px;
+      color: #475569;
+    }
+    .billing-form-status.error {
+      color: #b91c1c;
+    }
+    .billing-form-status.success {
+      color: #166534;
+    }
+    .billing-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      background: #fff;
+    }
+    .billing-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 860px;
+    }
+    .billing-table th,
+    .billing-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 13px;
+      vertical-align: top;
+    }
+    .billing-table th {
+      background: #f8fafc;
+      color: #334155;
+      font-weight: 700;
+    }
+    .billing-table td:last-child,
+    .billing-table th:last-child {
+      text-align: center;
+    }
+    .billing-table tr:last-child td {
+      border-bottom: none;
+    }
+    .billing-status-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border: 1px solid transparent;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .billing-status-badge.pending {
+      background: #fff7ed;
+      color: #9a3412;
+      border-color: #fed7aa;
+    }
+    .billing-status-badge.completed {
+      background: #ecfdf3;
+      color: #166534;
+      border-color: #bbf7d0;
+    }
+    .billing-table-empty {
+      text-align: center;
+      color: var(--repo-muted);
+      padding: 14px 10px;
+    }
+    .report-section h3 {
+      margin: 0;
+    }
+    .report-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .report-head-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .project-report-list {
+      display: grid;
+      gap: 8px;
+    }
+    .project-report-empty {
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+      color: var(--repo-muted);
+      background: #f8fafc;
+    }
+    .project-report-item {
+      border: 1px solid var(--repo-line);
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .project-report-item-meta {
+      display: grid;
+      gap: 2px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .project-report-item-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+      word-break: break-word;
+    }
+    .project-report-item-subtitle {
+      margin: 0;
+      font-size: 12px;
+      color: var(--repo-muted);
+    }
+    .interaction-section h3 {
+      margin: 0;
+    }
+    .interaction-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .project-interaction-feed {
+      max-height: 360px;
+      margin-bottom: 12px;
+    }
+    .project-interaction-empty {
+      color: var(--repo-muted);
+    }
+    .project-interaction-composer {
+      display: grid;
+      gap: 8px;
+    }
+    .project-interaction-composer label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+    }
+    .project-interaction-composer textarea {
+      width: 100%;
+      border: 1px solid var(--repo-line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font: inherit;
+      background: #f8fafc;
+      min-height: 92px;
+      resize: vertical;
+    }
+    .project-interaction-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .project-interaction-status {
+      font-size: 13px;
+      color: #475569;
+    }
+    .project-interaction-status.error {
+      color: #b91c1c;
+    }
+    .project-interaction-status.success {
+      color: #166534;
+    }
+    .crosschecking-subsection {
+      border: 1px solid var(--repo-line);
+      border-radius: 12px;
+      padding: 10px;
+      background: #ffffff;
+      display: grid;
+      gap: 8px;
+    }
+    .crosschecking-subsection + .crosschecking-subsection {
+      margin-top: 10px;
+    }
+    .crosschecking-subsection h5 {
+      margin: 0;
+      font-size: 13px;
+      color: var(--repo-brand-strong);
+      letter-spacing: 0.01em;
+    }
+    @media (max-width: 1360px) {
+      .project-columns {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .project-header-side {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .project-control-panel {
+        grid-template-columns: 1fr;
+      }
+      .billing-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 1120px) {
+      .project-header-corner-meta {
+        position: static;
+        max-width: 100%;
+        margin-bottom: 10px;
+      }
+      .project-header > .project-top-actions {
+        padding-right: 0;
+      }
+      .pending-map-card {
+        grid-template-columns: 1fr;
+      }
+      .project-header-side {
+        grid-template-columns: 1fr;
+      }
+      .project-action-modal-list {
+        grid-template-columns: 1fr;
+      }
+      .project-main-split {
+        grid-template-columns: 1fr;
+      }
+      .project-info-layout {
+        grid-template-columns: 1fr;
+      }
+      .project-info-layout .project-combined-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .project-combined-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .project-header-side .sharepoint-card {
+        min-height: 280px;
+      }
+      .project-columns {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .billing-grid {
+        grid-template-columns: 1fr;
+      }
+      .billing-field.is-wide {
+        grid-column: span 1;
+      }
+    }
+    @media (max-width: 720px) {
+      .project-corner-item {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .project-corner-item .origin-business-link {
+        max-width: 180px;
+      }
+      .content {
+        padding: 18px;
+      }
+      .project-action-modal {
+        padding: 14px;
+      }
+      .project-action-modal-card {
+        width: 100%;
+      }
+      .risk-matrix-grid {
+        grid-template-columns: 1fr;
+      }
+      .project-stage-tracker {
+        grid-template-columns: 1fr;
+        align-items: stretch;
+      }
+      .project-stage-line {
+        width: 2px;
+        height: 16px;
+        margin-left: 13px;
+      }
+      .project-page-tabs {
+        width: 100%;
+      }
+      .project-page-tab {
+        flex: 1 1 0;
+        min-width: 0;
+      }
+      .project-finance-layout {
+        grid-template-columns: 1fr;
+      }
+      .project-columns {
+        grid-template-columns: 1fr;
+      }
+      .project-combined-info-grid,
+      .opening-meeting-fields,
+      .opening-meeting-option-grid {
+        grid-template-columns: 1fr;
+      }
+      .project-info-layout .project-combined-info-grid {
+        grid-template-columns: 1fr;
+      }
+      .project-combined-info-grid .project-field:nth-child(2),
+      .project-combined-info-grid .project-field:nth-child(11),
+      .project-info-layout .project-combined-info-grid .project-field:nth-child(6),
+      .project-info-layout .project-combined-info-grid .project-field:nth-child(7),
+      .project-combined-info-grid .project-static-field {
+        grid-column: auto;
+      }
+      .opening-meeting-participant-input {
+        grid-template-columns: 1fr;
+      }
+      .project-top-actions .btn,
+      .footer-actions .btn {
+        width: 100%;
+        justify-content: center;
+      }
+      .project-top-actions .btn.icon-only {
+        width: 44px;
+        min-width: 44px;
+      }
+      .project-top-actions,
+      .footer-actions {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body class="home-page">
+  <div class="shell">
+    <div id="sidebar-container"></div>
+
+    <main class="content">
+      <div class="project-breadcrumb-row">
+        <nav class="doc-path" id="projectBreadcrumb" aria-label="Caminho do projeto" hidden>
+          <span class="doc-crumb" id="projectCrumbYear">Ano</span>
+          <span class="doc-sep">&gt;</span>
+          <span class="doc-crumb" id="projectCrumbClient">Cliente</span>
+          <span class="doc-sep">&gt;</span>
+          <span class="doc-crumb current" id="projectCrumbProject">Projeto</span>
+        </nav>
+      </div>
+      <section class="wrap card project-header">
+        <section class="project-top-actions" aria-label="Ações do projeto">
+          <button class="btn ghost" id="cancelEditProjectTopBtn" type="button" hidden>Cancelar edição</button>
+          <button class="btn primary" id="saveProjectTopBtn" type="button" hidden>Salvar</button>
+        </section>
+        <div class="project-header-corner-meta" aria-label="Resumo superior do projeto">
+          <div class="project-corner-item stage-corner" id="projectStageCorner" hidden>
+            <p class="label">Etapa</p>
+            <button class="hero-pill stage stage-badge-btn" id="projectStageBadge" type="button" aria-label="Alterar etapa do projeto" aria-haspopup="menu" aria-expanded="false">Abertura</button>
+            <div class="stage-quick-menu" id="projectStageQuickMenu" role="menu" aria-label="Selecionar etapa do projeto" hidden>
+              <button class="stage-quick-option" type="button" data-stage-value="Abertura" role="menuitem">Abertura</button>
+              <button class="stage-quick-option" type="button" data-stage-value="Contrato em andamento" role="menuitem">Contrato em andamento</button>
+              <button class="stage-quick-option" type="button" data-stage-value="Contrato encerrado" role="menuitem">Contrato encerrado</button>
+            </div>
+          </div>
+          <div class="project-corner-item">
+            <p class="label">Negócio de origem</p>
+            <p class="value">
+              <span class="project-origin-actions">
+                <a id="projectOriginBusinessLink" class="origin-business-link is-disabled" aria-disabled="true" tabindex="-1">Não vinculado</a>
+                <button class="btn primary icon-only project-corner-edit-btn" id="editProjectBtn" type="button" aria-label="Editar projeto" title="Editar projeto">
+                  <img class="ico" src="assets/icons/edit.svg" alt="" aria-hidden="true">
+                </button>
+              </span>
+            </p>
+          </div>
+        </div>
+        <div class="project-header-layout">
+          <section class="project-control-panel" aria-label="Painel principal do projeto">
+            <section class="project-control-block project-finance-panel">
+              <h3>Ciclo financeiro</h3>
+              <div class="project-finance-layout">
+                <div class="project-finance-chart" aria-label="Ciclo financeiro por tempo">
+                  <svg id="projectFinanceLineChartSvg" class="project-finance-line-chart" role="img" aria-label="Previsão de custos, previsão de recebimento e executado por tempo"></svg>
+                  <p class="project-finance-empty" id="projectFinanceLineChartEmpty">Vincule um ciclo financeiro ou registre medições concluídas para gerar o gráfico.</p>
+                </div>
+              </div>
+            </section>
+
+            <section class="project-control-block">
+              <h3>Mapa de pendências</h3>
+              <div class="pending-map-card">
+                <div class="pending-map-chart" id="projectPendingMapChart" role="img" aria-label="0% de informações preenchidas">
+                  <span class="pending-map-value" id="projectPendingMapValue">0%</span>
+                </div>
+                <div class="pending-map-copy">
+                  <p class="pending-map-status" id="projectPendingMapStatus">0 de 2 ações concluídas.</p>
+                  <p class="pending-map-detail" id="projectPendingMapDetail">Reunião de abertura e solicitação de ART pendentes.</p>
+                  <div class="pending-map-actions">
+                    <button class="btn primary" id="projectActionsMapBtn" type="button">Ações</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </section>
+        </div>
+      </section>
+
+      <div class="project-main-split">
+      <div class="project-main-left">
+      <section class="wrap card project-details" id="projectDetailsCard">
+        <div class="section-head">
+          <h3>Informações principais</h3>
+          <span class="hero-pill meta" id="projectUpdatedBadge">Atualizado: -</span>
+        </div>
+
+        <div class="project-info-layout">
+          <div class="project-header-side">
+            <article class="project-header-info-card project-header-info-card-wide">
+              <div class="project-grid project-combined-info-grid">
+                <div class="project-field">
+                  <label for="projectName">Nome</label>
+                  <input class="project-input" id="projectName" type="text" />
+                </div>
+
+              <div class="project-field">
+                <label for="projectTotalValue">Valor</label>
+                <input class="project-input" id="projectTotalValue" type="number" step="0.01" min="0" />
+              </div>
+
+              <div class="project-field">
+                <label for="operationsResponsible">Responsável (Operação)</label>
+                <select class="project-input" id="operationsResponsible">
+                  <option value="">Selecione um responsável de operações</option>
+                </select>
+              </div>
+
+              <div class="project-field">
+                <label for="commercialResponsible">Responsável (Comercial)</label>
+                <select class="project-input" id="commercialResponsible">
+                  <option value="">Selecione um responsável comercial</option>
+                </select>
+              </div>
+
+              <div class="project-field">
+                <label for="costCenterNumber">Centro de custo</label>
+                <input class="project-input" id="costCenterNumber" type="text" />
+              </div>
+
+              <div class="project-field">
+                <label for="supplyContacts">Contatos do Suprimentos / Responsável pelo Contrato</label>
+                <textarea class="project-input" id="supplyContacts"></textarea>
+              </div>
+
+              <div class="project-field">
+                <label for="projectScope">Escopo do projeto</label>
+                <textarea class="project-input" id="projectScope"></textarea>
+              </div>
+
+              <div class="project-field edit-only-field">
+                <label for="projectStage">Etapa</label>
+                <select class="project-input" id="projectStage">
+                  <option value="Abertura">Abertura</option>
+                  <option value="Contrato em andamento">Contrato em andamento</option>
+                  <option value="Contrato encerrado">Contrato encerrado</option>
+                </select>
+              </div>
+
+              <div class="project-field edit-only-field">
+                <label for="linkedBusinessId">Negócio de origem (edição)</label>
+                <select class="project-input" id="linkedBusinessId">
+                  <option value="">Sem negócio de origem</option>
+                </select>
+              </div>
+
+              <div class="project-field">
+                <label for="projectClient">Cliente</label>
+                <input class="project-input" id="projectClient" type="text" />
+              </div>
+
+              <div class="project-field">
+                <label for="companyCnpj">CNPJ da Empresa</label>
+                <input class="project-input" id="companyCnpj" type="text" />
+              </div>
+
+              <div class="project-static-field">
+                <p class="project-static-label">Perguntas feitas ao cliente e respostas do cliente</p>
+                <p class="project-read-value always-visible project-customer-qna-value" id="projectCustomerQnaValue">Não informado</p>
+              </div>
+
+              <div class="project-field">
+                <label for="purchaseOrder">Pedido de Compra</label>
+                <input class="project-input" id="purchaseOrder" type="text" />
+              </div>
+
+              <div class="project-field">
+                <label for="badgeReleaseDeadline">Prazo para Liberação do Crachá</label>
+                <input class="project-input" id="badgeReleaseDeadline" type="text" placeholder="Ex: Após integração" />
+              </div>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="form-footer">
+          <span id="projectFormStatus" class="form-status"></span>
+          <div class="footer-actions">
+            <button class="btn danger" id="deleteProjectBtn" type="button">Excluir projeto</button>
+            <button class="btn ghost" id="cancelEditProjectBtn" type="button" hidden>Cancelar edição</button>
+            <button class="btn primary" id="saveProjectBtn" type="button" hidden>Salvar projeto</button>
+          </div>
+        </div>
+      </section>
+      </div>
+
+      <div class="project-main-right">
+      <nav class="project-page-tabs" id="operationProjectPageTabs" aria-label="Abas do projeto">
+        <button class="project-page-tab is-active" type="button" data-project-page-tab="info" aria-controls="operationProjectInfoPanel">Informações</button>
+        <button class="project-page-tab" type="button" data-project-page-tab="files" aria-controls="operationProjectFilesPanel">Arquivos</button>
+      </nav>
+
+      <section class="wrap card project-details project-workspace-card">
+        <div class="section-head">
+          <h3>Informações do projeto</h3>
+          <span class="muted">As seções seguem a mesma organização do checklist de crosschecking.</span>
+        </div>
+
+        <section class="project-tab-panel is-active" id="operationProjectInfoPanel" data-project-page-panel="info">
+          <div class="project-columns">
+            <section class="info-column">
+              <h4>1 - Mão de obra</h4>
+              <div class="project-grid project-service-crosschecking-grid" id="projectServiceCrosscheckingLaborGrid">
+                <p class="muted">Preencha o formulário de crosschecking para visualizar os campos aqui.</p>
+              </div>
+            </section>
+
+            <section class="info-column">
+              <h4>2 - Logística</h4>
+              <div class="project-grid project-service-crosschecking-grid" id="projectServiceCrosscheckingLogisticsGrid">
+                <p class="muted">Preencha o formulário de crosschecking para visualizar os campos aqui.</p>
+              </div>
+            </section>
+
+            <section class="info-column">
+              <h4>3 - Outros custos e execução</h4>
+              <div class="project-grid project-service-crosschecking-grid" id="projectServiceCrosscheckingOtherCostsGrid">
+                <p class="muted">Preencha o formulário de crosschecking para visualizar os campos aqui.</p>
+              </div>
+            </section>
+          </div>
+        </section>
+
+      <section class="project-tab-panel" id="operationProjectFilesPanel" data-project-page-panel="files" hidden>
+        <div class="meta-card sharepoint-card project-files-sharepoint-card" id="operationProjectSharePointCard">
+          <div class="sharepoint-card-head">
+            <p class="label">SharePoint</p>
+            <div class="sharepoint-head-actions">
+              <button class="sharepoint-open-link-btn" id="operationProjectSharePointOpenFolderLinkBtn" type="button" aria-label="Abrir pasta no SharePoint" title="Abrir pasta no SharePoint">
+                <img class="ico ico-16" src="assets/icons/export.svg" alt="" aria-hidden="true">
+              </button>
+              <label class="sharepoint-upload-btn" aria-label="Upload" title="Upload">
+                <input id="operationProjectSharePointFileInput" type="file" multiple>
+                <img class="ico ico-16" src="assets/icons/upload.svg" alt="" aria-hidden="true">
+              </label>
+            </div>
+          </div>
+          <div class="sharepoint-area-tabs" id="operationProjectSharePointAreaTabs" role="tablist" aria-label="Área de arquivos">
+            <button class="sharepoint-area-tab is-active" type="button" data-area="comercial">Comercial</button>
+            <button class="sharepoint-area-tab" type="button" data-area="operacoes">Operações</button>
+          </div>
+          <div class="sharepoint-tabs" id="operationProjectSharePointTabs" role="tablist" aria-label="Abas de arquivos">
+            <button class="sharepoint-tab is-active" type="button" data-area="comercial" data-tab="comercial-entradas">Entradas</button>
+            <button class="sharepoint-tab" type="button" data-area="comercial" data-tab="comercial-saidas">Saídas</button>
+            <button class="sharepoint-tab" type="button" data-area="operacoes" data-tab="operacoes-entradas" hidden>Entradas</button>
+            <button class="sharepoint-tab" type="button" data-area="operacoes" data-tab="operacoes-saidas" hidden>Saídas</button>
+          </div>
+          <div class="sharepoint-folder-row">
+            <div class="sharepoint-folder-path" id="operationProjectSharePointFolderPath" aria-label="Caminho atual da pasta"></div>
+            <div class="sharepoint-folder-actions">
+              <button class="sharepoint-icon-btn danger" id="operationProjectSharePointDeleteBtn" type="button" aria-label="Excluir selecionados" title="Excluir selecionados">
+                <img class="ico ico-14" src="assets/icons/delete.svg" alt="" aria-hidden="true">
+              </button>
+              <button class="sharepoint-icon-btn folder-plus" id="operationProjectSharePointNewFolderBtn" type="button" aria-label="Nova pasta" title="Nova pasta">
+                <span class="folder-plus-icon" aria-hidden="true">
+                  <img src="assets/folder-2x3.svg" alt="">
+                  <span class="plus-mark">+</span>
+                </span>
+              </button>
+            </div>
+          </div>
+          <div id="operationProjectSharePointDrop" class="sharepoint-drop">Arraste arquivos aqui</div>
+          <ul id="operationProjectSharePointFiles" class="sharepoint-file-list">
+            <li class="sharepoint-file-empty">Carregando arquivos...</li>
+          </ul>
+        </div>
+      </section>
+      </section>
+      </div>
+      </div>
+
+      <section class="wrap card report-section" id="projectReportSection">
+        <div class="report-head">
+          <h3>Relatorios</h3>
+          <div class="report-head-actions">
+            <span class="muted" id="projectReportCount">0 relatorios</span>
+            <button class="btn primary" id="projectReportCreateBtn" type="button">Novo relatorio</button>
+          </div>
+        </div>
+
+        <div id="projectReportList" class="project-report-list" aria-live="polite"></div>
+      </section>
+
+      <section class="wrap card interaction-section" id="projectInteractionSection">
+        <div class="interaction-head">
+          <h3>Registro de interações</h3>
+          <span class="muted" id="projectInteractionCount">0 registros</span>
+        </div>
+
+        <div id="projectInteractionFeed" class="interaction-notes-feed project-interaction-feed" aria-live="polite"></div>
+
+        <div class="project-interaction-composer">
+          <label for="projectInteractionInput">Novo registro</label>
+          <textarea id="projectInteractionInput" rows="3" placeholder="Digite um registro de interação..."></textarea>
+          <div class="project-interaction-actions">
+            <span id="projectInteractionStatus" class="project-interaction-status"></span>
+            <button class="btn primary" id="projectInteractionAddBtn" type="button">Adicionar registro</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="project-action-modal" id="projectActionModal" hidden>
+    <article class="project-action-modal-card" role="dialog" aria-modal="true" aria-labelledby="projectActionModalTitle">
+      <div class="project-action-modal-head">
+        <div>
+          <h3 class="project-action-modal-title" id="projectActionModalTitle">Ações obrigatórias</h3>
+          <p class="project-action-modal-subtitle" id="projectActionModalDescription">
+            Depois construimos o conteudo detalhado desta acao.
+          </p>
+        </div>
+        <button class="btn ghost" id="projectActionModalCloseBtn" type="button">Fechar</button>
+      </div>
+      <div class="project-action-modal-meta">
+        <p>Status atual: <span class="status-value" id="projectActionModalStatus">Pendente</span></p>
+      </div>
+      <div class="project-action-modal-list" aria-label="Ações a executar">
+        <button class="project-action-card" type="button" data-project-action-key="openingMeeting">
+          <span class="project-action-icon-wrap"><img class="project-action-icon" src="assets/icons/calendar.svg" alt="" aria-hidden="true"></span>
+          <div class="project-action-body">
+            <p class="project-action-label">Reunião de abertura</p>
+            <p class="project-action-status" data-project-action-status>Pendente</p>
+          </div>
+          <span class="project-action-dot" data-project-action-dot aria-hidden="true">!</span>
+        </button>
+
+        <button class="project-action-card" type="button" data-project-action-key="riskMatrixValidation">
+          <span class="project-action-icon-wrap"><img class="project-action-icon" src="assets/icons/clipboard-check.svg" alt="" aria-hidden="true"></span>
+          <div class="project-action-body">
+            <p class="project-action-label">Validação da matriz de risco</p>
+            <p class="project-action-status" data-project-action-status>Pendente</p>
+          </div>
+          <span class="project-action-dot" data-project-action-dot aria-hidden="true">!</span>
+        </button>
+
+        <button class="project-action-card" type="button" data-project-action-key="artRequest">
+          <span class="project-action-icon-wrap"><img class="project-action-icon" src="assets/icons/assignment.svg" alt="" aria-hidden="true"></span>
+          <div class="project-action-body">
+            <p class="project-action-label">Solicitação de ART</p>
+            <p class="project-action-status" data-project-action-status>Pendente</p>
+          </div>
+          <span class="project-action-dot" data-project-action-dot aria-hidden="true">!</span>
+        </button>
+
+        <button class="project-action-card" type="button" data-project-action-key="satisfactionSurveyProgress">
+          <span class="project-action-icon-wrap"><img class="project-action-icon" src="assets/icons/percent.svg" alt="" aria-hidden="true"></span>
+          <div class="project-action-body">
+            <p class="project-action-label">Pesquisa de satisfação</p>
+            <p class="project-action-status" data-project-action-status>Pendente</p>
+          </div>
+          <span class="project-action-dot" data-project-action-dot aria-hidden="true">!</span>
+        </button>
+
+        <button class="project-action-card" type="button" data-project-action-key="projectClosing">
+          <span class="project-action-icon-wrap"><img class="project-action-icon" src="assets/icons/people.svg" alt="" aria-hidden="true"></span>
+          <div class="project-action-body">
+            <p class="project-action-label">Reunião de encerramento</p>
+            <p class="project-action-status" data-project-action-status>Pendente</p>
+          </div>
+          <span class="project-action-dot" data-project-action-dot aria-hidden="true">!</span>
+        </button>
+
+        <button class="project-action-card" type="button" data-project-action-key="satisfactionSurveyClosing">
+          <span class="project-action-icon-wrap"><img class="project-action-icon" src="assets/icons/percent.svg" alt="" aria-hidden="true"></span>
+          <div class="project-action-body">
+            <p class="project-action-label">Pesquisa de satisfação</p>
+            <p class="project-action-status" data-project-action-status>Pendente</p>
+          </div>
+          <span class="project-action-dot" data-project-action-dot aria-hidden="true">!</span>
+        </button>
+      </div>
+      <section class="risk-matrix-panel" id="projectRiskMatrixPanel" hidden>
+        <div class="risk-matrix-grid">
+          <section class="risk-matrix-section">
+            <h4>Severidade</h4>
+
+            <div class="risk-matrix-field">
+              <label for="riskMatrixSeverityDomain">Severidade - Dominio</label>
+              <select id="riskMatrixSeverityDomain" data-risk-matrix-group="severity" data-risk-matrix-factor="domain">
+                <option value="">Selecione</option>
+                <option value="1">1 - Baixa - Risco admissivel e controlavel durante a execucao do projeto</option>
+                <option value="2">2 - Media - Risco admissivel de cumprimento do prazo ou do custo &lt; 15%</option>
+                <option value="3">3 - Alta - Risco elevado para cumprimento dos objetivos do projeto com penalidades ou riscos para pessoas ou continuidade das operacoes</option>
+              </select>
+            </div>
+
+            <div class="risk-matrix-field">
+              <label for="riskMatrixSeverityEffort">Severidade - Esforco</label>
+              <select id="riskMatrixSeverityEffort" data-risk-matrix-group="severity" data-risk-matrix-factor="effort">
+                <option value="">Selecione</option>
+                <option value="1">1 - Baixa - Risco admissivel e controlavel durante a execucao do projeto</option>
+                <option value="2">2 - Media - Risco admissivel de cumprimento do prazo ou do custo &lt; 15%</option>
+                <option value="3">3 - Alta - Risco elevado para cumprimento dos objetivos do projeto com penalidades ou riscos para pessoas ou continuidade das operacoes</option>
+              </select>
+            </div>
+
+            <div class="risk-matrix-field">
+              <label for="riskMatrixSeverityExperience">Severidade - Experiencia</label>
+              <select id="riskMatrixSeverityExperience" data-risk-matrix-group="severity" data-risk-matrix-factor="experience">
+                <option value="">Selecione</option>
+                <option value="1">1 - Baixa - Risco admissivel e controlavel durante a execucao do projeto</option>
+                <option value="2">2 - Media - Risco admissivel de cumprimento do prazo ou do custo &lt; 15%</option>
+                <option value="3">3 - Alta - Risco elevado para cumprimento dos objetivos do projeto com penalidades ou riscos para pessoas ou continuidade das operacoes</option>
+              </select>
+            </div>
+
+            <div class="risk-matrix-field">
+              <label for="riskMatrixSeverityImpact">Severidade - Impacto</label>
+              <select id="riskMatrixSeverityImpact" data-risk-matrix-group="severity" data-risk-matrix-factor="impact">
+                <option value="">Selecione</option>
+                <option value="1">1 - Baixa - Risco admissivel e controlavel durante a execucao do projeto</option>
+                <option value="2">2 - Media - Risco admissivel de cumprimento do prazo ou do custo &lt; 15%</option>
+                <option value="3">3 - Alta - Risco elevado para cumprimento dos objetivos do projeto com penalidades ou riscos para pessoas ou continuidade das operacoes</option>
+              </select>
+            </div>
+
+            <div class="risk-matrix-field">
+              <label for="riskMatrixSeverityDuration">Severidade - Duracao</label>
+              <select id="riskMatrixSeverityDuration" data-risk-matrix-group="severity" data-risk-matrix-factor="duration">
+                <option value="">Selecione</option>
+                <option value="1">1 - Baixa - Risco admissivel e controlavel durante a execucao do projeto</option>
+                <option value="2">2 - Media - Risco admissivel de cumprimento do prazo ou do custo &lt; 15%</option>
+                <option value="3">3 - Alta - Risco elevado para cumprimento dos objetivos do projeto com penalidades ou riscos para pessoas ou continuidade das operacoes</option>
+              </select>
+            </div>
+
+            <div class="risk-matrix-field">
+              <label for="riskMatrixSeverityValue">Severidade - Valor</label>
+              <select id="riskMatrixSeverityValue" data-risk-matrix-group="severity" data-risk-matrix-factor="value">
+                <option value="">Selecione</option>
+                <option value="1">1 - Baixa - Risco admissivel e controlavel durante a execucao do projeto</option>
+                <option value="2">2 - Media - Risco admissivel de cumprimento do prazo ou do custo &lt; 15%</option>
+                <option value="3">3 - Alta - Risco elevado para cumprimento dos objetivos do projeto com penalidades ou riscos para pessoas ou continuidade das operacoes</option>
+              </select>
+            </div>
+          </section>
+
+          <section class="risk-matrix-section">
+            <h4>Probabilidade</h4>
+
+            <div class="risk-matrix-field">
+              <label for="riskMatrixProbabilityEffort">Probabilidade - Esforco</label>
+              <select id="riskMatrixProbabilityEffort" data-risk-matrix-group="probability" data-risk-matrix-factor="effort">
+                <option value="">Selecione</option>
+                <option value="1">1 - Menor que 10</option>
+                <option value="2">2 - Entre 10 e 20</option>
+                <option value="3">3 - Maior que 20</option>
+              </select>
+            </div>
+
+            <div class="risk-matrix-field">
+              <label for="riskMatrixProbabilityExperience">Probabilidade - Experiencia</label>
+              <select id="riskMatrixProbabilityExperience" data-risk-matrix-group="probability" data-risk-matrix-factor="experience">
+                <option value="">Selecione</option>
+                <option value="1">1 - Alta</option>
+                <option value="2">2 - Media</option>
+                <option value="3">3 - Baixa</option>
+              </select>
+            </div>
+
+            <div class="risk-matrix-field">
+              <label for="riskMatrixProbabilityDomain">Probabilidade - Dominio</label>
+              <select id="riskMatrixProbabilityDomain" data-risk-matrix-group="probability" data-risk-matrix-factor="domain">
+                <option value="">Selecione</option>
+                <option value="1">1 - Alto</option>
+                <option value="2">2 - Medio</option>
+                <option value="3">3 - Baixo</option>
+              </select>
+            </div>
+
+            <div class="risk-matrix-field">
+              <label for="riskMatrixProbabilityImpact">Probabilidade - Impacto</label>
+              <select id="riskMatrixProbabilityImpact" data-risk-matrix-group="probability" data-risk-matrix-factor="impact">
+                <option value="">Selecione</option>
+                <option value="1">1 - Baixo</option>
+                <option value="2">2 - Medio</option>
+                <option value="3">3 - Alto</option>
+              </select>
+            </div>
+
+            <div class="risk-matrix-field">
+              <label for="riskMatrixProbabilityDuration">Probabilidade - Duracao</label>
+              <select id="riskMatrixProbabilityDuration" data-risk-matrix-group="probability" data-risk-matrix-factor="duration">
+                <option value="">Selecione</option>
+                <option value="1">1 - Ate 30 dias</option>
+                <option value="2">2 - Entre 30 e 360 dias</option>
+                <option value="3">3 - Acima de 360 dias</option>
+              </select>
+            </div>
+
+            <div class="risk-matrix-field">
+              <label for="riskMatrixProbabilityValue">Probabilidade - Valor</label>
+              <select id="riskMatrixProbabilityValue" data-risk-matrix-group="probability" data-risk-matrix-factor="value">
+                <option value="">Selecione</option>
+                <option value="1">1 - Abaixo de 1M</option>
+                <option value="2">2 - Entre 1M e 5M</option>
+                <option value="3">3 - Acima de 5M</option>
+              </select>
+            </div>
+          </section>
+        </div>
+
+        <div class="risk-matrix-result">
+          <p>Risco final: <strong id="projectRiskMatrixResultScore">-</strong></p>
+          <p>Classificacao: <strong id="projectRiskMatrixResultClass">Nao calculado</strong></p>
+        </div>
+        <p class="risk-matrix-save-status" id="projectRiskMatrixSaveStatus"></p>
+      </section>
+      <section class="opening-meeting-panel" id="projectOpeningMeetingPanel" hidden>
+        <div class="opening-meeting-form" id="projectOpeningMeetingForm"></div>
+        <p class="opening-meeting-save-status" id="projectOpeningMeetingStatus"></p>
+      </section>
+      <section class="art-request-panel" id="projectArtRequestPanel" hidden>
+        <label for="projectArtRequestField">Solicitação de ART</label>
+        <textarea id="projectArtRequestField" placeholder="Informe local de emissão, responsável técnico e dados necessários para solicitar a ART."></textarea>
+        <p class="art-request-save-status" id="projectArtRequestStatus"></p>
+      </section>
+      <section class="project-action-generic-panel" id="projectGenericActionPanel" hidden>
+        <p id="projectGenericActionText">Abra esta ação para registrar a execução.</p>
+      </section>
+      <div class="project-action-modal-actions">
+        <button class="btn ghost" id="projectActionModalCancelBtn" type="button">Voltar</button>
+        <button class="btn primary" id="projectRiskMatrixSaveBtn" type="button" hidden>Salvar matriz de risco</button>
+        <button class="btn ghost" id="projectOpeningMeetingSaveBtn" type="button" hidden>Salvar reunião de abertura</button>
+        <button class="btn primary" id="projectOpeningMeetingFinalizeBtn" type="button" hidden>Finalizar reuniao de abertura</button>
+        <button class="btn primary" id="projectArtRequestSaveBtn" type="button" hidden>Salvar solicitação de ART</button>
+        <button class="btn primary" id="projectActionModalToggleBtn" type="button">Marcar como executada</button>
+      </div>
+    </article>
+  </div>
+
+  <div class="project-action-modal project-billing-modal" id="projectBillingModal" hidden>
+    <article class="project-action-modal-card project-billing-modal-card" role="dialog" aria-modal="true" aria-labelledby="projectBillingModalTitle">
+      <div class="project-action-modal-head">
+        <div>
+          <h3 class="project-action-modal-title" id="projectBillingModalTitle">Medição e faturamento</h3>
+          <p class="project-action-modal-subtitle">Fluxo de solicitação e acompanhamento de boletins de medição (BM).</p>
+        </div>
+        <button class="btn ghost" id="projectBillingModalCloseBtn" type="button">Fechar</button>
+      </div>
+
+      <section class="billing-section">
+        <div class="billing-head">
+          <div>
+            <p class="muted" id="projectBillingCount">0 boletins</p>
+          </div>
+          <a class="btn ghost" href="/public/faturamento.html">Ir para página de faturamento</a>
+        </div>
+
+        <form id="projectBillingForm" class="billing-form" autocomplete="off">
+          <div class="billing-grid">
+            <div class="billing-field">
+              <label for="billingMeasurementDate">Data da medição</label>
+              <input id="billingMeasurementDate" type="date" required>
+            </div>
+            <div class="billing-field">
+              <label for="billingCostCenter">Centro de custo</label>
+              <input id="billingCostCenter" type="text" required>
+            </div>
+            <div class="billing-field">
+              <label for="billingBmContact">Contato para envio do BM</label>
+              <input id="billingBmContact" type="text" required>
+            </div>
+            <div class="billing-field">
+              <label for="billingValue">Valor</label>
+              <input id="billingValue" type="number" min="0" step="0.01" required>
+            </div>
+            <div class="billing-field is-wide">
+              <label for="billingComments">Comentarios</label>
+              <textarea id="billingComments" rows="3" placeholder="Observacoes do boletim"></textarea>
+            </div>
+          </div>
+          <div class="billing-form-actions">
+            <span id="projectBillingStatus" class="billing-form-status"></span>
+            <button class="btn primary" id="projectBillingSubmitBtn" type="submit">Confirmar BM</button>
+          </div>
+        </form>
+
+        <div class="billing-table-wrap">
+          <table class="billing-table">
+            <thead>
+              <tr>
+                <th>Data da medição</th>
+                <th>Centro de custo</th>
+                <th>Contato BM</th>
+                <th>Valor</th>
+                <th>Comentarios</th>
+                <th>Nº da nota fiscal</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="projectBillingTableBody">
+              <tr><td colspan="7" class="billing-table-empty">Carregando boletins...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="project-action-modal-actions">
+        <button class="btn ghost" id="projectBillingModalCloseFooterBtn" type="button">Fechar</button>
+      </div>
+    </article>
+  </div>
+
+  <div id="operationProjectCrosscheckingModal" class="modal" hidden>
+    <div class="panel crosschecking-panel" role="dialog" aria-modal="true" aria-labelledby="operationProjectCrosscheckingTitle">
+      <header>
+        <h3 id="operationProjectCrosscheckingTitle">Crosschecking</h3>
+        <button class="btn sm" id="operationProjectCrosscheckingCloseBtn" type="button" aria-label="Fechar">Fechar</button>
+      </header>
+      <div class="content crosschecking-content">
+        <div class="crosschecking-intro">
+          <p class="muted" id="operationProjectCrosscheckingSubtitle">Valide os pontos tecnicos e comerciais do contrato em andamento.</p>
+        </div>
+        <form id="operationProjectCrosscheckingForm" class="crosschecking-form"></form>
+      </div>
+      <footer>
+        <span class="muted" id="operationProjectCrosscheckingSaveStatus">Preencha os campos para salvar automaticamente.</span>
+        <div class="crosschecking-footer-actions">
+          <button class="btn" id="operationProjectCrosscheckingCloseFooterBtn" type="button">Fechar</button>
+          <button class="btn primary" id="operationProjectExportCrosscheckingBtn" type="button">Exportar crosschecking</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+  <script type="module" src="../src/operations-project.js"></script>
+</body>
+</html>

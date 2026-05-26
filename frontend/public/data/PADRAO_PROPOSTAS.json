@@ -1,0 +1,566 @@
+{
+  "schemaVersion": "proposal-form-v2026-03",
+  "outputTemplate": {
+    "id": "string",
+    "nome": "string",
+    "proposalType": "tecnica comercial",
+    "descricaoResumida": "string",
+    "servicoDesc": "string",
+    "objetivo": "string",
+    "escopo": ["string"],
+    "foraEscopo": ["string"],
+    "metodologiaIntro": "string",
+    "metodologiaEtapas": ["string"],
+    "entregaveis": ["string"],
+    "premissas": ["string"],
+    "responsabilidadesIsq": ["string"],
+    "responsabilidadesCliente": ["string"],
+    "prazoExecucao": "string",
+    "diasMobilizacao": "string",
+    "prazoContrato": "string",
+    "jornada": "string",
+    "prazoPagamentoDias": "30",
+    "validadePropostaDias": "30",
+    "prazoAvaliacaoDocumentosDias": "5",
+    "indiceReajuste": "IPCA a cada 12 meses",
+    "jurosMultas": "No caso de atraso:\nJuros: 0,2% ao dia\nMulta: 5% do valor da proposta",
+    "valueTable": {
+      "columns": {
+        "item": true,
+        "quantity": true,
+        "unitPrice": true,
+        "total": true
+      },
+      "rows": [
+        {
+          "item": "string",
+          "quantity": 1,
+          "unitPrice": 0,
+          "total": 0
+        }
+      ]
+    },
+    "measurementPlan": [
+      {
+        "stage": "Apos emissao do PC",
+        "percent": 30
+      },
+      {
+        "stage": "Apos desmobilizacao",
+        "percent": 60
+      },
+      {
+        "stage": "Apos entrega dos relatorios",
+        "percent": 10
+      }
+    ]
+  },
+  "patterns": [
+    {
+  "id": "PROP-IRIS-001",
+  "nome": "Proposta Técnica - Inspeção por IRIS",
+  "proposalType": "IRIS",
+  "descricaoResumida": "Inspeção por IRIS em trocadores de calor",
+  "servicoDesc": "Execução de inspeção por IRIS (Internal Rotary Inspection System) para avaliação de integridade de tubos de trocadores de calor.",
+  "objetivo": "Estabelecer as condições técnicas e comerciais para execução de inspeção por IRIS, visando identificar perdas de espessura, corrosão e degradações internas em tubos, contribuindo para a integridade e confiabilidade operacional dos equipamentos.",
+  "escopo": [
+    "Mobilização da equipe técnica e equipamentos",
+    "Integração e treinamentos obrigatórios",
+    "Execução de inspeção IRIS nos tubos especificados",
+    "Verificação das condições de limpeza e inundação dos tubos",
+    "Coleta e processamento de dados de espessura",
+    "Análise técnica dos resultados obtidos",
+    "Emissão de relatório preliminar",
+    "Elaboração de relatório final com laudos e recomendações"
+  ],
+  "foraEscopo": [
+    "Montagem de andaimes ou meios de acesso",
+    "Limpeza e preparo dos tubos",
+    "Desmontagem ou montagem de equipamentos",
+    "Fornecimento de gerador de energia",
+    "Execução de reparos",
+    "Laudos de vida remanescente não contratados",
+    "Fornecimento de relatórios impressos",
+    "Fornecimento de canteiro de obras",
+    "Transporte interno de equipamentos",
+    "Ensaios adicionais não previstos"
+  ],
+  "metodologiaIntro": "A inspeção por IRIS é realizada com o uso de uma sonda rotativa inserida no interior dos tubos, utilizando água como meio acoplante para transmissão do sinal ultrassônico, permitindo a identificação precisa de perdas de espessura e descontinuidades.",
+  "metodologiaEtapas": [
+    "Mobilização da equipe e equipamentos",
+    "Integração e treinamentos obrigatórios",
+    "Acesso ao local de inspeção",
+    "Verificação da limpeza e inundação dos tubos",
+    "Montagem e configuração do sistema IRIS",
+    "Execução das medições tubo a tubo",
+    "Processamento dos dados coletados",
+    "Análise preliminar dos resultados",
+    "Emissão de relatório preliminar",
+    "Elaboração do relatório final"
+  ],
+  "entregaveis": [
+    "Relatório preliminar com dados coletados",
+    "Relatório final com análise técnica",
+    "Laudo de integridade dos tubos",
+    "Mapas de espessura",
+    "Planilhas de medições",
+    "Certificados de calibração dos equipamentos",
+    "Registro fotográfico (quando aplicável)",
+    "Arquivos digitais com dados brutos"
+  ],
+  "premissas": [
+    "A contratante fornecerá documentação técnica necessária",
+    "Os serviços serão realizados em dias úteis com jornada de 8 horas",
+    "Os tubos estarão limpos e preparados para inspeção",
+    "A contratante fornecerá energia elétrica e água",
+    "Acesso aos equipamentos será garantido",
+    "Condições de segurança conforme PPRA e PCMSO",
+    "Liberação de acesso antes da mobilização",
+    "Disponibilização de ponto de apoio",
+    "Desmontagens serão responsabilidade da contratante",
+    "Tubos deverão estar inundados antes da inspeção"
+  ],
+  "responsabilidadesIsq": [
+    "Fornecimento de mão de obra qualificada",
+    "Fornecimento de equipamentos IRIS",
+    "Certificação e calibração dos equipamentos",
+    "Emissão de ART",
+    "Execução técnica dos serviços",
+    "Elaboração de relatórios técnicos",
+    "Fornecimento de EPIs básicos",
+    "Transporte da equipe",
+    "Hospedagem e alimentação da equipe",
+    "Suporte técnico durante todo o projeto"
+  ],
+  "responsabilidadesCliente": [
+    "Garantir acesso aos equipamentos",
+    "Preparar e limpar os tubos",
+    "Fornecer energia elétrica",
+    "Fornecer água e infraestrutura",
+    "Disponibilizar técnico de segurança",
+    "Fornecer documentação técnica",
+    "Apoiar na logística interna",
+    "Autorizar início das atividades",
+    "Liberar equipamentos para ensaio",
+    "Fornecer atestados de capacidade técnica"
+  ],
+  "prazoExecucao": "5 dias",
+  "diasMobilizacao": "30 dias",
+  "prazoContrato": "30 dias",
+  "jornada": "8 horas",
+  "prazoPagamentoDias": "30 dias",
+  "validadePropostaDias": "30 dias",
+  "prazoAvaliacaoDocumentosDias": "5 dias",
+  "indiceReajuste": "IPCA",
+  "jurosMultas": "Multa de 2% e juros de 1% ao mês por atraso",
+  "valueTable": {
+    "columns": {
+      "item": "Item",
+      "quantity": "Quantidade",
+      "unitPrice": "Valor Unitário",
+      "total": "Total"
+    },
+    "rows": [
+      {
+        "item": "Inspeção IRIS",
+        "quantity": "1",
+        "unitPrice": "",
+        "total": ""
+      }
+    ]
+  },
+  "measurementPlan": [
+    {
+      "stage": "Mobilização",
+      "percent": "30%"
+    },
+    {
+      "stage": "Execução",
+      "percent": "40%"
+    },
+    {
+      "stage": "Entrega de Relatório",
+      "percent": "30%"
+    }
+  ]
+},
+    {
+  "id": "PROP-CP-001",
+  "nome": "Proposta Técnica - Inspeção por Correntes Parasitas",
+  "proposalType": "CP",
+  "descricaoResumida": "Inspeção por Correntes Parasitas em trocadores de calor",
+  "servicoDesc": "Execução de inspeção por Correntes Parasitas (Eddy Current Testing) para avaliação da integridade de tubos.",
+  "objetivo": "Estabelecer as condições técnicas e comerciais para execução do ensaio por Correntes Parasitas, visando identificar descontinuidades, perdas de espessura, corrosão e falhas em tubos de trocadores de calor, garantindo a integridade e confiabilidade operacional dos equipamentos.",
+  "escopo": [
+    "Mobilização da equipe técnica e equipamentos",
+    "Integração e treinamentos obrigatórios",
+    "Execução de inspeção por Correntes Parasitas em 100% dos tubos definidos",
+    "Registro eletrônico dos sinais obtidos",
+    "Análise preliminar para identificação de tubos com anomalias",
+    "Classificação de defeitos e avaliação de integridade",
+    "Emissão de relatório preliminar",
+    "Elaboração de relatório final com mapas de defeitos e recomendações"
+  ],
+  "foraEscopo": [
+    "Montagem de andaimes ou meios de acesso",
+    "Limpeza ou preparação dos tubos",
+    "Desmontagem/montagem de trocadores de calor",
+    "Fornecimento de gerador de energia",
+    "Execução de reparos",
+    "Laudos de vida remanescente não contratados",
+    "Fornecimento de relatórios impressos",
+    "Fornecimento de canteiro de obras",
+    "Transporte interno de equipamentos",
+    "Ensaios adicionais não previstos"
+  ],
+  "metodologiaIntro": "O ensaio por Correntes Parasitas é realizado por meio da inserção de sondas nos tubos, que geram campos eletromagnéticos capazes de identificar alterações na geometria e propriedades do material, permitindo detectar defeitos com alta sensibilidade.",
+  "metodologiaEtapas": [
+    "Mobilização da equipe e equipamentos",
+    "Integração e treinamentos obrigatórios",
+    "Acesso à área de trabalho",
+    "Verificação da limpeza e acessibilidade dos tubos",
+    "Configuração e calibração do equipamento",
+    "Execução da inspeção tubo a tubo",
+    "Registro e armazenamento dos sinais",
+    "Análise preliminar dos dados",
+    "Emissão de relatório preliminar",
+    "Elaboração do relatório final"
+  ],
+  "entregaveis": [
+    "Relatório preliminar com lista de tubos críticos",
+    "Relatório final com análise técnica detalhada",
+    "Mapas de defeitos",
+    "Registro digital dos sinais",
+    "Certificados de calibração dos equipamentos",
+    "Registro fotográfico (quando aplicável)"
+  ],
+  "premissas": [
+    "A contratante fornecerá documentação técnica necessária",
+    "Serviço realizado em dias úteis com jornada de 8 horas",
+    "Tubos estarão limpos e prontos para inspeção",
+    "Energia elétrica e iluminação fornecidas pela contratante",
+    "Acesso garantido aos equipamentos",
+    "Condições de segurança conforme PPRA e PCMSO",
+    "Liberação de acesso antes da mobilização",
+    "Disponibilização de ponto de apoio",
+    "Desmontagens serão responsabilidade da contratante",
+    "Os equipamentos estarão disponíveis conforme cronograma"
+  ],
+  "responsabilidadesIsq": [
+    "Fornecimento de mão de obra qualificada e certificada",
+    "Disponibilização de equipamentos de Correntes Parasitas",
+    "Certificação e calibração dos equipamentos",
+    "Emissão de ART",
+    "Execução técnica dos serviços",
+    "Elaboração de relatórios técnicos",
+    "Fornecimento de EPIs básicos",
+    "Transporte da equipe",
+    "Hospedagem e alimentação da equipe",
+    "Suporte técnico durante todo o projeto"
+  ],
+  "responsabilidadesCliente": [
+    "Garantir acesso aos equipamentos",
+    "Realizar limpeza completa dos tubos",
+    "Fornecer energia elétrica",
+    "Disponibilizar técnico de segurança",
+    "Fornecer infraestrutura de apoio",
+    "Disponibilizar documentação técnica",
+    "Apoiar logística interna",
+    "Autorizar início das atividades",
+    "Liberar equipamentos para ensaio",
+    "Fornecer atestados de capacidade técnica"
+  ],
+  "prazoExecucao": "5 dias",
+  "diasMobilizacao": "30 dias",
+  "prazoContrato": "30 dias",
+  "jornada": "8 horas",
+  "prazoPagamentoDias": "30 dias",
+  "validadePropostaDias": "30 dias",
+  "prazoAvaliacaoDocumentosDias": "5 dias",
+  "indiceReajuste": "IPCA",
+  "jurosMultas": "Multa de 2% e juros de 1% ao mês por atraso",
+  "valueTable": {
+    "columns": {
+      "item": "Item",
+      "quantity": "Quantidade",
+      "unitPrice": "Valor Unitário",
+      "total": "Total"
+    },
+    "rows": [
+      {
+        "item": "Inspeção por Correntes Parasitas",
+        "quantity": "1",
+        "unitPrice": "",
+        "total": ""
+      }
+    ]
+  },
+  "measurementPlan": [
+    {
+      "stage": "Mobilização",
+      "percent": "30%"
+    },
+    {
+      "stage": "Execução",
+      "percent": "40%"
+    },
+    {
+      "stage": "Entrega de Relatório",
+      "percent": "30%"
+    }
+  ]
+},
+    {
+  "id": "PROP-IV-001",
+  "nome": "Proposta Técnica - Inspeção Visual",
+  "proposalType": "Inspeção Visual",
+  "descricaoResumida": "Inspeção visual de soldas e componentes",
+  "servicoDesc": "Execução de inspeção visual para avaliação de descontinuidades superficiais, condições aparentes de soldas e integridade visual de componentes.",
+  "objetivo": "Estabelecer as condições técnicas e comerciais para execução de inspeção visual, com o objetivo de identificar descontinuidades superficiais, falhas aparentes de soldagem, irregularidades geométricas e outras não conformidades visíveis, contribuindo para a integridade e segurança operacional dos componentes avaliados.",
+  "escopo": [
+    "Mobilização da equipe qualificada para realização do serviço",
+    "Verificação e adequação das condições ambientais para inspeção",
+    "Execução da inspeção visual conforme normas técnicas aplicáveis",
+    "Avaliação visual de soldas, superfícies e componentes",
+    "Identificação e caracterização de descontinuidades superficiais",
+    "Registro das indicações relevantes observadas em campo",
+    "Documentação dos resultados preliminares da inspeção",
+    "Elaboração de documentação técnica final com análise e recomendações"
+  ],
+  "foraEscopo": [
+    "Montagem de andaimes ou outros meios de acesso",
+    "Limpeza ou preparação das superfícies além do exigido para a inspeção",
+    "Desmontagem ou montagem de componentes",
+    "Fornecimento de geradores de energia",
+    "Execução de reparos ou substituições",
+    "Laudos de vida remanescente ou avaliação estrutural",
+    "Relatórios impressos ou físicos",
+    "Transporte interno de equipamentos",
+    "Ensaios ou testes adicionais não previstos",
+    "Avaliação de falhas internas ou de componentes não acessíveis"
+  ],
+  "metodologiaIntro": "A inspeção visual é realizada por observação direta das regiões de interesse, com utilização de iluminação adequada e, quando necessário, recursos auxiliares de ampliação. O método permite identificar descontinuidades superficiais, falhas aparentes de soldagem, irregularidades geométricas e outras não conformidades visíveis.",
+  "metodologiaEtapas": [
+    "Mobilização da equipe e transporte dos equipamentos para o local de execução",
+    "Acesso à área de inspeção e preparação das superfícies, quando aplicável",
+    "Verificação das condições de iluminação e acessibilidade",
+    "Execução da inspeção visual das soldas e/ou componentes",
+    "Identificação das descontinuidades visíveis, como trincas, porosidades, falta de fusão e irregularidades superficiais",
+    "Registro fotográfico das falhas detectadas, quando necessário",
+    "Emissão de relatório preliminar com observações iniciais",
+    "Elaboração de relatório final com análise técnica detalhada, laudos e recomendações"
+  ],
+  "entregaveis": [
+    "Relatório preliminar com registros e observações iniciais",
+    "Relatório final com laudo técnico completo",
+    "Mapa de defeitos, quando aplicável",
+    "Certificados de calibração dos equipamentos utilizados, quando aplicável",
+    "Registro fotográfico das falhas detectadas",
+    "Recomendações técnicas para reparos, quando necessário"
+  ],
+  "premissas": [
+    "A contratante fornecerá a documentação técnica necessária",
+    "As regiões a serem inspecionadas estarão acessíveis e em condições adequadas para inspeção visual",
+    "As superfícies a serem inspecionadas estarão limpas e prontas para a inspeção",
+    "A iluminação e energia elétrica adequadas serão fornecidas pela contratante",
+    "Os serviços serão realizados em dias úteis, em jornada de 8 horas por dia, salvo acordo em contrário",
+    "EPIs específicos além dos EPIs básicos serão fornecidos pela contratante, quando exigidos",
+    "As condições de segurança conforme PPRA e PCMSO serão atendidas",
+    "O ponto de apoio para os equipamentos será disponibilizado pela contratante",
+    "A liberação de acesso ocorrerá antes da chegada da equipe",
+    "Caso seja necessária desmontagem ou movimentação de componentes, será de responsabilidade da contratante"
+  ],
+  "responsabilidadesIsq": [
+    "Fornecimento de mão de obra qualificada e certificada",
+    "Fornecimento dos equipamentos e materiais necessários para a inspeção",
+    "Certificação e calibração dos equipamentos utilizados, quando aplicável",
+    "Emissão de ART para a execução dos serviços",
+    "Elaboração de relatórios dentro do prazo estabelecido",
+    "Fornecimento de EPIs básicos para os profissionais",
+    "Transporte da equipe até o local da execução",
+    "Planejamento e execução técnica do serviço",
+    "Suporte técnico durante todo o processo de execução",
+    "Fornecimento de registros fotográficos das falhas detectadas, quando necessário"
+  ],
+  "responsabilidadesCliente": [
+    "Garantir o acesso à área de trabalho e aos componentes a serem inspecionados",
+    "Garantir que as superfícies e soldas estejam acessíveis e em boas condições para inspeção",
+    "Fornecer energia elétrica e iluminação adequadas",
+    "Disponibilizar técnico de segurança, quando necessário",
+    "Fornecer infraestrutura de apoio, como mesas, cadeiras e abrigo",
+    "Fornecer a documentação técnica necessária para o processo",
+    "Apoiar na logística interna para transporte de equipamentos e materiais",
+    "Autorizar o início das atividades no prazo acordado",
+    "Liberar os componentes para inspeção de acordo com o planejamento",
+    "Fornecer atestados de capacidade técnica, caso necessário"
+  ],
+  "prazoExecucao": "5 dias",
+  "diasMobilizacao": "30 dias",
+  "prazoContrato": "30 dias",
+  "jornada": "8 horas",
+  "prazoPagamentoDias": "30 dias",
+  "validadePropostaDias": "30 dias",
+  "prazoAvaliacaoDocumentosDias": "5 dias",
+  "indiceReajuste": "IPCA",
+  "jurosMultas": "Multa de 2% e juros de 1% ao mês por atraso",
+  "valueTable": {
+    "columns": {
+      "item": "Item",
+      "quantity": "Quantidade",
+      "unitPrice": "Valor Unitário",
+      "total": "Total"
+    },
+    "rows": [
+      {
+        "item": "Inspeção Visual",
+        "quantity": "1",
+        "unitPrice": "",
+        "total": ""
+      }
+    ]
+  },
+  "measurementPlan": [
+    {
+      "stage": "Mobilização",
+      "percent": "30%"
+    },
+    {
+      "stage": "Execução",
+      "percent": "40%"
+    },
+    {
+      "stage": "Entrega de Relatório",
+      "percent": "30%"
+    }
+  ]
+},
+    {
+  "id": "PROP-PA-001",
+  "nome": "Proposta Técnica - Inspeção por Phased Array",
+  "proposalType": "Phased Array",
+  "descricaoResumida": "Inspeção por Ultrassom Phased Array em soldas e componentes",
+  "servicoDesc": "Execução de inspeção por Ultrassom Phased Array (PAUT) para detecção e caracterização de descontinuidades internas em materiais e soldas.",
+  "objetivo": "Estabelecer as condições técnicas e comerciais para execução do ensaio por Ultrassom Phased Array, visando identificar descontinuidades internas como trincas, falta de fusão, inclusões e descontinuidades volumétricas, garantindo a integridade estrutural e a confiabilidade operacional dos equipamentos inspecionados.",
+  "escopo": [
+    "Mobilização da equipe técnica e equipamentos",
+    "Integração e treinamentos obrigatórios",
+    "Preparação das superfícies para inspeção",
+    "Configuração e calibração do equipamento Phased Array",
+    "Execução da varredura nas regiões especificadas",
+    "Aquisição de dados em tempo real",
+    "Análise e interpretação dos sinais obtidos",
+    "Emissão de relatório preliminar",
+    "Elaboração de relatório final com laudos e recomendações"
+  ],
+  "foraEscopo": [
+    "Montagem de andaimes ou meios de acesso",
+    "Limpeza ou preparação das superfícies além do necessário",
+    "Desmontagem ou montagem de componentes",
+    "Fornecimento de gerador de energia",
+    "Execução de reparos",
+    "Laudos de vida remanescente não contratados",
+    "Fornecimento de relatórios impressos",
+    "Fornecimento de canteiro de obras",
+    "Transporte interno de equipamentos",
+    "Ensaios adicionais não previstos"
+  ],
+  "metodologiaIntro": "O ensaio por Ultrassom Phased Array utiliza múltiplos elementos ultrassônicos controlados eletronicamente para gerar feixes com diferentes ângulos e focalizações, permitindo uma inspeção detalhada e precisa de descontinuidades internas, com registro digital dos dados para análise posterior.",
+  "metodologiaEtapas": [
+    "Mobilização da equipe e equipamentos",
+    "Integração e treinamentos obrigatórios",
+    "Acesso à área de inspeção",
+    "Preparação das superfícies e aplicação de acoplante",
+    "Configuração e calibração do equipamento com blocos padrão",
+    "Execução da varredura nas regiões de interesse",
+    "Aquisição e armazenamento dos dados",
+    "Análise preliminar das indicações",
+    "Emissão de relatório preliminar",
+    "Elaboração do relatório final com análise detalhada"
+  ],
+  "entregaveis": [
+    "Relatório preliminar com resultados iniciais",
+    "Relatório final com análise técnica detalhada",
+    "Mapas de varredura e imagens geradas (B-scan, S-scan)",
+    "Registro digital dos dados de inspeção",
+    "Certificados de calibração dos equipamentos",
+    "Registro fotográfico (quando aplicável)",
+    "Recomendações técnicas"
+  ],
+  "premissas": [
+    "A contratante fornecerá documentação técnica necessária",
+    "Serviço realizado em dias úteis com jornada de 8 horas",
+    "Superfícies estarão acessíveis e preparadas para inspeção",
+    "Energia elétrica será fornecida pela contratante",
+    "Acesso garantido aos equipamentos",
+    "Condições de segurança conforme PPRA e PCMSO",
+    "Liberação de acesso antes da mobilização",
+    "Disponibilização de ponto de apoio",
+    "Desmontagens serão responsabilidade da contratante",
+    "Equipamentos disponíveis conforme cronograma"
+  ],
+  "responsabilidadesIsq": [
+    "Fornecimento de mão de obra qualificada e certificada",
+    "Disponibilização de equipamentos Phased Array",
+    "Certificação e calibração dos equipamentos",
+    "Emissão de ART",
+    "Execução técnica dos serviços",
+    "Elaboração de relatórios técnicos",
+    "Fornecimento de EPIs básicos (capacete, óculos, luvas, botina, protetor auricular)",
+    "Transporte da equipe",
+    "Hospedagem e alimentação da equipe",
+    "Suporte técnico durante todo o projeto"
+  ],
+  "responsabilidadesCliente": [
+    "Garantir acesso aos equipamentos e áreas",
+    "Preparar superfícies quando necessário",
+    "Fornecer energia elétrica",
+    "Disponibilizar técnico de segurança",
+    "Fornecer infraestrutura de apoio",
+    "Disponibilizar documentação técnica",
+    "Apoiar logística interna",
+    "Autorizar início das atividades",
+    "Liberar equipamentos para ensaio",
+    "Fornecer atestados de capacidade técnica"
+  ],
+  "prazoExecucao": "5 dias",
+  "diasMobilizacao": "30 dias",
+  "prazoContrato": "30 dias",
+  "jornada": "8 horas",
+  "prazoPagamentoDias": "30 dias",
+  "validadePropostaDias": "30 dias",
+  "prazoAvaliacaoDocumentosDias": "5 dias",
+  "indiceReajuste": "IPCA",
+  "jurosMultas": "Multa de 2% e juros de 1% ao mês por atraso",
+  "valueTable": {
+    "columns": {
+      "item": "Item",
+      "quantity": "Quantidade",
+      "unitPrice": "Valor Unitário",
+      "total": "Total"
+    },
+    "rows": [
+      {
+        "item": "Inspeção por Phased Array",
+        "quantity": "1",
+        "unitPrice": "",
+        "total": ""
+      }
+    ]
+  },
+  "measurementPlan": [
+    {
+      "stage": "Mobilização",
+      "percent": "30%"
+    },
+    {
+      "stage": "Execução",
+      "percent": "40%"
+    },
+    {
+      "stage": "Entrega de Relatório",
+      "percent": "30%"
+    }
+  ]
+}
+  ]
+}

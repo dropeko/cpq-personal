@@ -1,0 +1,20 @@
+{
+  "veiculo": {
+    "valor_dia": 180,
+    "distancia_dia": 50,
+    "consumo": 10,
+    "combustivel": 6
+  },
+  "hospedagem": {
+    "valor_dia": 200
+  },
+  "alimentacao": {
+    "valor_dia": 85
+  },
+  "individuais": {
+    "epi": 2.85,
+    "seguro_vida": 0.95,
+    "plano_saude": 18.90,
+    "lavanderia": 4.50
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "id": "PROP-EST-001",
+  "nome": "Proposta Técnica - Análise Estrutural de Prédio Industrial)",
+  "proposalType": "EST",
+  "descricaoResumida": "Inspeção, escaneamento 3D e análise estrutural do prédio do digestor",
+  "servicoDesc": "Execução de inspeção estrutural, escaneamento 3D, ensaios e análise estrutural completa do prédio do digestor.",
+  
+  "objetivo": "Avaliar as condições estruturais do prédio do digestor, identificando anomalias, verificando a capacidade de carga e garantindo a integridade estrutural do ativo, subsidiando decisões de manutenção, reforço ou operação segura.",
+
+  "escopo": [
+    "Inspeção visual detalhada das áreas acessíveis",
+    "Inspeção de ligações estruturais (parafusos, soldas e talas)",
+    "Ensaios ultrassônicos amostrais em ligações",
+    "Acesso por técnicas de rapel para áreas críticas",
+    "Escaneamento 3D das regiões críticas",
+    "Geração de nuvem de pontos e modelo tridimensional",
+    "Identificação de perfis estruturais críticos",
+    "Avaliação estrutural completa do prédio",
+    "Análise de cenários de carregamento operacional",
+    "Avaliação estrutural da base e fundações",
+    "Ensaios em concreto (compressão e carbonatação)",
+    "Análise geotécnica com base em sondagens",
+    "Modelagem estrutural em software especializado (FEM)",
+    "Avaliação de tensões, deformações e estabilidade",
+    "Proposição de reforços e melhorias",
+    "Consultoria para procedimento de troca de componentes críticos (cone)",
+    "Elaboração de relatório técnico conclusivo"
+  ],
+
+  "foraEscopo": [
+    "Execução de reparos estruturais",
+    "Montagem de andaimes ou acessos",
+    "Fornecimento de materiais",
+    "Avaliação de componentes mecânicos ou elétricos",
+    "Análise de vida remanescente",
+    "Ensaios não previstos no escopo",
+    "Remoção de revestimentos ou isolamento",
+    "Elaboração de plano de inspeção",
+    "Testes laboratoriais adicionais não previstos",
+    "Fornecimento de relatórios impressos",
+    "Avaliação estrutural do equipamento digestor",
+    "Projetos de recuperação detalhados"
+  ],
+
+  "metodologiaIntro": "A metodologia integra inspeção visual, ensaios não destrutivos, escaneamento 3D e análise estrutural por elementos finitos, permitindo avaliação completa do comportamento estrutural do ativo em condições reais de operação.",
+
+  "metodologiaEtapas": [
+    "Planejamento e mobilização",
+    "Reunião inicial e alinhamento de segurança",
+    "Inspeção visual das estruturas",
+    "Inspeção de ligações estruturais",
+    "Execução de ensaios ultrassônicos",
+    "Execução de escaneamento 3D",
+    "Coleta de dados da base e fundações",
+    "Acompanhamento de sondagens geotécnicas",
+    "Processamento da nuvem de pontos",
+    "Geração do modelo 3D",
+    "Modelagem estrutural",
+    "Aplicação de carregamentos operacionais",
+    "Execução da análise estrutural",
+    "Avaliação de tensões e deformações",
+    "Identificação de falhas e pontos críticos",
+    "Proposição de soluções técnicas",
+    "Elaboração de relatório final",
+    "Suporte técnico para tomada de decisão"
+  ],
+
+  "entregaveis": [
+    "Relatório de inspeção visual",
+    "Relatório de ensaios realizados",
+    "Modelo 3D do ativo (nuvem de pontos)",
+    "Relatório de análise estrutural",
+    "Memória de cálculo",
+    "Identificação de áreas críticas",
+    "Recomendações técnicas",
+    "Relatório final consolidado",
+    "Arquivo digital compatível com RECAP",
+    "Documentação técnica completa"
+  ],
+
+  "premissas": [
+    "Fornecimento de documentação técnica pelo cliente",
+    "Disponibilização de acesso às áreas do ativo",
+    "Execução em horário comercial",
+    "Ensaios geotécnicos realizados pelo cliente",
+    "Dados fornecidos considerados confiáveis",
+    "Não inclusão de atividades em finais de semana",
+    "Disponibilização de equipe de apoio do cliente",
+    "Aprovação de etapas intermediárias",
+    "Condições seguras de acesso ao ativo",
+    "Liberação formal para execução dos serviços"
+  ],
+
+  "riscos": [
+    "Acesso limitado a áreas críticas",
+    "Dados incompletos do ativo",
+    "Interferências operacionais durante inspeção",
+    "Variação das condições estruturais reais",
+    "Limitações de ensaios amostrais",
+    "Dependência de sondagens externas",
+    "Atrasos na liberação de acesso",
+    "Condições adversas de segurança"
+  ],
+
+  "criteriosAceitacao": [
+    "Conclusão das inspeções previstas",
+    "Execução dos ensaios definidos",
+    "Entrega do modelo 3D validado",
+    "Apresentação da análise estrutural",
+    "Identificação clara de anomalias",
+    "Recomendações técnicas consistentes",
+    "Rastreabilidade dos resultados",
+    "Entrega dos relatórios completos"
+  ],
+
+  "responsabilidadesIsq": [
+    "Fornecimento de equipe técnica especializada",
+    "Execução das inspeções e ensaios",
+    "Realização do escaneamento 3D",
+    "Execução da análise estrutural",
+    "Elaboração de relatórios técnicos",
+    "Fornecimento de EPIs",
+    "Emissão de ART",
+    "Garantia da qualidade técnica",
+    "Disponibilização de técnico de segurança",
+    "Suporte técnico ao cliente"
+  ],
+
+  "responsabilidadesCliente": [
+    "Fornecimento de documentação técnica",
+    "Disponibilização de andaimes e acessos",
+    "Acompanhamento técnico em campo",
+    "Execução de sondagens geotécnicas",
+    "Fornecimento de energia e infraestrutura",
+    "Disponibilização de segurança do trabalho",
+    "Remoção de interferências físicas",
+    "Liberação de acesso ao ativo",
+    "Fornecimento de histórico de manutenção",
+    "Aprovação dos entregáveis"
+  ],
+
+  "prazoExecucao": "4 meses",
+  "diasMobilizacao": "15 dias",
+  "prazoContrato": "120 dias",
+  "jornada": "8 horas",
+  "prazoPagamentoDias": "30 dias",
+  "validadePropostaDias": "15 dias",
+  "prazoAvaliacaoDocumentosDias": "5 dias",
+
+  "indiceReajuste": "IPCA",
+  "jurosMultas": "Multa de 5% e juros de 0,2% ao dia por atraso",
+
+  "valueTable": {
+    "columns": {
+      "item": "Item",
+      "quantity": "Quantidade",
+      "unitPrice": "Valor Unitário",
+      "total": "Total"
+    },
+    "rows": {
+      "item": "Serviço de análise estrutural completa do prédio do digestor",
+      "quantity": "1",
+      "unitPrice": "",
+      "total": ""
+    }
+  },
+
+  "measurementPlan": [
+    {
+      "stage": "Mobilização e Campo",
+      "percent": "30%"
+    },
+    {
+      "stage": "Análises e Modelagem",
+      "percent": "40%"
+    },
+    {
+      "stage": "Entrega Final",
+      "percent": "30%"
+    }
+  ],
+
+  "equipe": [
+    {
+      "role": "Engenheiro",
+      "quantity": "1"
+    },
+    {
+      "role": "Analista Técnico",
+      "quantity": "1"
+    },
+    {
+      "role": "Equipe IRATA (acesso por corda)",
+      "quantity": "Sob demanda"
+    }
+  ],
+
+  "ehs": {
+    "classificacao": "Médio risco",
+    "atividadesCriticas": [
+      "Trabalho em altura",
+      "Acesso por corda",
+      "Inspeção em estrutura industrial"
+    ]
+  },
+
+  "garantias": [
+    "Seguro de responsabilidade civil até R$7.500.000",
+    "Sistema de gestão certificado ISO 9001, ISO 14001 e ISO 45001",
+    "Rastreabilidade técnica dos resultados",
+    "Revisão de qualidade interna (QA/QC)"
+  ]
+}

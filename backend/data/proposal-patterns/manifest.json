@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "proposal-form-v2026-03",
+  "outputTemplate": {
+    "id": "string",
+    "nome": "string",
+    "proposalType": "tecnica comercial",
+    "descricaoResumida": "string",
+    "servicoDesc": "string",
+    "objetivo": "string",
+    "escopo": "string",
+    "foraEscopo": "string",
+    "metodologiaIntro": "string",
+    "metodologiaEtapas": "string",
+    "entregaveis": "string",
+    "premissas": "string",
+    "responsabilidadesIsq": "string",
+    "responsabilidadesCliente": "string",
+    "prazoExecucao": "string",
+    "diasMobilizacao": "string",
+    "prazoContrato": "string",
+    "jornada": "string",
+    "prazoPagamentoDias": "30",
+    "validadePropostaDias": "30",
+    "prazoAvaliacaoDocumentosDias": "5",
+    "indiceReajuste": "IPCA a cada 12 meses",
+    "jurosMultas": "No caso de atraso:\nJuros: 0,2% ao dia\nMulta: 5% do valor da proposta",
+    "valueTable": {
+      "columns": {
+        "item": true,
+        "quantity": true,
+        "unitPrice": true,
+        "total": true
+      },
+      "rows": {
+        "item": "string",
+        "quantity": 1,
+        "unitPrice": 0,
+        "total": 0
+      }
+    },
+    "measurementPlan": [
+      {
+        "stage": "Apos emissao do PC",
+        "percent": 30
+      },
+      {
+        "stage": "Apos desmobilizacao",
+        "percent": 60
+      },
+      {
+        "stage": "Apos entrega dos relatorios",
+        "percent": 10
+      }
+    ]
+  }
+}

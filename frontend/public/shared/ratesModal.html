@@ -1,0 +1,36 @@
+<div class="panel" role="dialog" aria-modal="true" aria-labelledby="ratesTitle">
+  <header>
+    <h3 id="ratesTitle" style="margin:0">
+      <img class="ico ico-18" src="assets/icons/checkbook.svg" alt="">
+      <span data-i18n="shared.modals.rates.title">Salários / Valor-hora por função</span>
+    </h3>
+    <button class="btn sm" id="ratesClose" type="button" aria-label="Fechar" data-i18n="shared.close" data-i18n-aria-label="shared.close">Fechar</button>
+  </header>
+  <div class="content">
+    <div class="muted" style="margin-bottom:6px" data-i18n="shared.modals.rates.description">
+      Edite o valor/hora ou salário mensal para cada função, por regime.
+    </div>
+    <div class="muted" id="ratesCatalogHint" style="margin:-2px 0 8px; font-size:12px;">
+      <span data-i18n="shared.modals.rates.catalog_prefix">Catalogo:</span> <code data-i18n="shared.modals.rates.catalog_value">Extraido do banco de dados</code>
+    </div>
+    <table class="summary" style="margin:0; table-layout:auto; width:100%">
+      <thead>
+        <tr>
+          <th style="text-align:left; width:100%" data-i18n="shared.modals.rates.table.function">Função</th>
+          <th style="white-space:nowrap; text-align:center" data-i18n="shared.modals.rates.table.month_salary">Salario mensal (R$)</th>
+          <th style="white-space:nowrap; text-align:center" data-i18n="shared.modals.rates.table.clt_hour">CLT (R$/h)</th>
+          <th style="white-space:nowrap; text-align:center" data-i18n="shared.modals.rates.table.pj_hour">PJ (R$/h)</th>
+        </tr>
+      </thead>
+      <tbody id="ratesTableBody"></tbody>
+    </table>
+  </div>
+  <footer>
+    <div class="muted" data-i18n="shared.modals.rates.footer_hint">Esses valores afetam o calculo de mao de obra.</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="ratesImport" type="button" data-i18n="shared.modals.rates.import_json">Carregar salários (JSON)</button>
+      <button class="btn" id="ratesReset" type="button" data-i18n="shared.modals.rates.reset_default">Restaurar padrão</button>
+      <button class="btn primary" id="ratesOk" type="button" data-i18n="shared.ok">OK</button>
+    </div>
+  </footer>
+</div>

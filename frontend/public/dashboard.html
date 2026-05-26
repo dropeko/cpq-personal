@@ -1,0 +1,753 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-i18n="dashboard.page_title">Dashboard - smartCPQ</title>
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    body.home-page {
+      font-family: 'Space Grotesk', 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background:
+        radial-gradient(1400px 700px at -10% -10%, #3696ce 0%, transparent 55%),
+        radial-gradient(1200px 640px at 110% 0%, #15ffc1 0%, transparent 60%),
+        var(--bg);
+      color: var(--text);
+    }
+    body.home-page .muted {
+      color: #475569;
+    }
+    .home-hero .muted {
+      color: rgba(226, 245, 255, 0.85);
+    }
+    body.home-page .content {
+      padding: 22px 26px 32px;
+      display: grid;
+      gap: 16px;
+    }
+    body.home-page .wrap.card {
+      border-radius: 18px;
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      box-shadow: 0 14px 40px rgba(15, 23, 42, 0.08);
+      background: var(--panel);
+      width: 100%;
+      max-width: none;
+      margin: 0;
+    }
+    .home-hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(520px 360px at 15% 15%, rgba(255,255,255,0.3), transparent 60%),
+        linear-gradient(125deg, #0f172a 0%, #1e3a8a 45%, #14b8a6 100%);
+      color: var(--text);
+      padding: 18px;
+      isolation: isolate;
+    }
+    .home-hero::after,
+    .home-hero::before {
+      content: '';
+      position: absolute;
+      inset: -60px auto auto 45%;
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(255,255,255,0.18), transparent 70%);
+      filter: blur(6px);
+      opacity: 0.6;
+      z-index: 0;
+    }
+    .home-hero::before {
+      inset: auto -120px -200px auto;
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, rgba(20,184,166,0.3), transparent 70%);
+    }
+    .home-hero__grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: var(--text);
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .home-hero h1 {
+      margin: 10px 0 6px;
+      font-size: 28px;
+      letter-spacing: -0.01em;
+    }
+    .dashboard-subline {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 560px;
+      line-height: 1.5;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .hero-actions .btn {
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 15px;
+      box-shadow: 0 10px 30px rgba(8, 47, 73, 0.2);
+    }
+    .hero-actions .btn.primary {
+      background: #14b8a6;
+      border-color: #14b8a6;
+      color: #042f2e;
+    }
+    .hero-actions .btn.ghost {
+      background: rgba(255,255,255,0.18);
+      color: var(--text);
+      border-color: rgba(255,255,255,0.3);
+    }
+    .hero-stats {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .hero-stat {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 14px;
+      padding: 10px 12px;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 12px 22px rgba(8, 47, 73, 0.2);
+    }
+    .hero-stat .label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+    }
+    .hero-stat .value {
+      display: block;
+      font-size: 22px;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--text);
+    }
+    .kanban-panel {
+      background:
+        radial-gradient(420px 320px at 10% 10%, rgba(160,217,255,0.16), transparent 60%),
+        var(--panel);
+      border: 1px solid var(--line);
+    }
+    .kanban-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .kanban-header h3 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+    .kanban-header p {
+      margin: 4px 0 0;
+    }
+    .kanban-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .kanban-header__right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .dashboard-toolbar {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+    .dashboard-toolbar__primary,
+    .dashboard-toolbar__secondary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-end;
+    }
+    .dashboard-control {
+      display: grid;
+      gap: 6px;
+      min-width: 160px;
+    }
+    .dashboard-control__label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+      letter-spacing: 0.01em;
+    }
+    .dashboard-select,
+    .dashboard-scope-select {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #0f172a;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      min-width: 160px;
+    }
+    .dashboard-select {
+      min-width: 180px;
+    }
+    .dashboard-scope-select:disabled {
+      background: #e2e8f0;
+      color: #64748b;
+      border-color: #cbd5e1;
+      cursor: not-allowed;
+    }
+    .dashboard-segmented {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 14px;
+      background: #eff6ff;
+      border: 1px solid #dbeafe;
+    }
+    .dashboard-segmented__btn,
+    .dashboard-action-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #0f172a;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    }
+    .dashboard-segmented__btn:hover,
+    .dashboard-action-btn:hover {
+      border-color: #93c5fd;
+      transform: translateY(-1px);
+    }
+    .dashboard-segmented__btn.is-active {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+    }
+    .dashboard-action-btn {
+      min-width: 132px;
+      justify-content: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dashboard-stage-filter {
+      position: relative;
+    }
+    .dashboard-filter-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      z-index: 20;
+      width: min(320px, calc(100vw - 56px));
+      padding: 12px;
+      border-radius: 14px;
+      background: #fff;
+      border: 1px solid #dbeafe;
+      box-shadow: 0 22px 50px rgba(15, 23, 42, 0.16);
+      display: grid;
+      gap: 10px;
+    }
+    .dashboard-filter-menu__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .dashboard-filter-menu__title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .dashboard-filter-menu__clear {
+      background: transparent;
+      border: none;
+      color: #2563eb;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0;
+    }
+    .dashboard-filter-menu__clear:disabled {
+      color: #94a3b8;
+      cursor: default;
+    }
+    .dashboard-filter-menu__body {
+      display: grid;
+      gap: 8px;
+      max-height: 240px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .dashboard-filter-menu__empty {
+      margin: 0;
+      font-size: 12px;
+      color: #64748b;
+    }
+    .dashboard-checkbox {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #0f172a;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .dashboard-checkbox input {
+      width: 16px;
+      height: 16px;
+      accent-color: #0f766e;
+    }
+    .legend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      border: 1px solid transparent;
+    }
+    .legend-pill.value {
+      background: #e0f2fe;
+      color: #0f172a;
+      border-color: #bae6fd;
+    }
+    .legend-pill.docs {
+      background: #ecfdf3;
+      color: #065f46;
+      border-color: #bbf7d0;
+    }
+    .legend-pill.total {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fcd34d;
+    }
+    .kanban-board {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin-top: 14px;
+      height: clamp(360px, 56vh, 620px);
+      overflow-x: auto;
+      overflow-y: auto;
+      padding-bottom: 8px;
+      padding-right: 6px;
+      scroll-snap-type: x proximity;
+    }
+    .kanban-board::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    .kanban-board::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 999px;
+    }
+    .kanban-board::-webkit-scrollbar-track {
+      background: #e2e8f0;
+      border-radius: 999px;
+    }
+    .kanban-column {
+      min-width: 330px;
+      width: 330px;
+      max-width: 330px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 140px;
+      scroll-snap-align: start;
+      animation: kanban-rise 0.55s ease both;
+      animation-delay: calc(var(--delay, 0) * 0.08s);
+    }
+    .kanban-column__header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .kanban-column__titleblock {
+      display: grid;
+      gap: 4px;
+    }
+    .kanban-column__eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #0f766e;
+    }
+    .kanban-owner {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .kanban-column__meta {
+      display: grid;
+      gap: 2px;
+      text-align: right;
+      font-size: 11px;
+      color: #475569;
+    }
+    .kanban-count {
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .kanban-total {
+      color: #0f766e;
+      font-weight: 700;
+    }
+    .kanban-column__list {
+      display: grid;
+      gap: 8px;
+    }
+    .kanban-column__empty {
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.8);
+      color: #64748b;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 16px 14px;
+      min-height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .kanban-card {
+      text-decoration: none;
+      color: inherit;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: #ffffff;
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.06);
+      display: grid;
+      gap: 8px;
+      width: 100%;
+      min-height: 110px;
+      height: auto;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      animation: kanban-card-rise 0.45s ease both;
+      animation-delay: calc(var(--delay, 0) * 0.05s);
+    }
+    .kanban-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12);
+    }
+    .kanban-card.is-disabled {
+      cursor: default;
+      opacity: 0.7;
+      box-shadow: none;
+    }
+    .kanban-card__title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .kanban-card__amount {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f766e;
+      letter-spacing: -0.02em;
+    }
+    .kanban-card__badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .kanban-card__badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 8px;
+      border-radius: 999px;
+      background: #ecfeff;
+      color: #155e75;
+      border: 1px solid #bae6fd;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .kanban-card__meta {
+      display: flex;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .kanban-card__value {
+      color: #0f172a;
+    }
+    .kanban-card__docs {
+      color: #065f46;
+    }
+    @keyframes kanban-rise {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes kanban-card-rise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .kanban-column,
+      .kanban-card { animation: none; }
+    }
+    .wizard-modal {
+      position: fixed; inset: 0;
+      background: rgba(9, 12, 32, 0.45);
+      display: grid; place-items: center;
+      padding: 20px; z-index: 999;
+    }
+    .wizard-panel {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+      width: min(620px, 100%);
+      padding: 22px 24px;
+      display: grid; gap: 16px;
+    }
+    .wizard-header h3 { margin: 0; font-size: 18px; }
+    .wizard-header p { margin: 2px 0 0; color: var(--muted); }
+    .wizard-options { display: grid; gap: 10px; }
+    .wizard-option {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--line); background: #f9fafb;
+      cursor: pointer; transition: border-color 0.2s, box-shadow 0.2s, transform 0.08s;
+    }
+    .wizard-option:hover { transform: translateY(-1px); }
+    .wizard-option span { font-weight: 700; }
+    .wizard-option small { color: var(--muted); }
+    .wizard-option.active { border-color: var(--blue); box-shadow: 0 8px 22px rgba(37,99,235,0.12); background: #eef2ff; }
+    .wizard-fields { display: grid; gap: 10px; }
+    .wizard-fields label {
+      display: grid; gap: 6px; text-align: left;
+      font-weight: 600; font-size: 13px; color: #374151;
+    }
+    .wizard-fields input, .wizard-fields textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--line); background: #f8fafc; font: inherit;
+    }
+    .wizard-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .wizard-dots { display: inline-flex; gap: 6px; align-items: center; }
+    .wizard-dot { width: 10px; height: 10px; border-radius: 999px; background: #e5e7eb; }
+    .wizard-dot.active { background: var(--blue); }
+    .wizard-actions { display: inline-flex; gap: 10px; }
+    .wizard-hide { display: none; }
+    @media (max-width: 1024px) {
+      body.home-page .content { padding: 18px; }
+    }
+    @media (max-width: 720px) {
+      .hero-actions .btn { width: 100%; justify-content: center; }
+      .kanban-header { flex-direction: column; align-items: flex-start; }
+      .dashboard-toolbar,
+      .dashboard-toolbar__primary,
+      .dashboard-toolbar__secondary {
+        width: 100%;
+      }
+      .dashboard-control,
+      .dashboard-select,
+      .dashboard-scope-select,
+      .dashboard-action-btn {
+        width: 100%;
+      }
+      .dashboard-segmented {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .dashboard-filter-menu {
+        left: 0;
+        right: auto;
+        width: min(320px, calc(100vw - 56px));
+      }
+    }
+    @media (max-width: 560px) {
+      .kanban-board { grid-auto-columns: minmax(220px, 86vw); }
+    }
+  </style>
+</head>
+<body class="home-page">
+  <div class="shell">
+    <div id="sidebar-container"></div>
+
+    <main class="content">
+      <section class="wrap card home-hero">
+        <div class="home-hero__grid">
+          <div>
+            <span class="eyebrow-pill" data-i18n="dashboard.eyebrow">smartCPQ &middot; Dashboard</span>
+            <p class="muted" style="margin:6px 0 2px; font-weight:700; letter-spacing:0.01em;"><span data-i18n="dashboard.greeting_prefix">Ol&aacute;,</span> <span id="homeUsername">Peterson</span></p>
+            <h1 data-i18n="dashboard.hero_title">Painel de neg&oacute;cios</h1>
+            <p class="dashboard-subline" data-i18n="dashboard.hero_subline">Vis&atilde;o r&aacute;pida dos neg&oacute;cios ativos e distribui&ccedil;&atilde;o por respons&aacute;vel.</p>
+            <div class="hero-actions">
+              <button id="homeCreateBtn" data-open-wizard class="btn primary" type="button" data-i18n="dashboard.create_business_btn">Criar novo neg&oacute;cio</button>
+              <a class="btn ghost" href="/public/all-business.html" data-i18n="dashboard.all_businesses_link">Todos os neg&oacute;cios</a>
+            </div>
+            <div class="hero-stats">
+              <div class="hero-stat">
+                <span class="label" data-i18n="dashboard.stats.businesses">Neg&oacute;cios</span>
+                <span class="value" id="statBusinessCount">-</span>
+              </div>
+              <div class="hero-stat">
+                <span class="label" data-i18n="dashboard.stats.documents">Documentos</span>
+                <span class="value" id="statDocCount">-</span>
+              </div>
+              <div class="hero-stat">
+                <span class="label" data-i18n="dashboard.stats.owners">Respons&aacute;veis</span>
+                <span class="value" id="statOwnerCount">-</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap card kanban-panel">
+        <div class="kanban-header">
+          <div>
+            <h3 id="dashboardKanbanTitle" data-i18n="dashboard.kanban.title_owner">Neg&oacute;cios por respons&aacute;vel</h3>
+            <p id="dashboardKanbanSubtitle" class="muted" data-i18n="dashboard.kanban.subtitle_owner">Organize os neg&oacute;cios por respons&aacute;vel, com a primeira coluna sempre dedicada ao usu&aacute;rio ativo.</p>
+          </div>
+          <div class="kanban-header__right">
+            <div class="kanban-legend">
+              <span class="legend-pill total" data-i18n="dashboard.kanban.legend_total">Valor total</span>
+              <span class="legend-pill value" data-i18n="dashboard.kanban.legend_value">Data</span>
+              <span class="legend-pill docs" data-i18n="dashboard.kanban.legend_docs">Docs</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-toolbar">
+          <div class="dashboard-toolbar__primary">
+            <div class="dashboard-control">
+              <span class="dashboard-control__label" data-i18n="dashboard.grouping.label">Organizar por</span>
+              <div class="dashboard-segmented" role="group" aria-label="Organizar dashboard">
+                <button type="button" class="dashboard-segmented__btn is-active" data-dashboard-grouping="owner" data-i18n="dashboard.grouping.by_owner">Respons&aacute;vel</button>
+                <button type="button" class="dashboard-segmented__btn" data-dashboard-grouping="ploomesStage" data-i18n="dashboard.grouping.by_ploomes_stage">Est&aacute;gio Ploomes</button>
+              </div>
+            </div>
+
+            <label class="dashboard-control">
+              <span class="dashboard-control__label" data-i18n="dashboard.sort.label">Ordenar neg&oacute;cios</span>
+              <select id="dashboardSortField" class="dashboard-select" aria-label="Campo de ordenação">
+                <option value="date" data-i18n="dashboard.sort.by_date">Data</option>
+                <option value="title" data-i18n="dashboard.sort.by_title">T&iacute;tulo</option>
+              </select>
+            </label>
+
+            <div class="dashboard-control">
+              <span class="dashboard-control__label" data-i18n="dashboard.sort.direction_label">Dire&ccedil;&atilde;o</span>
+              <button id="dashboardSortDirectionBtn" type="button" class="dashboard-action-btn" data-i18n="dashboard.sort.direction_desc">Decrescente</button>
+            </div>
+          </div>
+
+          <div class="dashboard-toolbar__secondary">
+            <label class="dashboard-control">
+              <span class="dashboard-control__label" data-i18n="dashboard.filters.scope_label">Escopo</span>
+              <select id="dashboardScopeSelect" class="dashboard-scope-select" aria-label="Escopo de negócios">
+                <option value="mine" data-i18n="dashboard.filters.scope_mine">Meus negócios</option>
+                <option value="all" data-i18n="dashboard.filters.scope_all">Todos os negócios</option>
+              </select>
+            </label>
+
+            <div class="dashboard-control dashboard-stage-filter">
+              <span class="dashboard-control__label" data-i18n="dashboard.filters.stage_label">Filtrar est&aacute;gios</span>
+              <button
+                id="dashboardStageFilterBtn"
+                type="button"
+                class="dashboard-action-btn"
+                aria-haspopup="true"
+                aria-expanded="false"
+                data-i18n="dashboard.filters.stage_all"
+              >Todos os est&aacute;gios</button>
+              <div id="dashboardStageFilterMenu" class="dashboard-filter-menu" hidden>
+                <div class="dashboard-filter-menu__header">
+                  <p class="dashboard-filter-menu__title" data-i18n="dashboard.filters.stage_menu_title">Est&aacute;gios do Ploomes</p>
+                  <button id="dashboardStageFilterClearBtn" type="button" class="dashboard-filter-menu__clear" data-i18n="dashboard.filters.clear">Limpar</button>
+                </div>
+                <div id="dashboardStageFilterOptions" class="dashboard-filter-menu__body"></div>
+              </div>
+            </div>
+
+            <div class="dashboard-control dashboard-stage-filter">
+              <span class="dashboard-control__label" data-i18n="dashboard.filters.status_label">Filtrar status</span>
+              <button
+                id="dashboardStatusFilterBtn"
+                type="button"
+                class="dashboard-action-btn"
+                aria-haspopup="true"
+                aria-expanded="false"
+                data-i18n="dashboard.filters.status_all"
+              >Todos os status</button>
+              <div id="dashboardStatusFilterMenu" class="dashboard-filter-menu" hidden>
+                <div class="dashboard-filter-menu__header">
+                  <p class="dashboard-filter-menu__title" data-i18n="dashboard.filters.status_menu_title">Status da oportunidade</p>
+                  <button id="dashboardStatusFilterClearBtn" type="button" class="dashboard-filter-menu__clear" data-i18n="dashboard.filters.clear">Limpar</button>
+                </div>
+                <div id="dashboardStatusFilterOptions" class="dashboard-filter-menu__body"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="kanbanBoard" class="kanban-board">
+          <div class="muted" data-i18n="dashboard.loading_businesses">Carregando neg&oacute;cios...</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="../src/dashboard.js"></script>
+</body>
+</html>

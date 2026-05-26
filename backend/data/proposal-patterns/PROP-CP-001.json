@@ -1,0 +1,124 @@
+{
+  "id": "PROP-CP-001",
+  "nome": "Proposta Tcnica - Inspeção por Correntes Parasitas",
+  "proposalType": "CP",
+  "descricaoResumida": "Inspeção por Correntes Parasitas em trocadores de calor",
+  "servicoDesc": "Execução de inspeção por Correntes Parasitas (Eddy Current Testing) para avaliação da integridade de tubos.",
+  "objetivo": "Estabelecer as condições técnicas e comerciais para execução do ensaio por Correntes Parasitas, visando identificar descontinuidades, perdas de espessura, corrosão e falhas em tubos de trocadores de calor, garantindo a integridade e confiabilidade operacional dos equipamentos.",
+  "escopo": [
+    "Mobilização da equipe técnica e equipamentos",
+    "Integração e treinamentos obrigatórios",
+    "Execução de inspeção por Correntes Parasitas em 100% dos tubos definidos",
+    "Registro eletrônico dos sinais obtidos",
+    "Análise preliminar para identificação de tubos com anomalias",
+    "Classificação de defeitos e avaliação de integridade",
+    "Emissão de relatório preliminar",
+    "Elaboração de relatório final com mapas de defeitos e recomendações"
+  ],
+  "foraEscopo": [
+    "Montagem de andaimes ou meios de acesso",
+    "Limpeza ou preparação dos tubos",
+    "Desmontagem/montagem de trocadores de calor",
+    "Fornecimento de gerador de energia",
+    "Execução de reparos",
+    "Laudos de vida remanescente não contratados",
+    "Fornecimento de relatórios impressos",
+    "Fornecimento de canteiro de obras",
+    "Transporte interno de equipamentos",
+    "Ensaios adicionais não previstos"
+  ],
+  "metodologiaIntro": "O ensaio por Correntes Parasitas é realizado por meio da inserção de sondas nos tubos, que geram campos eletromagnéticos capazes de identificar alterações na geometria e propriedades do material, permitindo detectar defeitos com alta sensibilidade.",
+  "metodologiaEtapas": [
+    "Mobilização da equipe e equipamentos",
+    "Integração e treinamentos obrigatórios",
+    "Acesso à área de trabalho",
+    "Verificação da limpeza e acessibilidade dos tubos",
+    "Configuração e calibração do equipamento",
+    "Execução da inspeção tubo a tubo",
+    "Registro e armazenamento dos sinais",
+    "Análise preliminar dos dados",
+    "Emissão de relatório preliminar",
+    "Elaboração do relatório final"
+  ],
+  "entregaveis": [
+    "Relatório preliminar com lista de tubos críticos",
+    "Relatório final com análise técnica detalhada",
+    "Mapas de defeitos",
+    "Registro digital dos sinais",
+    "Certificados de calibração dos equipamentos",
+    "Registro fotográfico (quando aplicável)"
+  ],
+  "premissas": [
+    "A contratante fornecerá documentação técnica necessária",
+    "Serviço realizado em dias úteis com jornada de 8 horas",
+    "Tubos estarão limpos e prontos para inspeção",
+    "Energia elétrica e iluminação fornecidas pela contratante",
+    "Acesso garantido aos equipamentos",
+    "Condições de segurança conforme PPRA e PCMSO",
+    "Liberação de acesso antes da mobilização",
+    "Disponibilização de ponto de apoio",
+    "Desmontagens serão responsabilidade da contratante",
+    "Os equipamentos estarão disponíveis conforme cronograma"
+  ],
+  "responsabilidadesIsq": [
+    "Fornecimento de mão de obra qualificada e certificada",
+    "Disponibilização de equipamentos de Correntes Parasitas",
+    "Certificação e calibração dos equipamentos",
+    "Emissão de ART",
+    "Execução técnica dos serviços",
+    "Elaboração de relatórios técnicos",
+    "Fornecimento de EPIs básicos",
+    "Transporte da equipe",
+    "Hospedagem e alimentação da equipe",
+    "Suporte técnico durante todo o projeto"
+  ],
+  "responsabilidadesCliente": [
+    "Garantir acesso aos equipamentos",
+    "Realizar limpeza completa dos tubos",
+    "Fornecer energia elétrica",
+    "Disponibilizar técnico de segurança",
+    "Fornecer infraestrutura de apoio",
+    "Disponibilizar documentação técnica",
+    "Apoiar logística interna",
+    "Autorizar início das atividades",
+    "Liberar equipamentos para ensaio",
+    "Fornecer atestados de capacidade técnica"
+  ],
+  "prazoExecucao": "5 dias",
+  "diasMobilizacao": "30 dias",
+  "prazoContrato": "30 dias",
+  "jornada": "8 horas",
+  "prazoPagamentoDias": "30 dias",
+  "validadePropostaDias": "30 dias",
+  "prazoAvaliacaoDocumentosDias": "5 dias",
+  "indiceReajuste": "IPCA",
+  "jurosMultas": "Multa de 2% e juros de 1% ao mês por atraso",
+  "valueTable": {
+    "columns": {
+      "item": "Item",
+      "quantity": "Quantidade",
+      "unitPrice": "Valor Unitário",
+      "total": "Total"
+    },
+    "rows": {
+      "item": "Inspeção por Correntes Parasitas",
+      "quantity": "1",
+      "unitPrice": "",
+      "total": ""
+    }
+  },
+  "measurementPlan": [
+    {
+      "stage": "Mobilização",
+      "percent": "30%"
+    },
+    {
+      "stage": "Execução",
+      "percent": "40%"
+    },
+    {
+      "stage": "Entrega de Relatório",
+      "percent": "30%"
+    }
+  ]
+}

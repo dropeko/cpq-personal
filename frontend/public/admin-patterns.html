@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin - Edições de Padrões</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-page" data-admin-page="patterns">
+  <div class="shell">
+    <div id="sidebar-container"></div>
+
+    <main class="content" id="adminContent" hidden>
+      <section class="wrap card admin-hero">
+        <div class="admin-hero__grid">
+          <div>
+            <span class="eyebrow-pill">smartCPQ · Admin</span>
+            <p class="muted" style="margin:6px 0 2px; font-weight:700; letter-spacing:0.01em;">Olá, <span id="homeUsername">usuário</span></p>
+            <h1>Edições de Padrões</h1>
+            <p class="dashboard-subline">Clique em uma ação para abrir o modal de edição.</p>
+            <div class="hero-actions">
+              <a class="btn ghost" href="/public/admin.html">Voltar para seções</a>
+            </div>
+          </div>
+          <div class="home-hero__panel">
+            <p class="panel-title">Ações</p>
+            <div class="mini-card">
+              <div class="label">Editores disponíveis</div>
+              <div class="value">4</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap card">
+        <h2 class="admin-section-title">Editar Catálogos e Padrões</h2>
+        <p class="admin-section-subtitle">A edição é feita em popup modal para cada categoria.</p>
+        <div class="admin-card-grid">
+          <button class="admin-nav-card" type="button" id="openSalaryEditorBtn">
+            <span class="admin-nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M3 5h18v4H3V5Zm0 6h18v8H3v-8Zm4 2v4h2v-4H7Zm4 0v4h2v-4h-2Zm4 0v4h2v-4h-2Z" fill="currentColor"/>
+              </svg>
+            </span>
+            <h3 class="admin-nav-title">Salários</h3>
+            <p class="admin-nav-meta">Editar funções e salários mensais.</p>
+          </button>
+
+          <button class="admin-nav-card" type="button" id="openOtherCostsEditorBtn">
+            <span class="admin-nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M4 4h16v4H4V4Zm0 6h10v10H4V10Zm12 0h4v10h-4V10Z" fill="currentColor"/>
+              </svg>
+            </span>
+            <h3 class="admin-nav-title">Outros custos</h3>
+            <p class="admin-nav-meta">Editar categorias e itens de custos adicionais.</p>
+          </button>
+
+          <button class="admin-nav-card" type="button" id="openKitsEditorBtn">
+            <span class="admin-nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Zm9 1.7 5.5-2.8L12 3.7 6.5 6.4 12 9.2Z" fill="currentColor"/>
+              </svg>
+            </span>
+            <h3 class="admin-nav-title">Kits</h3>
+            <p class="admin-nav-meta">Editar kits, composição e quantidades.</p>
+          </button>
+
+          <button class="admin-nav-card" type="button" id="openProposalPatternEditorBtn">
+            <span class="admin-nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M4 4h16v16H4V4Zm3 3v2h10V7H7Zm0 4v2h10v-2H7Zm0 4v2h6v-2H7Z" fill="currentColor"/>
+              </svg>
+            </span>
+            <h3 class="admin-nav-title">Padrões de proposta</h3>
+            <p class="admin-nav-meta">Editar campos do padrão em caixas de texto.</p>
+          </button>
+        </div>
+      </section>
+
+      <section class="wrap card">
+        <div class="admin-form-header">
+          <div>
+            <h2>Status</h2>
+            <p class="muted" style="margin:0;">Use os botões para recarregar e salvar as alterações.</p>
+          </div>
+        </div>
+        <div class="catalog-actions">
+          <span class="admin-status" id="catalogStatus"></span>
+          <button class="btn" type="button" id="catalogReloadBtn">Recarregar catálogos</button>
+          <button class="btn primary" type="button" id="catalogSaveBtn">Salvar catálogos</button>
+        </div>
+        <div class="catalog-actions">
+          <span class="admin-status" id="proposalPatternStatus"></span>
+          <button class="btn" type="button" id="proposalPatternReloadBtn">Recarregar padrões</button>
+          <button class="btn primary" type="button" id="proposalPatternSaveBtn">Salvar padrões</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="admin-modal" id="salaryEditorModal" aria-hidden="true">
+    <div class="admin-modal__dialog admin-modal__dialog--wide" role="dialog" aria-modal="true" aria-labelledby="salaryEditorModalTitle">
+      <div class="admin-modal__header">
+        <h3 id="salaryEditorModalTitle">Editar Salários</h3>
+        <button type="button" class="btn" id="salaryEditorCloseBtn">Fechar</button>
+      </div>
+      <div class="catalog-block">
+        <div class="catalog-inline-form">
+          <label for="salaryRoleInput">Função
+            <input id="salaryRoleInput" type="text" placeholder="Ex.: ENGENHEIRO PLENO">
+          </label>
+          <label for="salaryMonthInput">Salário mensal (R$)
+            <input id="salaryMonthInput" type="number" min="0" step="0.01" placeholder="0,00">
+          </label>
+          <button class="btn primary" type="button" id="salaryAddBtn">Adicionar função</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table catalog-table">
+            <thead>
+              <tr>
+                <th>Função</th>
+                <th>Salário mensal</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="salaryTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-modal" id="otherCostsEditorModal" aria-hidden="true">
+    <div class="admin-modal__dialog admin-modal__dialog--wide" role="dialog" aria-modal="true" aria-labelledby="otherCostsEditorModalTitle">
+      <div class="admin-modal__header">
+        <h3 id="otherCostsEditorModalTitle">Editar Outros Custos</h3>
+        <button type="button" class="btn" id="otherCostsEditorCloseBtn">Fechar</button>
+      </div>
+      <div class="catalog-block">
+        <div class="catalog-inline-form">
+          <label for="otherCategorySelect">Categoria
+            <select id="otherCategorySelect"></select>
+          </label>
+          <label for="otherNewCategoryInput">Nova categoria
+            <input id="otherNewCategoryInput" type="text" placeholder="Ex.: CA-11-NOVA CATEGORIA">
+          </label>
+          <button class="btn" type="button" id="otherAddCategoryBtn">Adicionar categoria</button>
+          <button class="btn danger" type="button" id="otherDeleteCategoryBtn">Excluir categoria</button>
+        </div>
+        <div class="catalog-inline-form">
+          <label for="otherIdInput">ID
+            <input id="otherIdInput" type="text" placeholder="Gerado automaticamente">
+          </label>
+          <label for="otherNameInput">Nome
+            <input id="otherNameInput" type="text" placeholder="Nome do item">
+          </label>
+          <label for="otherPriceInput">Preço (R$)
+            <input id="otherPriceInput" type="number" min="0" step="0.01" placeholder="0,00">
+          </label>
+          <label for="otherContaInput">Conta controle
+            <input id="otherContaInput" type="text" placeholder="Opcional">
+          </label>
+          <button class="btn primary" type="button" id="otherAddItemBtn">Adicionar item</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table catalog-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Preço</th>
+                <th>Conta controle</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="otherCostTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-modal" id="kitsEditorModal" aria-hidden="true">
+    <div class="admin-modal__dialog admin-modal__dialog--wide" role="dialog" aria-modal="true" aria-labelledby="kitsEditorModalTitle">
+      <div class="admin-modal__header">
+        <h3 id="kitsEditorModalTitle">Editar Kits</h3>
+        <button type="button" class="btn" id="kitsEditorCloseBtn">Fechar</button>
+      </div>
+      <div class="catalog-block">
+        <div class="catalog-inline-form">
+          <label for="kitIdInput">ID do kit
+            <input id="kitIdInput" type="text" placeholder="Ex.: K01.01.23">
+          </label>
+          <label for="kitNameInput">Nome do kit
+            <input id="kitNameInput" type="text" placeholder="Nome do kit">
+          </label>
+          <label for="kitPriceInput">Preço opcional (R$)
+            <input id="kitPriceInput" type="number" min="0" step="0.01" placeholder="Vazio = calcular pelos itens">
+          </label>
+          <button class="btn primary" type="button" id="kitAddBtn">Adicionar kit</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table catalog-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Preço opcional</th>
+                <th>Itens</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="kitTableBody"></tbody>
+          </table>
+        </div>
+
+        <p class="catalog-subtitle">Composição do kit selecionado</p>
+        <div class="catalog-inline-form">
+          <label for="kitSelectedSelect">Kit
+            <select id="kitSelectedSelect"></select>
+          </label>
+          <label for="kitItemCategorySelect">Categoria
+            <select id="kitItemCategorySelect"></select>
+          </label>
+          <label for="kitItemIdSelect">Item
+            <select id="kitItemIdSelect"></select>
+          </label>
+          <label for="kitItemQtyInput">Quantidade
+            <input id="kitItemQtyInput" type="number" min="0" step="1" value="1">
+          </label>
+          <button class="btn" type="button" id="kitItemAddBtn">Adicionar item ao kit</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table catalog-table">
+            <thead>
+              <tr>
+                <th>Categoria</th>
+                <th>Item</th>
+                <th>Quantidade</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="kitItemTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-modal" id="proposalPatternEditorModal" aria-hidden="true">
+    <div class="admin-modal__dialog admin-modal__dialog--wide" role="dialog" aria-modal="true" aria-labelledby="proposalPatternEditorModalTitle">
+      <div class="admin-modal__header">
+        <h3 id="proposalPatternEditorModalTitle">Editar Padrões de Proposta</h3>
+        <button type="button" class="btn" id="proposalPatternEditorCloseBtn">Fechar</button>
+      </div>
+
+      <div class="catalog-block">
+        <h3>Padrões existentes</h3>
+        <div class="catalog-inline-form">
+          <label for="proposalPatternSelect">Padrão
+            <select id="proposalPatternSelect"></select>
+          </label>
+          <button class="btn danger" type="button" id="proposalPatternDeleteBtn">Excluir padrão selecionado</button>
+        </div>
+        <div class="catalog-inline-form">
+          <label for="proposalPatternNewIdInput">Novo ID
+            <input id="proposalPatternNewIdInput" type="text" placeholder="Ex.: PROP-NOVO-001">
+          </label>
+          <label for="proposalPatternNewNameInput">Novo nome
+            <input id="proposalPatternNewNameInput" type="text" placeholder="Ex.: Proposta Técnica - Novo serviço">
+          </label>
+          <button class="btn primary" type="button" id="proposalPatternAddBtn">Adicionar padrão</button>
+        </div>
+      </div>
+
+      <div class="catalog-block proposal-editor-stack">
+        <h3>Editor por campos de texto</h3>
+        <div class="catalog-inline-form">
+          <label for="proposalPatternIdInput">ID
+            <input id="proposalPatternIdInput" type="text" placeholder="ID do padrão">
+          </label>
+          <label for="proposalPatternNameInput">Nome
+            <input id="proposalPatternNameInput" type="text" placeholder="Nome do padrão">
+          </label>
+          <label for="proposalPatternTypeInput">Tipo da proposta
+            <input id="proposalPatternTypeInput" type="text" placeholder="Ex.: técnica comercial">
+          </label>
+        </div>
+        <div class="catalog-inline-form">
+          <label for="proposalPatternDescricaoInput">Descrição resumida
+            <textarea class="admin-input" id="proposalPatternDescricaoInput" rows="3"></textarea>
+          </label>
+          <label for="proposalPatternServicoInput">Descrição do serviço
+            <textarea class="admin-input" id="proposalPatternServicoInput" rows="3"></textarea>
+          </label>
+          <label for="proposalPatternObjetivoInput">Objetivo
+            <textarea class="admin-input" id="proposalPatternObjetivoInput" rows="3"></textarea>
+          </label>
+        </div>
+        <div class="catalog-inline-form">
+          <label for="proposalPatternMetodologiaIntroInput">Introdução da metodologia
+            <textarea class="admin-input" id="proposalPatternMetodologiaIntroInput" rows="3"></textarea>
+          </label>
+          <label for="proposalPatternEscopoInput">Escopo (uma linha por item)
+            <textarea class="admin-input" id="proposalPatternEscopoInput" rows="6"></textarea>
+          </label>
+          <label for="proposalPatternForaEscopoInput">Fora de escopo (uma linha por item)
+            <textarea class="admin-input" id="proposalPatternForaEscopoInput" rows="6"></textarea>
+          </label>
+        </div>
+        <div class="catalog-inline-form">
+          <label for="proposalPatternMetodologiaEtapasInput">Etapas da metodologia (uma linha por item)
+            <textarea class="admin-input" id="proposalPatternMetodologiaEtapasInput" rows="6"></textarea>
+          </label>
+          <label for="proposalPatternEntregaveisInput">Entregáveis (uma linha por item)
+            <textarea class="admin-input" id="proposalPatternEntregaveisInput" rows="6"></textarea>
+          </label>
+          <label for="proposalPatternPremissasInput">Premissas (uma linha por item)
+            <textarea class="admin-input" id="proposalPatternPremissasInput" rows="6"></textarea>
+          </label>
+        </div>
+        <div class="catalog-inline-form">
+          <label for="proposalPatternSubcontratacaoInput">SubcontrataÃ§Ã£o (uma linha por item)
+            <textarea class="admin-input" id="proposalPatternSubcontratacaoInput" rows="6"></textarea>
+          </label>
+          <label for="proposalPatternEpisInput">EPIs considerados (uma linha por item)
+            <textarea class="admin-input" id="proposalPatternEpisInput" rows="6"></textarea>
+          </label>
+          <label for="proposalPatternOrganogramaInput">Organograma
+            <textarea class="admin-input" id="proposalPatternOrganogramaInput" rows="6"></textarea>
+          </label>
+        </div>
+        <div class="catalog-inline-form">
+          <label for="proposalPatternRespIsqInput">Responsabilidades ISQ (uma linha por item)
+            <textarea class="admin-input" id="proposalPatternRespIsqInput" rows="6"></textarea>
+          </label>
+          <label for="proposalPatternRespClienteInput">Responsabilidades Cliente (uma linha por item)
+            <textarea class="admin-input" id="proposalPatternRespClienteInput" rows="6"></textarea>
+          </label>
+          <label for="proposalPatternJurosMultasInput">Juros e multas
+            <textarea class="admin-input" id="proposalPatternJurosMultasInput" rows="6"></textarea>
+          </label>
+        </div>
+        <div class="catalog-inline-form">
+          <label for="proposalPatternPrazoExecucaoInput">Prazo de execução
+            <input id="proposalPatternPrazoExecucaoInput" type="text">
+          </label>
+          <label for="proposalPatternDiasMobilizacaoInput">Dias de mobilização
+            <input id="proposalPatternDiasMobilizacaoInput" type="text">
+          </label>
+          <label for="proposalPatternPrazoContratoInput">Prazo de contrato
+            <input id="proposalPatternPrazoContratoInput" type="text">
+          </label>
+          <label for="proposalPatternJornadaInput">Jornada
+            <input id="proposalPatternJornadaInput" type="text">
+          </label>
+          <label for="proposalPatternPrazoPagamentoInput">Prazo pagamento (dias)
+            <input id="proposalPatternPrazoPagamentoInput" type="text">
+          </label>
+          <label for="proposalPatternValidadeInput">Validade proposta (dias)
+            <input id="proposalPatternValidadeInput" type="text">
+          </label>
+          <label for="proposalPatternPrazoAvaliacaoInput">Prazo avaliação documentos (dias)
+            <input id="proposalPatternPrazoAvaliacaoInput" type="text">
+          </label>
+          <label for="proposalPatternIndiceReajusteInput">Índice de reajuste
+            <input id="proposalPatternIndiceReajusteInput" type="text">
+          </label>
+        </div>
+        <div class="catalog-inline-form">
+          <label for="proposalPatternMeasurementPlanInput">Plano de medição (uma linha por item, formato: Etapa|Percentual)
+            <textarea class="admin-input" id="proposalPatternMeasurementPlanInput" rows="5"></textarea>
+          </label>
+          <label for="proposalPatternValueRowsInput">Tabela de valor (uma linha por item, formato: Item|Qtd|ValorUnit|Total)
+            <textarea class="admin-input" id="proposalPatternValueRowsInput" rows="5"></textarea>
+          </label>
+          <fieldset class="create-page-access">
+            <legend>Colunas da tabela de valor</legend>
+            <label class="create-page-access__option">
+              <input type="checkbox" id="proposalPatternColItemCheck" checked>
+              Item
+            </label>
+            <label class="create-page-access__option">
+              <input type="checkbox" id="proposalPatternColQuantityCheck" checked>
+              Quantidade
+            </label>
+            <label class="create-page-access__option">
+              <input type="checkbox" id="proposalPatternColUnitPriceCheck" checked>
+              Valor unitário
+            </label>
+            <label class="create-page-access__option">
+              <input type="checkbox" id="proposalPatternColTotalCheck" checked>
+              Total
+            </label>
+          </fieldset>
+        </div>
+        <div class="catalog-block proposal-editor-stack">
+          <h3>Arquivos da documentaÃ§Ã£o relevante</h3>
+          <p class="muted">Envie imagens ou PDFs para currÃ­culos, atestados de capacidade tÃ©cnica e declaraÃ§Ãµes.</p>
+          <div class="proposal-doc-admin-grid" id="proposalDocumentAdminGrid">
+            <section class="proposal-doc-admin-card" data-doc-admin-category="curriculos">
+              <div class="catalog-inline-form">
+                <label for="proposalDocsCurriculosInput">CurrÃ­culos
+                  <input id="proposalDocsCurriculosInput" type="file" accept=".png,.jpg,.jpeg,.webp,.pdf" multiple>
+                </label>
+                <button class="btn primary" type="button" id="proposalDocsCurriculosUploadBtn">Enviar</button>
+              </div>
+              <div class="admin-table-wrap">
+                <table class="admin-table catalog-table">
+                  <thead>
+                    <tr>
+                      <th>Arquivo</th>
+                      <th>Tipo</th>
+                      <th>AÃ§Ãµes</th>
+                    </tr>
+                  </thead>
+                  <tbody id="proposalDocsCurriculosTableBody"></tbody>
+                </table>
+              </div>
+            </section>
+            <section class="proposal-doc-admin-card" data-doc-admin-category="atestados">
+              <div class="catalog-inline-form">
+                <label for="proposalDocsAtestadosInput">Atestados de capacidade tÃ©cnica
+                  <input id="proposalDocsAtestadosInput" type="file" accept=".png,.jpg,.jpeg,.webp,.pdf" multiple>
+                </label>
+                <button class="btn primary" type="button" id="proposalDocsAtestadosUploadBtn">Enviar</button>
+              </div>
+              <div class="admin-table-wrap">
+                <table class="admin-table catalog-table">
+                  <thead>
+                    <tr>
+                      <th>Arquivo</th>
+                      <th>Tipo</th>
+                      <th>AÃ§Ãµes</th>
+                    </tr>
+                  </thead>
+                  <tbody id="proposalDocsAtestadosTableBody"></tbody>
+                </table>
+              </div>
+            </section>
+            <section class="proposal-doc-admin-card" data-doc-admin-category="declaracoes">
+              <div class="catalog-inline-form">
+                <label for="proposalDocsDeclaracoesInput">DeclaraÃ§Ãµes
+                  <input id="proposalDocsDeclaracoesInput" type="file" accept=".png,.jpg,.jpeg,.webp,.pdf" multiple>
+                </label>
+                <button class="btn primary" type="button" id="proposalDocsDeclaracoesUploadBtn">Enviar</button>
+              </div>
+              <div class="admin-table-wrap">
+                <table class="admin-table catalog-table">
+                  <thead>
+                    <tr>
+                      <th>Arquivo</th>
+                      <th>Tipo</th>
+                      <th>AÃ§Ãµes</th>
+                    </tr>
+                  </thead>
+                  <tbody id="proposalDocsDeclaracoesTableBody"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../src/admin.js"></script>
+</body>
+</html>

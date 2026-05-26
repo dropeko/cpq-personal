@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ciclo Financeiro - smartCPQ</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/ciclofinanceiro.css">
+  <link rel="icon" href="assets/logo.png" type="image/png">
+</head>
+
+<body>
+  <div class="shell">
+    <div id="sidebar-container"></div>
+
+    <main class="content">
+      <header class="page-header" id="page-header"></header>
+
+      <div class="wrap card fc-card">
+        <header class="fc-header">
+          <h1>
+            <img class="ico ico-20" src="assets/icons/coins.svg" alt="">
+            <span>Ciclo financeiro</span>
+          </h1>
+          <span class="sub">Motor unificado de esforco financeiro teorico em visao unica.</span>
+        </header>
+
+        <div class="actions-bar" id="actions-bar"></div>
+
+        <section class="fc-section">
+          <div class="fc-section-title">
+            <h2>Entradas</h2>
+          </div>
+
+          <div class="fc-params-grid">
+            <label>
+              Taxa de juros ao mes (%)
+              <input id="fcTaxaJurosMes" type="number" min="0" step="0.0001">
+            </label>
+            <label>
+              Taxa de aplicacao ao mes (%)
+              <input id="fcTaxaAplicacaoMes" type="number" min="0" step="0.0001">
+            </label>
+            <label>
+              Fator ROL
+              <input id="fcFatorRol" type="number" min="0" step="0.000001">
+            </label>
+          </div>
+
+          <div class="fc-grid-2">
+            <article class="fc-panel">
+              <div class="fc-panel-head">
+                <h3>Custos</h3>
+                <div class="fc-inline-actions">
+                  <label class="fc-link-toggle" title="Quando ativo, os custos desta tela seguem a previsao de custos por conta controle.">
+                    <input type="checkbox" id="fcLinkToCostPlanning">
+                    <span>Vincular ao ciclo financeiro</span>
+                  </label>
+                  <button class="btn sm ghost" type="button" id="openAccountMatrixBtn">Detalhes</button>
+                  <button class="btn sm" type="button" id="fcAddCostBtn">Adicionar custo</button>
+                </div>
+              </div>
+              <div class="fc-table-wrap">
+                <table class="fc-table">
+                  <thead>
+                    <tr>
+                      <th class="fc-col-actions"></th>
+                      <th>Descricao conta</th>
+                      <th>Prazo medio pagamento (dias)</th>
+                      <th>Custo previsto</th>
+                      <th>Data fato gerador</th>
+                      <th>Numero repeticoes</th>
+                    </tr>
+                  </thead>
+                  <tbody id="fcCostsBody"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="fc-panel">
+              <div class="fc-panel-head">
+                <h3>Receitas (BM)</h3>
+                <button class="btn sm" type="button" id="fcAddRevenueBtn">Adicionar BM</button>
+              </div>
+              <div class="fc-table-wrap">
+                <table class="fc-table">
+                  <thead>
+                    <tr>
+                      <th class="fc-col-actions"></th>
+                      <th>BM</th>
+                      <th>Data apresentacao BM</th>
+                      <th>Valor BM (ROB)</th>
+                      <th>Prazo avaliacao/aprovacao</th>
+                      <th>Prazo emissao documento/liberacao NF</th>
+                      <th>Prazo medio recebimento</th>
+                    </tr>
+                  </thead>
+                  <tbody id="fcRevenuesBody"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="fc-section">
+          <div class="fc-section-title">
+            <h2>Fluxo diario (motor Solve)</h2>
+          </div>
+          <div class="fc-flow-kpis">
+            <div class="fc-kpi">
+              <span class="fc-kpi-label">Periodo</span>
+              <strong id="fcFlowPeriod">Sem periodo definido</strong>
+            </div>
+            <div class="fc-kpi">
+              <span class="fc-kpi-label">Total custo financeiro</span>
+              <strong id="fcTotalCustoFinanceiro">R$ 0,00</strong>
+            </div>
+            <div class="fc-kpi">
+              <span class="fc-kpi-label">Total custo oportunidade</span>
+              <strong id="fcTotalCustoOportunidade">R$ 0,00</strong>
+            </div>
+          </div>
+
+          <div class="fc-chart-wrap">
+            <div class="fc-chart-head">
+              <h3>Evolucao de custo x evolucao de receita</h3>
+              <div class="fc-chart-legend">
+                <span class="fc-legend-item"><i class="fc-legend-dot fc-legend-cost"></i>Custo acumulado</span>
+                <span class="fc-legend-item"><i class="fc-legend-dot fc-legend-revenue"></i>Faturamento acumulado</span>
+              </div>
+            </div>
+            <div class="fc-chart-canvas">
+              <svg id="fcEvolutionChart" viewBox="0 0 960 320" preserveAspectRatio="none" aria-label="Grafico de evolucao custo x receita"></svg>
+              <div id="fcEvolutionChartEmpty" class="fc-chart-empty" hidden>Sem dados para plotar o grafico.</div>
+            </div>
+          </div>
+
+          <div class="fc-dailyflow-actions">
+            <button class="btn sm ghost" type="button" id="fcToggleDailyFlowBtn" aria-expanded="false">Exibir</button>
+          </div>
+
+          <div class="fc-table-wrap" id="fcDailyFlowWrap" hidden>
+            <table class="fc-table">
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Custo dia</th>
+                  <th>Faturamento dia</th>
+                  <th>Custo acumulado</th>
+                  <th>Faturamento acumulado</th>
+                  <th>Gap</th>
+                  <th>Custo financeiro dia</th>
+                  <th>Custo oportunidade dia</th>
+                </tr>
+              </thead>
+              <tbody id="fcDailyFlowBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="fc-section" id="fcSummarySection">
+          <div class="fc-section-title">
+            <h2>Resumo consolidado</h2>
+          </div>
+          <div class="fc-quad-grid">
+            <article class="fc-quad">
+              <header class="fc-quad-title">Custo financeiro teorico</header>
+              <table class="fc-quad-table">
+                <tbody>
+                  <tr data-summary-key="taxaJurosMes"><th>Taxa de juros mes (%)</th><td><input id="fcQuadTaxaJurosMesInput" class="fc-quad-edit-input" type="number" min="0" step="0.0001"></td></tr>
+                  <tr data-summary-key="taxaJurosDia"><th>Taxa de juros dia (%)</th><td id="fcQuadTaxaJurosDia">0,0000%</td></tr>
+                  <tr data-summary-key="custoFinanceiro"><th>Custo financeiro (R$)</th><td id="fcQuadCustoFinanceiro">R$ 0,00</td></tr>
+                  <tr class="fc-quad-divider"><td colspan="2"></td></tr>
+                  <tr data-summary-key="taxaAplicacaoMes"><th>Aplicacao segura mes (%)</th><td><input id="fcQuadTaxaAplicacaoMesInput" class="fc-quad-edit-input" type="number" min="0" step="0.0001"></td></tr>
+                  <tr data-summary-key="taxaAplicacaoDia"><th>Aplicacao segura dia (%)</th><td id="fcQuadTaxaAplicacaoDia">0,0000%</td></tr>
+                </tbody>
+              </table>
+            </article>
+
+            <article class="fc-quad">
+              <header class="fc-quad-title">Resultado original</header>
+              <table class="fc-quad-table">
+                <tbody>
+                  <tr data-summary-key="ROB"><th>ROB</th><td id="fcQuadOriginalROB">R$ 0,00</td></tr>
+                  <tr data-summary-key="ROL"><th>ROL</th><td id="fcQuadOriginalROL">R$ 0,00</td></tr>
+                  <tr data-summary-key="CUSTOS"><th>CUSTOS</th><td id="fcQuadOriginalCustos">R$ 0,00</td></tr>
+                  <tr data-summary-key="MC_MB"><th>MC/MB</th><td id="fcQuadOriginalMcmb">R$ 0,00</td></tr>
+                  <tr data-summary-key="MC_MB_percent"><th>MC/MB (%)</th><td id="fcQuadOriginalMcmbPct">0,0%</td></tr>
+                </tbody>
+              </table>
+            </article>
+
+            <article class="fc-quad">
+              <header class="fc-quad-title">Resultado ponderado com despesa financeira teorica</header>
+              <table class="fc-quad-table">
+                <tbody>
+                  <tr data-summary-key="ROB_ponderado"><th>ROB</th><td id="fcQuadPondROB">R$ 0,00</td></tr>
+                  <tr data-summary-key="ROL_ponderado"><th>ROL</th><td id="fcQuadPondROL">R$ 0,00</td></tr>
+                  <tr data-summary-key="CUSTOS_ponderado"><th>CUSTOS</th><td id="fcQuadPondCustos">R$ 0,00</td></tr>
+                  <tr data-summary-key="MC_MB_ponderado"><th>MC/MB</th><td id="fcQuadPondMcmb">R$ 0,00</td></tr>
+                  <tr data-summary-key="MC_MB_percent_ponderado"><th>MC/MB (%)</th><td id="fcQuadPondMcmbPct">0,0%</td></tr>
+                </tbody>
+              </table>
+            </article>
+
+            <article class="fc-quad">
+              <header class="fc-quad-title">Nova receita total para manutencao da margem%</header>
+              <table class="fc-quad-table">
+                <tbody>
+                  <tr data-summary-key="novaReceitaROB"><th>ROB</th><td id="fcQuadNovaROB">R$ 0,00</td></tr>
+                  <tr data-summary-key="novaReceitaROL"><th>ROL</th><td id="fcQuadNovaROL">R$ 0,00</td></tr>
+                  <tr data-summary-key="CUSTOS_ponderado"><th>CUSTOS</th><td id="fcQuadNovaCustos">R$ 0,00</td></tr>
+                  <tr data-summary-key="novaMC_MB"><th>MC/MB</th><td id="fcQuadNovaMcmb">R$ 0,00</td></tr>
+                  <tr data-summary-key="novaMC_MB_percent"><th>MC/MB (%)</th><td id="fcQuadNovaMcmbPct">0,0%</td></tr>
+                </tbody>
+              </table>
+            </article>
+          </div>
+        </section>
+
+        <section class="fc-section">
+          <div class="fc-section-title">
+            <h2>Simulacao Price</h2>
+          </div>
+          <div class="fc-params-grid">
+            <label>
+              Valor financiado
+              <input id="fcValorFinanciado" type="number" min="0" step="0.01">
+            </label>
+            <label>
+              Prazo (meses)
+              <input id="fcPrazoMeses" type="number" min="1" step="1">
+            </label>
+            <label>
+              Taxa anual CET (%)
+              <input id="fcTaxaAnualCET" type="number" min="0" step="0.0001">
+            </label>
+          </div>
+
+          <div class="fc-price-kpis">
+            <div class="fc-kpi">
+              <span class="fc-kpi-label">Taxa mensal</span>
+              <strong id="fcTaxaMensalOutput">0,00%</strong>
+            </div>
+            <div class="fc-kpi">
+              <span class="fc-kpi-label">Prestacao</span>
+              <strong id="fcPrestacaoOutput">R$ 0,00</strong>
+            </div>
+            <div class="fc-kpi">
+              <span class="fc-kpi-label">Renda minima</span>
+              <strong id="fcRendaMinimaOutput">R$ 0,00</strong>
+            </div>
+          </div>
+
+          <div class="fc-table-wrap">
+            <table class="fc-table">
+              <thead>
+                <tr>
+                  <th>Parcela</th>
+                  <th>Saldo inicial</th>
+                  <th>Juros</th>
+                  <th>Amortizacao</th>
+                  <th>Saldo devedor</th>
+                </tr>
+              </thead>
+              <tbody id="fcPriceTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div id="saveAsModal" class="modal" hidden></div>
+  <div id="newVersionModal" class="modal" hidden></div>
+  <div id="duplicateQuoteModal" class="modal" hidden></div>
+  <div id="interactionNotesModal" class="modal" hidden></div>
+  <div id="accountMatrixModal" class="modal" hidden>
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="accountMatrixTitle">
+      <header>
+        <h3 id="accountMatrixTitle" style="margin:0">
+          <img class="ico ico-18" src="assets/icons/clipboard-check.svg" alt="">
+          <span>Previsao de custos por conta controle</span>
+        </h3>
+        <div class="account-matrix-header-actions">
+          <button class="btn sm" id="accountMatrixExportPdf" type="button">Exportar PDF</button>
+          <button class="btn sm" id="accountMatrixSaveState" type="button">Salvar state</button>
+          <button class="btn sm" id="accountMatrixExport" type="button">Exportar Excel</button>
+          <button class="btn sm" id="accountMatrixClose" type="button" aria-label="Fechar">Fechar</button>
+        </div>
+      </header>
+      <div class="content">
+        <div class="account-matrix-controls">
+          <label>
+            <span>Mes de inicio</span>
+            <select id="accountMatrixStartMonth">
+              <option value="">Selecione</option>
+              <option value="1">Jan</option>
+              <option value="2">Fev</option>
+              <option value="3">Mar</option>
+              <option value="4">Abr</option>
+              <option value="5">Mai</option>
+              <option value="6">Jun</option>
+              <option value="7">Jul</option>
+              <option value="8">Ago</option>
+              <option value="9">Set</option>
+              <option value="10">Out</option>
+              <option value="11">Nov</option>
+              <option value="12">Dez</option>
+            </select>
+          </label>
+          <label>
+            <span>Duracao (meses)</span>
+            <input id="accountMatrixDuration" type="number" min="1" max="60" step="1" value="">
+          </label>
+          <label class="toggle">
+            <input id="accountMatrixManualToggle" type="checkbox">
+            <span class="toggle-track" aria-hidden="true"></span>
+            <span class="toggle-text">Edicao manual</span>
+          </label>
+          <button class="btn sm" id="accountMatrixAutoFill" type="button">Preenchimento automatico</button>
+        </div>
+        <div id="accountMatrixLoading" class="muted" hidden>Carregando contas controle...</div>
+        <div class="account-matrix-table-wrap">
+          <table class="account-matrix-table" id="accountMatrixTable">
+            <thead>
+              <tr id="accountMatrixHeaderRow">
+                <th>Conta controle</th>
+              </tr>
+            </thead>
+            <tbody id="accountMatrixBody"></tbody>
+            <tfoot>
+              <tr id="accountMatrixMonthTotalRow"></tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+      <footer>
+        <div class="account-matrix-footer-meta">
+          <div class="muted">Use o preenchimento automatico para distribuir valores por mes.</div>
+          <div class="account-matrix-footer-totals">
+            <div class="account-matrix-footer-total">
+              <span>Total geral</span>
+              <strong id="accountMatrixGrandTotal">R$ 0,00</strong>
+            </div>
+            <div class="account-matrix-footer-total">
+              <span>Total preenchido</span>
+              <strong id="accountMatrixFilledTotal">R$ 0,00</strong>
+            </div>
+          </div>
+        </div>
+        <button class="btn" id="accountMatrixCloseFooter" type="button">Fechar</button>
+      </footer>
+    </div>
+  </div>
+
+  <script type="module" src="../src/ciclofinanceiro.js"></script>
+</body>
+
+</html>

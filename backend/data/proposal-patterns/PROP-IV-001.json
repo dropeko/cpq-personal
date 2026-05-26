@@ -1,0 +1,122 @@
+{
+  "id": "PROP-IV-001",
+  "nome": "Proposta Técnica - Inspeção Visual",
+  "proposalType": "Inspeção Visual",
+  "descricaoResumida": "Inspeção visual de soldas e componentes",
+  "servicoDesc": "Execução de inspeção visual para avaliação de descontinuidades superficiais, condições aparentes de soldas e integridade visual de componentes.",
+  "objetivo": "Estabelecer as condições técnicas e comerciais para execução de inspeção visual, com o objetivo de identificar descontinuidades superficiais, falhas aparentes de soldagem, irregularidades geométricas e outras não conformidades visíveis, contribuindo para a integridade e segurança operacional dos componentes avaliados.",
+  "escopo": [
+    "Mobilização da equipe qualificada para realização do serviço",
+    "Verificação e adequação das condições ambientais para inspeção",
+    "Execução da inspeção visual conforme normas técnicas aplicáveis",
+    "Avaliação visual de soldas, superfícies e componentes",
+    "Identificação e caracterização de descontinuidades superficiais",
+    "Registro das indicações relevantes observadas em campo",
+    "Documentação dos resultados preliminares da inspeção",
+    "Elaboração de documentação técnica final com análise e recomendações"
+  ],
+  "foraEscopo": [
+    "Montagem de andaimes ou outros meios de acesso",
+    "Limpeza ou preparação das superfícies além do exigido para a inspeção",
+    "Desmontagem ou montagem de componentes",
+    "Fornecimento de geradores de energia",
+    "Execução de reparos ou substituições",
+    "Laudos de vida remanescente ou avaliação estrutural",
+    "Relatórios impressos ou físicos",
+    "Transporte interno de equipamentos",
+    "Ensaios ou testes adicionais não previstos",
+    "Avaliação de falhas internas ou de componentes não acessíveis"
+  ],
+  "metodologiaIntro": "A inspeção visual é realizada por observação direta das regiões de interesse, com utilização de iluminação adequada e, quando necessário, recursos auxiliares de ampliação. O método permite identificar descontinuidades superficiais, falhas aparentes de soldagem, irregularidades geométricas e outras não conformidades visíveis.",
+  "metodologiaEtapas": [
+    "Mobilização da equipe e transporte dos equipamentos para o local de execução",
+    "Acesso à área de inspeção e preparação das superfícies, quando aplicável",
+    "Verificação das condições de iluminação e acessibilidade",
+    "Execução da inspeção visual das soldas e/ou componentes",
+    "Identificação das descontinuidades visíveis, como trincas, porosidades, falta de fusão e irregularidades superficiais",
+    "Registro fotográfico das falhas detectadas, quando necessário",
+    "Emissão de relatório preliminar com observações iniciais",
+    "Elaboração de relatório final com análise técnica detalhada, laudos e recomendações"
+  ],
+  "entregaveis": [
+    "Relatório preliminar com registros e observações iniciais",
+    "Relatório final com laudo técnico completo",
+    "Mapa de defeitos, quando aplicável",
+    "Certificados de calibração dos equipamentos utilizados, quando aplicável",
+    "Registro fotográfico das falhas detectadas",
+    "Recomendações técnicas para reparos, quando necessário"
+  ],
+  "premissas": [
+    "A contratante fornecerá a documentação técnica necessária",
+    "As regiões a serem inspecionadas estarão acessíveis e em condições adequadas para inspeção visual",
+    "As superfícies a serem inspecionadas estarão limpas e prontas para a inspeção",
+    "A iluminação e energia elétrica adequadas serão fornecidas pela contratante",
+    "Os serviços serão realizados em dias úteis, em jornada de 8 horas por dia, salvo acordo em contrário",
+    "EPIs específicos além dos EPIs básicos serão fornecidos pela contratante, quando exigidos",
+    "As condições de segurança conforme PPRA e PCMSO serão atendidas",
+    "O ponto de apoio para os equipamentos será disponibilizado pela contratante",
+    "A liberação de acesso ocorrerá antes da chegada da equipe",
+    "Caso seja necessária desmontagem ou movimentação de componentes, será de responsabilidade da contratante"
+  ],
+  "responsabilidadesIsq": [
+    "Fornecimento de mão de obra qualificada e certificada",
+    "Fornecimento dos equipamentos e materiais necessários para a inspeção",
+    "Certificação e calibração dos equipamentos utilizados, quando aplicável",
+    "Emissão de ART para a execução dos serviços",
+    "Elaboração de relatórios dentro do prazo estabelecido",
+    "Fornecimento de EPIs básicos para os profissionais",
+    "Transporte da equipe até o local da execução",
+    "Planejamento e execução técnica do serviço",
+    "Suporte técnico durante todo o processo de execução",
+    "Fornecimento de registros fotográficos das falhas detectadas, quando necessário"
+  ],
+  "responsabilidadesCliente": [
+    "Garantir o acesso à área de trabalho e aos componentes a serem inspecionados",
+    "Garantir que as superfícies e soldas estejam acessíveis e em boas condições para inspeção",
+    "Fornecer energia elétrica e iluminação adequadas",
+    "Disponibilizar técnico de segurança, quando necessário",
+    "Fornecer infraestrutura de apoio, como mesas, cadeiras e abrigo",
+    "Fornecer a documentação técnica necessária para o processo",
+    "Apoiar na logística interna para transporte de equipamentos e materiais",
+    "Autorizar o início das atividades no prazo acordado",
+    "Liberar os componentes para inspeção de acordo com o planejamento",
+    "Fornecer atestados de capacidade técnica, caso necessário"
+  ],
+  "prazoExecucao": "5 dias",
+  "diasMobilizacao": "30 dias",
+  "prazoContrato": "30 dias",
+  "jornada": "8 horas",
+  "prazoPagamentoDias": "30 dias",
+  "validadePropostaDias": "30 dias",
+  "prazoAvaliacaoDocumentosDias": "5 dias",
+  "indiceReajuste": "IPCA",
+  "jurosMultas": "Multa de 2% e juros de 1% ao mês por atraso",
+  "valueTable": {
+    "columns": {
+      "item": "Item",
+      "quantity": "Quantidade",
+      "unitPrice": "Valor Unitário",
+      "total": "Total"
+    },
+    "rows": {
+      "item": "Inspeção Visual",
+      "quantity": "1",
+      "unitPrice": "",
+      "total": ""
+    }
+  },
+  "measurementPlan": [
+    {
+      "stage": "Mobilização",
+      "percent": "30%"
+    },
+    {
+      "stage": "Execução",
+      "percent": "40%"
+    },
+    {
+      "stage": "Entrega de Relatório",
+      "percent": "30%"
+    }
+  ]
+}

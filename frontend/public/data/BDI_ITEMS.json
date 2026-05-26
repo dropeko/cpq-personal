@@ -1,0 +1,62 @@
+[
+    {
+        "key": "adm",
+        "label": "TAXA DE ADMINISTRAÇÃO",
+        "percent": 18.0
+    },
+    {
+        "key": "risco",
+        "label": "RISCO",
+        "percent": 0.0
+    },
+    {
+        "key": "fin",
+        "label": "CUSTO FINANCEIRO",
+        "percent": 0.8
+    },
+    {
+        "key": "cofins",
+        "label": "COFINS (CONSIDERAR A DEDUÇÃO DOS CRÉDITOS)",
+        "percent": 7.6
+    },
+    {
+        "key": "pis",
+        "label": "PIS (CONSIDERAR A DEDUÇÃO DOS CRÉDITOS)",
+        "percent": 1.65
+    },
+    {
+        "key": "iss",
+        "label": "ISS",
+        "percent": 5.0
+    },
+    {
+        "key": "icms",
+        "label": "ICMS (CONSIDERAR A DEDUÇÃO DOS CRÉDITOS)",
+        "percent": 0.0
+    },
+    {
+        "key": "ipi",
+        "label": "IPI (CONSIDERAR A DEDUÇÃO DOS CRÉDITOS)",
+        "percent": 0.0
+    },
+    {
+        "key": "lucro",
+        "label": "LUCRO",
+        "percent": 30.0
+    },
+    {
+        "key": "ir",
+        "label": "IMPOSTO DE RENDA (alíquota sobre o lucro bruto)",
+        "percent": 15.0
+    },
+    {
+        "key": "air",
+        "label": "ADICIONAL DE IMPOSTO DE RENDA",
+        "percent": 0.0
+    },
+    {
+        "key": "csll",
+        "label": "CONTRIBUIÇÃO SOCIAL SOBRE LUCRO LÍQUIDO (al. s/ lucro bruto)",
+        "percent": 9.0
+    }
+]

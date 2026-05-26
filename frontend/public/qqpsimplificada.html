@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QQP Simplificada - smartCPQ</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/qqpsimplificada.css">
+  <link rel="icon" href="assets/logo.png" type="image/png">
+</head>
+
+<body>
+  <div class="shell">
+    <div id="sidebar-container"></div>
+
+    <main class="content">
+      <header class="page-header" id="page-header"></header>
+
+      <div class="wrap card qqp-card">
+        <header class="qqp-header">
+          <h1>
+            <img class="ico ico-20" src="assets/icons/cash.svg" alt="">
+            <span>QQP simplificada</span>
+          </h1>
+          <span class="sub">Precificacao rapida em tabela com calculos automaticos.</span>
+        </header>
+
+        <div class="actions-bar" id="actions-bar"></div>
+        <section class="qqp-section">
+          <div class="qqp-table-wrap">
+            <table class="qqp-table" id="qqpTable">
+              <thead>
+                <tr>
+                  <th class="qqp-col-actions"></th>
+                  <th>Descri&ccedil;&atilde;o</th>
+                  <th class="qqp-col-labor">Sal&aacute;rio base (CLT)</th>
+                  <th class="qqp-col-labor">HH (C1/191)</th>
+                  <th class="qqp-col-labor">Di&aacute;ria (C2*8)</th>
+                  <th class="qqp-col-labor">Encargos (%)</th>
+                  <th class="qqp-col-labor">Valor de encargos</th>
+                  <th class="qqp-col-divider qqp-divider-labor">
+                    <button class="qqp-collapse-btn" type="button" data-section="labor" data-label="m&atilde;o de obra" aria-expanded="true" title="Ocultar detalhes de m&atilde;o de obra">-</button>
+                  </th>
+                  <th class="qqp-col-labor qqp-col-total">Custo m&atilde;o de obra</th>
+                  <th class="qqp-col-logistics">Hospedagem</th>
+                  <th class="qqp-col-logistics">Aluguel ve&iacute;culos</th>
+                  <th class="qqp-col-logistics">Combust&iacute;vel</th>
+                  <th class="qqp-col-logistics">Translado ida/volta</th>
+                  <th class="qqp-col-logistics">Alimenta&ccedil;&atilde;o</th>
+                  <th class="qqp-col-divider qqp-divider-logistics">
+                    <button class="qqp-collapse-btn" type="button" data-section="logistics" data-label="log&iacute;stica" aria-expanded="true" title="Ocultar detalhes de log&iacute;stica">-</button>
+                  </th>
+                  <th class="qqp-col-logistics qqp-col-total">Total log&iacute;stica</th>
+                  <th class="qqp-col-other">Consum&iacute;veis + equipamento</th>
+                  <th class="qqp-col-other">Seguro de vida</th>
+                  <th class="qqp-col-other">EPI</th>
+                  <th class="qqp-col-other">ASO</th>
+                  <th class="qqp-col-other">Plano de sa&uacute;de</th>
+                  <th class="qqp-col-divider qqp-divider-other">
+                    <button class="qqp-collapse-btn" type="button" data-section="other" data-label="outros custos" aria-expanded="true" title="Ocultar detalhes de outros custos">-</button>
+                  </th>
+                  <th class="qqp-col-other qqp-col-total">Total outros custos</th>
+                  <th class="qqp-col-final">Custo direto ISQ</th>
+                  <th class="qqp-col-final">Custo direto terceiros</th>
+                  <th class="qqp-col-final">BDI ISQ (%)</th>
+                  <th class="qqp-col-final">BDI terceiros (%)</th>
+                  <th class="qqp-col-final">Custo BDI ISQ</th>
+                  <th class="qqp-col-final">Custo BDI terceiros</th>
+                  <th class="qqp-col-divider qqp-divider-final">
+                    <button class="qqp-collapse-btn" type="button" data-section="final" data-label="c&aacute;lculo do pre&ccedil;o final" aria-expanded="true" title="Ocultar detalhes de c&aacute;lculo do pre&ccedil;o final">-</button>
+                  </th>
+                  <th class="qqp-col-final qqp-col-total">Pre&ccedil;o final</th>
+                  <th class="qqp-col-final qqp-col-total">Margem (%)</th>
+                </tr>
+              </thead>
+              <tbody id="qqpRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===== Modais ===== -->
+  <div id="saveAsModal" class="modal" hidden></div>
+  <div id="newVersionModal" class="modal" hidden></div>
+  <div id="duplicateQuoteModal" class="modal" hidden></div>
+  <div id="interactionNotesModal" class="modal" hidden></div>
+
+  <script type="module" src="../src/qqpsimplificada.js"></script>
+</body>
+
+</html>

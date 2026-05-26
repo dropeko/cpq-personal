@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin - smartCPQ</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-page" data-admin-page="home">
+  <div class="shell">
+    <div id="sidebar-container"></div>
+
+    <main class="content" id="adminContent" hidden>
+      <section class="wrap card admin-hero">
+        <div class="admin-hero__grid admin-hero__grid--single">
+          <div>
+            <span class="eyebrow-pill">smartCPQ · Admin</span>
+            <p class="muted" style="margin:6px 0 2px; font-weight:700; letter-spacing:0.01em;">Olá, <span id="homeUsername">usuário</span></p>
+            <h1>Painel Administrativo</h1>
+            <p class="dashboard-subline">Escolha uma seção para administrar configurações, usuários e padrões da plataforma.</p>
+            <div class="hero-actions">
+              <a class="btn ghost" href="/public/dashboard.html">Voltar ao dashboard</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap card">
+        <h2 class="admin-section-title">Seções</h2>
+        <p class="admin-section-subtitle">Clique em um card para abrir a página da seção.</p>
+
+        <div class="admin-card-grid">
+          <a class="admin-nav-card" href="/public/admin-general.html">
+            <span class="admin-nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 3l2.1 4.3 4.8.7-3.4 3.3.8 4.7-4.3-2.3-4.3 2.3.8-4.7-3.4-3.3 4.8-.7L12 3z" fill="currentColor"/>
+              </svg>
+            </span>
+            <h3 class="admin-nav-title">Configurações Gerais</h3>
+            <p class="admin-nav-meta">Preferências globais do ambiente administrativo.</p>
+            <ul class="admin-list">
+              <li>Idioma</li>
+            </ul>
+          </a>
+
+          <a class="admin-nav-card" href="/public/admin-users.html">
+            <span class="admin-nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M16 11a4 4 0 1 0-3.999-4A4 4 0 0 0 16 11Zm-8 0A4 4 0 1 0 4 7a4 4 0 0 0 4 4Zm8 2c-3.1 0-6 1.6-6 3.5V20h12v-3.5c0-1.9-2.9-3.5-6-3.5Zm-8 0c-3.1 0-6 1.6-6 3.5V20h6v-3.5c0-1 .4-2 1.1-2.8A8.6 8.6 0 0 0 8 13Z" fill="currentColor"/>
+              </svg>
+            </span>
+            <h3 class="admin-nav-title">Gestão de Usuários e Permissões</h3>
+            <p class="admin-nav-meta">Controle de acesso, equipes e permissões operacionais.</p>
+            <ul class="admin-list">
+              <li>Permissões de equipe</li>
+              <li>Usuários</li>
+            </ul>
+          </a>
+
+          <a class="admin-nav-card" href="/public/admin-patterns.html">
+            <span class="admin-nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M4 4h16v4H4V4Zm0 6h16v4H4v-4Zm0 6h10v4H4v-4Zm12 0h4v4h-4v-4Z" fill="currentColor"/>
+              </svg>
+            </span>
+            <h3 class="admin-nav-title">Edições de Padrões</h3>
+            <p class="admin-nav-meta">Manutenção de catálogos e padrões de proposta.</p>
+            <ul class="admin-list">
+              <li>Catálogos versionados</li>
+              <li>Padrões de propostas</li>
+            </ul>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="../src/admin.js"></script>
+</body>
+</html>

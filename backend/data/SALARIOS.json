@@ -1,0 +1,119 @@
+{
+  "ALMOXARIFE": {
+    "month": 1800
+  },
+  "ANALISTA AMBIENTAL": {
+    "month": 3600
+  },
+  "AUXILIAR": {
+    "month": 1800
+  },
+  "ANALISTA DE LABORATORIO": {
+    "month": 3410.88
+  },
+  "ANALISTA DE PLANEJAMENTO": {
+    "month": 5500
+  },
+  "ANALISTA DE QUALIDADE": {
+    "month": 5666.67
+  },
+  "ANALISTA DE SUPRIMENTOS": {
+    "month": 7000
+  },
+  "ANALISTA JUNIOR": {
+    "month": 6000
+  },
+  "ANALISTA PLENO": {
+    "month": 7500
+  },
+  "ANALISTA SÊNIOR": {
+    "month": 8500
+  },
+  "APRENDIZ": {
+    "month": 802.11
+  },
+  "ASSISTENTE ADMINISTRATIVO": {
+    "month": 2450
+  },
+  "ASSISTENTE GASISTA": {
+    "month": 2140.8
+  },
+  "COORDENADOR DE CONTRATO": {
+    "month": 12825.5
+  },
+  "DESENHISTA PROJETISTA MECANICO": {
+    "month": 5054.55
+  },
+  "ENGENHEIRO JUNIOR": {
+    "month": 10500
+  },
+  "ENGENHEIRO PLENO": {
+    "month": 13000
+  },
+  "ENGENHEIRO SÊNIOR": {
+    "month": 17000
+  },
+  "ESTAGIARIO": {
+    "month": 2000
+  },
+  "INSPETOR DE EQUIPAMENTOS JÚNIOR (MÍN)": {
+    "month": 4749
+  },
+  "INSPETOR DE EQUIPAMENTOS JÚNIOR (MÁX)": {
+    "month": 6000
+  },
+  "INSPETOR DE EQUIPAMENTOS PLENO (MÍN)": {
+    "month": 6001
+  },
+  "INSPETOR DE EQUIPAMENTOS PLENO (MÁX)": {
+    "month": 7254
+  },
+  "INSPETOR DE EQUIPAMENTOS SÊNIOR (MÍN)": {
+    "month": 7255
+  },
+  "INSPETOR DE EQUIPAMENTOS SÊNIOR (MÁX)": {
+    "month": 8509
+  },
+  "INSPETOR DE EQUIPAMENTOS MASTER": {
+    "month": 10500
+  },
+  "PROJETISTA JUNIOR": {
+    "month": 6000
+  },
+  "PROJETISTA PLENO": {
+    "month": 7000
+  },
+  "PROJETISTA SÊNIOR": {
+    "month": 8037.35
+  },
+  "SERVICOS GERAIS": {
+    "month": 1732.67
+  },
+  "SUPERVISOR": {
+    "month": 5833.33
+  },
+  "SUPERVISOR TECNICO": {
+    "month": 7500
+  },
+  "TECNICO DE AUTOMACAO": {
+    "month": 2923.84
+  },
+  "TECNICO DE DOCUMENTACAO": {
+    "month": 2665.9
+  },
+  "TECNICO EM SEGURANCA DO TRABALHO": {
+    "month": 3159
+  },
+  "TECNICO GASISTA": {
+    "month": 3000
+  },
+  "AlPINISTA N1 - ENDS CONVENCIONAIS": {
+    "month": 7200
+  },
+  "AlPINISTA N1 - ENDS AVANÇADOS": {
+    "month": 8704.8
+  },
+  "AlPINISTA N2 - ENDS CONVENCIONAIS": {
+    "month": 10210.8
+  }
+}

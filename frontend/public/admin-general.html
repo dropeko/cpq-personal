@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin - Configuracoes Gerais</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-page" data-admin-page="general">
+  <div class="shell">
+    <div id="sidebar-container"></div>
+
+    <main class="content" id="adminContent" hidden>
+      <section class="wrap card admin-hero">
+        <div class="admin-hero__grid">
+          <div>
+            <span class="eyebrow-pill">smartCPQ - Admin</span>
+            <p class="muted" style="margin:6px 0 2px; font-weight:700; letter-spacing:0.01em;">Ola, <span id="homeUsername">usuario</span></p>
+            <h1>Configuracoes Gerais</h1>
+            <p class="dashboard-subline">Defina preferencias globais utilizadas no ambiente administrativo.</p>
+            <div class="hero-actions">
+              <a class="btn ghost" href="/public/admin.html">Voltar para secoes</a>
+            </div>
+          </div>
+          <div class="home-hero__panel">
+            <p class="panel-title">Escopo</p>
+            <div class="mini-card">
+              <div class="label">Itens</div>
+              <div class="value">3</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap card">
+        <div class="admin-form-header">
+          <div>
+            <h2>Idioma</h2>
+            <p class="muted" style="margin:0;">Selecione o idioma padrao da interface.</p>
+          </div>
+        </div>
+        <label class="admin-language-switcher" for="adminLanguageSwitcher">
+          <span data-i18n="common.language">Idioma</span>
+          <select id="adminLanguageSwitcher" data-locale-switcher aria-label="Language" data-i18n-aria-label="common.language">
+            <option value="pt-BR" data-i18n="common.portuguese">Portugues</option>
+            <option value="en-US" data-i18n="common.english">English</option>
+            <option value="es-ES" data-i18n="common.spanish">Espanhol</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="wrap card">
+        <div class="admin-form-header">
+          <div>
+            <h2>Configuracoes do Assistente (MD)</h2>
+            <p class="muted" style="margin:0;">Defina os itens de avaliacao do MD. O backend monta o prompt dinamicamente com esta lista.</p>
+          </div>
+          <div class="catalog-actions">
+            <button type="button" class="btn" id="assistantSettingsReloadBtn">Recarregar</button>
+            <button type="button" class="btn primary" id="assistantSettingsSaveBtn">Salvar</button>
+          </div>
+        </div>
+
+        <p class="admin-status" id="assistantSettingsStatus"></p>
+
+        <div class="catalog-block">
+          <h3>Itens analisados no MD</h3>
+          <div class="catalog-inline-form">
+            <label>
+              <span>Chave (snake_case)</span>
+              <input type="text" id="assistantMdItemKeyInput" placeholder="ex: prazo_pagamento">
+            </label>
+            <label>
+              <span>Rotulo</span>
+              <input type="text" id="assistantMdItemLabelInput" placeholder="ex: Prazo de pagamento">
+            </label>
+            <label>
+              <span>Grupo (opcional)</span>
+              <input type="text" id="assistantMdItemGroupInput" placeholder="ex: datas_relevantes">
+            </label>
+            <button type="button" class="btn" id="assistantMdItemAddBtn">Adicionar item</button>
+          </div>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table catalog-table">
+              <thead>
+                <tr>
+                  <th>Chave</th>
+                  <th>Rotulo</th>
+                  <th>Grupo</th>
+                  <th>Acoes</th>
+                </tr>
+              </thead>
+              <tbody id="assistantMdItemsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap card">
+        <div class="admin-form-header">
+          <div>
+            <h2>Exportacao IA de Formacoes de Preco</h2>
+            <p class="muted" style="margin:0;">Gera um arquivo JSON resumido para IA, com os histogramas organizados por secoes de mao de obra, logistica e outros custos.</p>
+          </div>
+          <div class="catalog-actions">
+            <button type="button" class="btn primary" id="histogramJsonExportBtn">Exportar JSON IA dos histogramas</button>
+          </div>
+        </div>
+
+        <p class="admin-status" id="histogramJsonExportStatus"></p>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="../src/admin.js"></script>
+</body>
+</html>

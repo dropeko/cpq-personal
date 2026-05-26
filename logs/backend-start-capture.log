@@ -1,0 +1,28 @@
+
+> cpq-backend@1.0.0 start
+> node --max-http-header-size=65536 index.js
+
+[dotenv@17.2.3] injecting env (0) from .env -- tip: ✅ audit secrets and track compliance: https://dotenvx.com/ops
+[dotenv@17.2.3] injecting env (0) from .env -- tip: 🔐 prevent committing .env to code: https://dotenvx.com/precommit
+info: Server running at http://localhost:3000 {"timestamp":"2026-04-28 20:46:24.032"}
+info: Connected to MongoDB {"timestamp":"2026-04-28 20:46:24.057"}
+info: SALARIOS imported (versioned) {"timestamp":"2026-04-28 20:46:24.122"}
+info: Inserted new version for OtherCostVersion - 07018 {"timestamp":"2026-04-28 20:46:24.511"}
+info: Inserted new version for OtherCostVersion - 07018 {"timestamp":"2026-04-28 20:46:24.516"}
+info: OUTROS_CUSTOS imported (versioned) {"timestamp":"2026-04-28 20:46:24.583"}
+info: KITS_TECNICAS imported (versioned) {"timestamp":"2026-04-28 20:46:24.622"}
+info: Graph delta polling started {"intervalMinutes":10,"timestamp":"2026-04-28 20:46:24.623"}
+info: Graph delta polling completed for repository {"deltaLinkUpdated":false,"pages":5,"repoId":"69a1f201cf5383953fd8d851","timestamp":"2026-04-28 20:56:27.693","totalChanges":1096}
+info: Graph delta polling completed for repository {"deltaLinkUpdated":false,"pages":5,"repoId":"69a1f201cf5383953fd8d851","timestamp":"2026-04-28 21:06:28.011","totalChanges":1096}
+info: Graph delta polling completed for repository {"deltaLinkUpdated":false,"pages":5,"repoId":"69a1f201cf5383953fd8d851","timestamp":"2026-04-28 21:16:28.398","totalChanges":1096}
+info: Graph delta polling completed for repository {"deltaLinkUpdated":false,"pages":5,"repoId":"69a1f201cf5383953fd8d851","timestamp":"2026-04-28 21:26:28.356","totalChanges":1096}
+info: Graph delta polling completed for repository {"deltaLinkUpdated":false,"pages":5,"repoId":"69a1f201cf5383953fd8d851","timestamp":"2026-04-28 21:36:27.865","totalChanges":1096}
+info: Graph delta polling completed for repository {"deltaLinkUpdated":false,"pages":5,"repoId":"69a1f201cf5383953fd8d851","timestamp":"2026-04-28 21:46:28.237","totalChanges":1096}
+info: Graph delta polling completed for repository {"deltaLinkUpdated":false,"pages":5,"repoId":"69a1f201cf5383953fd8d851","timestamp":"2026-04-28 21:56:28.187","totalChanges":1096}
+info: Graph delta polling completed for repository {"deltaLinkUpdated":false,"pages":5,"repoId":"69a1f201cf5383953fd8d851","timestamp":"2026-04-28 22:06:27.694","totalChanges":1096}
+info: Graph delta polling completed for repository {"deltaLinkUpdated":false,"pages":5,"repoId":"69a1f201cf5383953fd8d851","timestamp":"2026-04-28 22:16:27.962","totalChanges":1096}
+info: Graph delta polling completed for repository {"deltaLinkUpdated":false,"pages":5,"repoId":"69a1f201cf5383953fd8d851","timestamp":"2026-04-28 22:26:28.429","totalChanges":1096}
+info: Graph delta polling completed for repository {"deltaLinkUpdated":false,"pages":5,"repoId":"69a1f201cf5383953fd8d851","timestamp":"2026-04-28 22:36:27.760","totalChanges":1096}
+info: Graph delta polling completed for repository {"deltaLinkUpdated":false,"pages":5,"repoId":"69a1f201cf5383953fd8d851","timestamp":"2026-04-28 22:46:27.970","totalChanges":1096}
+info: Graph delta polling completed for repository {"deltaLinkUpdated":false,"pages":5,"repoId":"69a1f201cf5383953fd8d851","timestamp":"2026-04-28 22:56:27.884","totalChanges":1096}
+info: Graph delta polling completed for repository {"deltaLinkUpdated":false,"pages":5,"repoId":"69a1f201cf5383953fd8d851","timestamp":"2026-04-28 23:06:27.765","totalChanges":1096}

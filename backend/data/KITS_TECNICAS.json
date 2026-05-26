@@ -1,0 +1,421 @@
+[
+  {
+    "id": "K01.01.01",
+    "name": "Kit — IRIS",
+    "items": [
+      {
+        "id": "01023",
+        "qty": 1,
+        "cat": "CA-01 - ALUGUEL DE EQUIPAMENTOS"
+      },
+      {
+        "id": "02021",
+        "qty": 1,
+        "cat": "CA-02 - DEPRECIAÇÃO"
+      },
+      {
+        "id": "03013",
+        "qty": 1,
+        "cat": "CA-03 - LICENÇAS"
+      },
+      {
+        "id": "09001",
+        "qty": 1,
+        "cat": "CA-09 - ACESSÓRIOS"
+      },
+      {
+        "id": "09002",
+        "qty": 1,
+        "cat": "CA-09 - ACESSÓRIOS"
+      },
+      {
+        "id": "09003",
+        "qty": 1,
+        "cat": "CA-09 - ACESSÓRIOS"
+      }
+    ]
+  },
+  {
+    "id": "K01.01.02",
+    "name": "Kit — CORRENTES PARASITAS",
+    "items": [
+      {
+        "id": "02021",
+        "qty": 1,
+        "cat": "CA-02 - DEPRECIAÇÃO"
+      },
+      {
+        "id": "09001",
+        "qty": 1,
+        "cat": "CA-09 - ACESSÓRIOS"
+      },
+      {
+        "id": "09002",
+        "qty": 1,
+        "cat": "CA-09 - ACESSÓRIOS"
+      },
+      {
+        "id": "09003",
+        "qty": 1,
+        "cat": "CA-09 - ACESSÓRIOS"
+      }
+    ]
+  },
+  {
+    "id": "K01.01.03",
+    "name": "Kit — ULTRASSOM CONVENCIONAL",
+    "items": [
+      {
+        "id": "02062",
+        "qty": 1,
+        "cat": "CA-02 - DEPRECIAÇÃO"
+      },
+      {
+        "id": "09019",
+        "qty": 1,
+        "cat": "CA-09 - ACESSÓRIOS"
+      },
+      {
+        "id": "09015",
+        "qty": 1,
+        "cat": "CA-09 - ACESSÓRIOS"
+      }
+    ]
+  },
+  {
+    "id": "K01.01.04",
+    "name": "Kit — LP",
+    "items": []
+  },
+  {
+    "id": "K01.01.05",
+    "name": "Kit — PM",
+    "items": []
+  },
+  {
+    "id": "K01.01.06",
+    "name": "Kit — CAMPO REMOTO",
+    "items": [
+      {
+        "id": "02021",
+        "qty": 1,
+        "cat": "CA-02 - DEPRECIAÇÃO"
+      },
+      {
+        "id": "09007",
+        "qty": 1,
+        "cat": "CA-09 - ACESSÓRIOS"
+      }
+    ]
+  },
+  {
+    "id": "K01.01.07",
+    "name": "Kit — ECA/PECA",
+    "items": [
+      {
+        "id": "02064",
+        "qty": 1,
+        "cat": "CA-02 - DEPRECIAÇÃO"
+      },
+      {
+        "id": "02083",
+        "qty": 1,
+        "cat": "CA-02 - DEPRECIAÇÃO"
+      },
+      {
+        "id": "09004",
+        "qty": 1,
+        "cat": "CA-09 - ACESSÓRIOS"
+      }
+    ]
+  },
+  {
+    "id": "K01.01.08",
+    "name": "Kit — PHASED ARRAY",
+    "items": [
+      {
+        "id": "02062",
+        "qty": 1,
+        "cat": "CA-02 - DEPRECIAÇÃO"
+      },
+      {
+        "id": "03014",
+        "qty": 1,
+        "cat": "CA-03 - LICENÇAS"
+      },
+      {
+        "id": "09004",
+        "qty": 1,
+        "cat": "CA-09 - ACESSÓRIOS"
+      },
+      {
+        "id": "02024",
+        "qty": 1,
+        "cat": "CA-02 - DEPRECIAÇÃO"
+      }
+    ]
+  },
+  {
+    "id": "K01.01.09",
+    "name": "Kit — TOFD",
+    "items": []
+  },
+  {
+    "id": "K01.01.10",
+    "name": "Kit — ONDAS GUIADAS",
+    "items": [
+      {
+        "id": "02004",
+        "qty": 1,
+        "cat": "CA-02 - DEPRECIAÇÃO"
+      },
+      {
+        "id": "03001",
+        "qty": 1,
+        "cat": "CA-03 - LICENÇAS"
+      }
+    ]
+  },
+  {
+    "id": "K01.01.11",
+    "name": "Kit — INSPEÇÃO VISUAL",
+    "items": [
+      {
+        "id": "02084",
+        "qty": 1,
+        "cat": "CA-02 - DEPRECIAÇÃO"
+      },
+      {
+        "id": "02078",
+        "qty": 1,
+        "cat": "CA-02 - DEPRECIAÇÃO"
+      },
+      {
+        "id": "06001",
+        "qty": 1,
+        "cat": "CA-06 - INSUMOS GERAIS"
+      },
+      {
+        "id": "06002",
+        "qty": 1,
+        "cat": "CA-06 - INSUMOS GERAIS"
+      },
+      {
+        "id": "06003",
+        "qty": 1,
+        "cat": "CA-06 - INSUMOS GERAIS"
+      },
+      {
+        "id": "06004",
+        "qty": 1,
+        "cat": "CA-06 - INSUMOS GERAIS"
+      }
+    ]
+  },
+  {
+    "id": "K01.01.12",
+    "name": "Kit — ACFM",
+    "items": [
+      {
+        "id": "02029",
+        "qty": 1,
+        "cat": "CA-02 - DEPRECIAÇÃO"
+      }
+    ]
+  },
+  {
+    "id": "K01.01.13",
+    "name": "Kit — C-SCAN ROBOTIZADO",
+    "items": [
+      {
+        "id": "02010",
+        "qty": 1,
+        "cat": "CA-02 - DEPRECIAÇÃO"
+      },
+      {
+        "id": "02053",
+        "qty": 1,
+        "cat": "CA-02 - DEPRECIAÇÃO"
+      },
+      {
+        "id": "02054",
+        "qty": 1,
+        "cat": "CA-02 - DEPRECIAÇÃO"
+      },
+      {
+        "id": "02055",
+        "qty": 1,
+        "cat": "CA-02 - DEPRECIAÇÃO"
+      },
+      {
+        "id": "02005",
+        "qty": 1,
+        "cat": "CA-02 - DEPRECIAÇÃO"
+      },
+      {
+        "id": "02083",
+        "qty": 1,
+        "cat": "CA-02 - DEPRECIAÇÃO"
+      },
+      {
+        "id": "99001",
+        "qty": 1,
+        "cat": "CA-09 - ACESSÓRIOS"
+      }
+    ]
+  },
+  {
+    "id": "K01.01.14",
+    "name": "Kit — EMAT",
+    "items": [
+      {
+        "id": "02022",
+        "qty": 1,
+        "cat": "CA-02 - DEPRECIAÇÃO"
+      }
+    ]
+  },
+  {
+    "id": "K01.01.15",
+    "name": "Kit — MFL",
+    "items": [
+      {
+        "id": "02050",
+        "qty": 1,
+        "cat": "CA-02 - DEPRECIAÇÃO"
+      },
+      {
+        "id": "02083",
+        "qty": 1,
+        "cat": "CA-02 - DEPRECIAÇÃO"
+      },
+      {
+        "id": "03017",
+        "qty": 1,
+        "cat": "CA-03 - LICENÇAS"
+      }
+    ]
+  },
+  {
+    "id": "K01.01.16",
+    "name": "Kit — ENDOSCOPIA",
+    "items": [
+      {
+        "id": "02027",
+        "qty": 1,
+        "cat": "CA-02 - DEPRECIAÇÃO"
+      },
+      {
+        "id": "02026",
+        "qty": 1,
+        "cat": "CA-02 - DEPRECIAÇÃO"
+      },
+      {
+        "id": "02025",
+        "qty": 1,
+        "cat": "CA-02 - DEPRECIAÇÃO"
+      }
+    ]
+  },
+  {
+    "id": "K01.01.17",
+    "name": "Kit — LP (DIÁRIA MÉDIA)",
+    "items": [
+      {
+        "id": "06010",
+        "qty": 1,
+        "cat": "CA-06 - INSUMOS GERAIS"
+      }
+    ]
+  },
+  {
+    "id": "K01.01.18",
+    "name": "Kit — PM (DIÁRIA MÉDIA)",
+    "items": [
+      {
+        "id": "06014",
+        "qty": 1,
+        "cat": "CA-06 - INSUMOS GERAIS"
+      }
+    ]
+  },
+  {
+    "id": "K01.01.19",
+    "name": "Kit — ME",
+    "items": [
+      {
+        "id": "02043",
+        "qty": 1,
+        "cat": "CA-02 - DEPRECIAÇÃO"
+      },
+      {
+        "id": "99001",
+        "qty": 1,
+        "cat": "CA-06 - INSUMOS GERAIS"
+      }
+    ]
+  },
+  {
+    "id": "K01.01.20",
+    "name": "Kit — EPI (LUVA NITRÍLICA, MACACÃO TYVEK, MÁSCARA DE PROTEÇÃO FACIAL, EQUIPAMENTO PARA TRABALHO EM ALTURA e ÓCULOS AMPLA VISÃO)",
+    "items": [
+      {
+        "id": "07018",
+        "qty": 1,
+        "cat": "CA-07 - EPIs"
+      },
+      {
+        "id": "07019",
+        "qty": 1,
+        "cat": "CA-07 - EPIs"
+      },
+      {
+        "id": "07020",
+        "qty": 1,
+        "cat": "CA-07 - EPIs"
+      },
+      {
+        "id": "07021",
+        "qty": 1,
+        "cat": "CA-07 - EPIs"
+      },
+      {
+        "id": "07022",
+        "qty": 1,
+        "cat": "CA-07 - EPIs"
+      }
+    ]
+  },
+  {
+    "id": "K01.01.21",
+    "name": "Kit — Emissão Acústica (EXPRESS 8) — (EMISSOR DE SINAL + SENSORES EMISSÃO ACÚSTICA, EXPRESS 8)",
+    "items": [
+      {
+        "id": "02023",
+        "qty": 1,
+        "cat": "CA-02 - Equipamentos"
+      },
+      {
+        "id": "02071",
+        "qty": 1,
+        "cat": "CA-02 - Equipamentos"
+      }
+    ]
+  },
+  {
+    "id": "K01.01.22",
+    "name": "Kit — Emissão Acústica (HIGHWAY) — (EMISSOR DE SINAL + SENSORES EMISSÃO ACÚSTICA, HIGHWAY)",
+    "items": [
+      {
+        "id": "02023",
+        "qty": 1,
+        "cat": "CA-02 - Equipamentos"
+      },
+      {
+        "id": "02072",
+        "qty": 1,
+        "cat": "CA-02 - Equipamentos"
+      }
+    ]
+  }
+]

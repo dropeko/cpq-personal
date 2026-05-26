@@ -1,0 +1,335 @@
+<div class="panel" role="dialog" aria-modal="true" aria-labelledby="rowLogTitle">
+  <header>
+    <h3 id="rowLogTitle" style="margin:0">
+      <img class="ico ico-18" src="assets/icons/van.svg" alt="">
+      <span>Logística</span>
+    </h3>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="btn sm icon icon-badge-btn js-open-notes" type="button" aria-label="Registro de interação">
+        <img class="ico ico-16" src="assets/icons/assignment.svg" alt="">
+        <span class="count-badge badge-danger hide-zero interaction-notes-badge" aria-live="polite" hidden>0</span>
+      </button>
+      <button class="btn sm" id="rowLogClose" type="button" aria-label="Fechar">Fechar</button>
+    </div>
+  </header>
+
+  <div class="content">
+    <!-- Barra de cópia de logística -->
+    <div style="display:flex; gap:8px; align-items:center; margin-bottom:12px; background:#f1f5f9; padding:8px; border-radius:8px;">
+      <label for="rowLogCopySelect" style="font-size:13px; font-weight:600; color:#475569;">Copiar de:</label>
+      <select id="rowLogCopySelect" style="flex:1; padding:4px 8px; border:1px solid #cbd5e1; border-radius:6px;"></select>
+      <button id="rowLogCopyBtn" class="btn sm" type="button">Copiar</button>
+    </div>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; max-width: 320px;">
+      <div>
+        <label class="muted" for="rl_workers">Nº Colaboradores</label>
+        <input type="number" id="rl_workers" min="0" value="0" readonly />
+      </div>
+      <div>
+        <label class="muted" for="rl_days">Nº diarias</label>
+        <input type="number" id="rl_days" min="0" value="0" readonly />
+      </div>
+    </div>
+    <!-- ===== Seção: Veículo ===== -->
+    <fieldset>
+      <legend>Veículo</legend>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px">
+        <div>
+          <label class="muted">Diárias de aluguel</label>
+          <input id="rlv_days" type="number" min="0" step="1" placeholder="0" />
+        </div>
+        <div>
+          <label class="muted">Valor/dia (R$)</label>
+          <input id="rlv_daily" type="number" min="0" step="0.01" placeholder="0,00" />
+        </div>
+        <div>
+          <label class="muted">Distância/dia (km)</label>
+          <input id="rlv_km_day" type="number" min="0" step="0.1" placeholder="0" />
+        </div>
+        <div>
+          <label class="muted">Consumo (km/L)</label>
+          <input id="rlv_consumption" type="number" min="0" step="0.01" placeholder="0" />
+        </div>
+        <div>
+          <label class="muted">Combustível (R$/L)</label>
+          <input id="rlv_fuel_price" type="number" min="0" step="0.01" placeholder="0,00" />
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+        <div>
+          <label class="muted">Subtotal aluguel</label>
+          <input id="rlv_sub_rent" type="text" disabled />
+        </div>
+        <div>
+          <label class="muted">Subtotal combustível</label>
+          <input id="rlv_sub_fuel" type="text" disabled />
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- ===== Seção: Translado ===== -->
+    <fieldset>
+      <legend>Translado</legend>
+
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px">
+        <label class="cb"><input type="checkbox" id="rlt_opt_plane" aria-controls="rlt_plane_box"> Avião</label>
+        <label class="cb"><input type="checkbox" id="rlt_opt_bus" aria-controls="rlt_bus_box"> Ônibus</label>
+        <label class="cb"><input type="checkbox" id="rlt_opt_car" aria-controls="rlt_car_box"> Carro</label>
+        <label class="cb"><input type="checkbox" id="rlt_opt_uber" aria-controls="rlt_uber_box"> Uber</label>
+      </div>
+
+      <!-- Avião -->
+      <div id="rlt_plane_box" hidden style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div>
+          <label class="muted">Avião — Custo (ida)</label>
+          <input id="rlt_plane_go" type="number" min="0" step="0.01" placeholder="0,00" />
+        </div>
+        <div>
+          <label class="muted">Avião — Custo (volta)</label>
+          <input id="rlt_plane_back" type="number" min="0" step="0.01" placeholder="0,00" />
+        </div>
+      </div>
+
+      <!-- Ônibus -->
+      <div id="rlt_bus_box" hidden style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div>
+          <label class="muted">Ônibus — Custo (ida)</label>
+          <input id="rlt_bus_go" type="number" min="0" step="0.01" placeholder="0,00" />
+        </div>
+        <div>
+          <label class="muted">Ônibus — Custo (volta)</label>
+          <input id="rlt_bus_back" type="number" min="0" step="0.01" placeholder="0,00" />
+        </div>
+      </div>
+
+      <!-- Carro (translado) -->
+      <div id="rlt_car_box" hidden style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px">
+        <div>
+          <label class="muted">Distância (ida) km</label>
+          <input id="rlt_car_km_go" type="number" min="0" step="0.1" placeholder="0" />
+        </div>
+        <div>
+          <label class="muted">Distância (volta) km</label>
+          <input id="rlt_car_km_back" type="number" min="0" step="0.1" placeholder="0" />
+        </div>
+        <div>
+          <label class="muted">Diárias de aluguel</label>
+          <input id="rlt_car_days" type="number" min="0" step="1" placeholder="0" />
+        </div>
+        <div>
+          <label class="muted">Valor/dia (R$)</label>
+          <input id="rlt_car_daily" type="number" min="0" step="0.01" placeholder="0,00" />
+        </div>
+        <div>
+          <label class="muted">Consumo (km/L) / Combustível (R$/L)</label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+            <input id="rlt_car_consumption" type="number" min="0" step="0.01" placeholder="km/L" />
+            <input id="rlt_car_fuel_price" type="number" min="0" step="0.01" placeholder="R$/L" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Uber -->
+      <div id="rlt_uber_box" hidden style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div>
+          <label class="muted">Uber — Custo (ida)</label>
+          <input id="rlt_uber_go" type="number" min="0" step="0.01" placeholder="0,00" />
+        </div>
+        <div>
+          <label class="muted">Uber — Custo (volta)</label>
+          <input id="rlt_uber_back" type="number" min="0" step="0.01" placeholder="0,00" />
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- ===== Seção: Hospedagem ===== -->
+    <fieldset>
+      <legend class="legend-actions">
+        <span>Hospedagem</span>
+        <button class="btn sm icon" id="rowLogHotelAiBtn" type="button" aria-label="Buscar hotel com IA">
+          <img class="ico ico-16" src="assets/icons/sparkle.svg" alt="">
+        </button>
+      </legend>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+        <div>
+          <label class="muted">Diárias</label>
+          <input id="rll_days" type="number" min="0" step="1" placeholder="0" />
+        </div>
+        <div>
+          <label class="muted">Valor/dia (R$)</label>
+          <input id="rll_daily" type="number" min="0" step="0.01" placeholder="0,00" />
+        </div>
+        <div>
+          <label class="muted">Subtotal hospedagem</label>
+          <input id="rll_sub" type="text" disabled />
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- ===== Seção: Alimentação ===== -->
+    <fieldset>
+      <legend>Alimentação</legend>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div>
+          <label class="muted">Diárias</label>
+          <input id="rlf_days" type="number" min="0" step="1" placeholder="0" />
+        </div>
+        <div>
+          <label class="muted">Valor diário (R$)</label>
+          <input id="rlf_daily" type="number" min="0" step="0.01" placeholder="0,00" />
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- ===== Itens individuais ===== -->
+    <fieldset>
+      <legend>Itens individuais</legend>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+        <div>
+          <label class="muted">EPI (R$)</label>
+          <input id="rli_epi_value" type="number" min="0" step="0.01" placeholder="0,00" />
+        </div>
+        <div>
+          <label class="muted">Tipo de EPI</label>
+          <select id="rli_epi_type">
+            <option value="basic">Basico</option>
+            <option value="custom">Personalizado</option>
+          </select>
+        </div>
+        <div>
+          <label class="muted">Número de dias</label>
+          <input id="rli_days" type="number" min="0" value="0" readonly />
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px">
+        <div>
+          <label class="muted">Seguro de vida (R$)</label>
+          <input id="rli_life" type="number" min="0" step="0.01" placeholder="0,00" />
+        </div>
+        <div>
+          <label class="muted">Plano de saúde (R$)</label>
+          <input id="rli_health" type="number" min="0" step="0.01" placeholder="0,00" />
+        </div>
+        <div>
+          <label class="muted">Lavanderia (R$)</label>
+          <input id="rli_laundry" type="number" min="0" step="0.01" placeholder="0,00" />
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- ===== Totais (resumo do modal) ===== -->
+    <div class="summary" style="margin:0">
+      <table style="width:100%">
+        <thead>
+          <tr>
+            <th style="text-align:left">Item</th>
+            <th style="text-align:right">Subtotal (R$)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Veículo</td>
+            <td style="text-align:right"><span id="rl_tVeh">0,00</span></td>
+          </tr>
+          <tr>
+            <td>Translado</td>
+            <td style="text-align:right"><span id="rl_tTrans">0,00</span></td>
+          </tr>
+          <tr>
+            <td>Hospedagem</td>
+            <td style="text-align:right"><span id="rl_tLod">0,00</span></td>
+          </tr>
+          <tr>
+            <td>Alimentação</td>
+            <td style="text-align:right"><span id="rl_tFood">0,00</span></td>
+          </tr>
+          <tr>
+            <td>Itens individuais</td>
+            <td style="text-align:right"><span id="rl_tIndiv">0,00</span></td>
+          </tr>
+          <tr>
+            <td><b>Total da função</b></td>
+            <td style="text-align:right"><b><span id="rl_tAll">0,00</span></b></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="muted">Esses valores serão somados ao total dessa função e ao total geral.</div>
+    <div style="display:flex;gap:8px">
+      <button class="btn" id="rowLogCancel" type="button">Cancelar</button>
+      <button class="btn primary" id="rowLogOk" type="button">OK</button>
+    </div>
+  </footer>
+</div>
+
+<div id="rowLogHotelModal" class="modal" hidden style="z-index:1200;">
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="rowLogHotelTitle">
+    <header>
+      <h3 id="rowLogHotelTitle" style="margin:0">
+        <img class="ico ico-18" src="assets/icons/van.svg" alt="">
+        <span>Pesquisa de hotel</span>
+      </h3>
+      <button class="btn sm" id="rowLogHotelClose" type="button">Fechar</button>
+    </header>
+
+    <div class="content">
+      <fieldset>
+        <legend>Parametros</legend>
+        <div class="hotel-search-grid">
+          <div>
+            <label class="muted" for="rowLogHotelDestination">Destino</label>
+            <input id="rowLogHotelDestination" type="text" placeholder="Cidade de destino" />
+          </div>
+          <div>
+            <label class="muted" for="rowLogHotelCheckIn">Check-in</label>
+            <input id="rowLogHotelCheckIn" type="date" />
+          </div>
+          <div>
+            <label class="muted" for="rowLogHotelCheckOut">Check-out</label>
+            <input id="rowLogHotelCheckOut" type="date" />
+          </div>
+          <div>
+            <label class="muted" for="rowLogHotelAdults">Adultos</label>
+            <input id="rowLogHotelAdults" type="number" min="1" step="1" value="1" />
+          </div>
+        </div>
+      </fieldset>
+
+      <div id="rowLogHotelStatus" class="muted logistics-webhook-status" hidden aria-live="polite"></div>
+      <div id="rowLogHotelResult" class="logistics-webhook-result" aria-live="polite"></div>
+    </div>
+
+    <footer>
+      <div class="muted">O resultado será exibido aqui.</div>
+      <div style="display:flex;gap:8px">
+        <button class="btn" id="rowLogHotelCancel" type="button">Cancelar</button>
+        <button class="btn primary" id="rowLogHotelSearch" type="button">Pesquisar</button>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<div id="rowLogCrosscheckModal" class="modal" hidden style="z-index:1200;">
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="rowLogCrosscheckTitle">
+    <header>
+      <h3 id="rowLogCrosscheckTitle" style="margin:0">Crosschecking</h3>
+      <button class="btn sm" id="rowLogCrosscheckBackTop" type="button" aria-label="Voltar">Voltar</button>
+    </header>
+    <div class="content">
+      <div id="rowLogCrosscheckMessage" class="crosscheck-message"></div>
+      <div id="rowLogCrosscheckList" class="crosscheck-cards"></div>
+    </div>
+    <footer>
+      <div class="muted">Confirme para seguir com os valores informados.</div>
+      <div style="display:flex;gap:8px">
+        <button class="btn" id="rowLogCrosscheckBack" type="button">Voltar</button>
+        <button class="btn primary" id="rowLogCrosscheckConfirm" type="button">Seguir</button>
+      </div>
+    </footer>
+  </div>
+</div>

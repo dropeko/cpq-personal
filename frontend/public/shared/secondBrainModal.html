@@ -1,0 +1,29 @@
+<div class="panel" role="dialog" aria-modal="true" aria-labelledby="sbTitle">
+  <header>
+    <h3 id="sbTitle" style="margin:0">SecondBrain — Assistente IA</h3>
+    <button class="btn sm" id="sbClose" type="button" aria-label="Fechar">Fechar</button>
+  </header>
+
+  <div class="content">
+    <!-- Prompt em largura total -->
+    <fieldset>
+      <legend>Seu prompt</legend>
+      <textarea id="sbPrompt" rows="6" placeholder="Descreva aqui o que você precisa…" style="width:100%;resize:vertical"></textarea>
+    </fieldset>
+
+    <!-- Resposta da IA -->
+    <fieldset>
+      <legend>Resposta da IA</legend>
+      <div id="sbResponse" style="min-height:120px;white-space:pre-wrap;border:1px solid var(--line);border-radius:8px;padding:10px;background:#fff"></div>
+    </fieldset>
+  </div>
+
+  <footer>
+    <div class="muted">Dica: você pode colar escopos, requisitos ou dados da planilha para enriquecer o contexto.</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="sbCancel" type="button">Cancelar</button>
+      <button class="btn primary" id="sbSend" type="button">Enviar</button>
+      <button class="btn success" id="sbApply" type="button" title="Aplicar a resposta da IA na planilha">Aplicar na planilha</button>
+    </div>
+  </footer>
+</div>

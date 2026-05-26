@@ -1,0 +1,1630 @@
+{
+  "CA-01-ALUGUEL DE EQUIPAMENTOS": [
+    {
+      "id": "01001",
+      "name": "ALUGUEL - APARELHO DE ME CONVENCIONAL + Cabeçote + Bloco",
+      "price": 260,
+      "contaControle": "3.01.03.01.0003"
+    },
+    {
+      "id": "01002",
+      "name": "ALUGUEL - SONÔMETRO",
+      "price": 300,
+      "contaControle": "3.01.03.01.0003"
+    },
+    {
+      "id": "01003",
+      "name": "ALUGUEL - SISMÓGRAFO",
+      "price": 300,
+      "contaControle": "3.01.03.01.0003"
+    },
+    {
+      "id": "01004",
+      "name": "ALUGUEL - ESTAÇÃO DE QUALIDADE DO AR",
+      "price": 200,
+      "contaControle": "3.01.03.01.0003"
+    },
+    {
+      "id": "01005",
+      "name": "ALUGUEL - SONDA DE QUALIDADE DA ÁGUA",
+      "price": 200,
+      "contaControle": "3.01.03.01.0003"
+    },
+    {
+      "id": "01006",
+      "name": "ALUGUEL - EQUIPAMENTO ENDOSCOPIA",
+      "price": 200,
+      "contaControle": "3.01.03.01.0003"
+    },
+    {
+      "id": "01007",
+      "name": "ALUGUEL - CÂMERA FOTOGRÁFICA",
+      "price": 15,
+      "contaControle": "3.01.03.01.0003"
+    },
+    {
+      "id": "01008",
+      "name": "ALUGUEL - BLOCO DE CALIBRAÇÃO",
+      "price": 450,
+      "contaControle": "3.01.03.01.0003"
+    },
+    {
+      "id": "01009",
+      "name": "ALUGUEL - ANALISADOR GAS TETRA 4",
+      "price": 8,
+      "contaControle": "3.01.03.01.0003"
+    },
+    {
+      "id": "01010",
+      "name": "ALUGUEL - ANALISADORES DE GAS AQMESH 5 GASES + PM",
+      "price": 165,
+      "contaControle": "3.01.03.01.0003"
+    },
+    {
+      "id": "01011",
+      "name": "ALUGUEL - BLOCO ESCALONADO 2 A 20",
+      "price": 25,
+      "contaControle": "3.01.03.01.0003"
+    },
+    {
+      "id": "01012",
+      "name": "ALUGUEL - BLOCO MASSA (PM)",
+      "price": 25,
+      "contaControle": "3.01.03.01.0003"
+    },
+    {
+      "id": "01013",
+      "name": "ALUGUEL - CAIXA FUGA TERRA",
+      "price": 5.33,
+      "contaControle": "3.01.03.01.0003"
+    },
+    {
+      "id": "01014",
+      "name": "ALUGUEL - DETECTOR DE FALHAS SMARTOR",
+      "price": 180,
+      "contaControle": "3.01.03.01.0003"
+    },
+    {
+      "id": "01015",
+      "name": "ALUGUEL - DRONE DJI MAVIC 3",
+      "price": 300,
+      "contaControle": "3.01.03.01.0003"
+    },
+    {
+      "id": "01016",
+      "name": "ALUGUEL - DUROMETRO DIGITAL",
+      "price": 130,
+      "contaControle": "3.01.03.01.0003"
+    },
+    {
+      "id": "01017",
+      "name": "ALUGUEL - DUROMETRO PORTATIL MIC 10",
+      "price": 330,
+      "contaControle": "3.01.03.01.0003"
+    },
+    {
+      "id": "01018",
+      "name": "ALUGUEL - ENDOSCOPIO COM SONDA 20 M",
+      "price": 190,
+      "contaControle": "3.01.03.01.0003"
+    },
+    {
+      "id": "01019",
+      "name": "ALUGUEL - ESMERILHADEIRA 5",
+      "price": 5,
+      "contaControle": "3.01.03.01.0003"
+    },
+    {
+      "id": "01020",
+      "name": "ALUGUEL - ESMERILHADEIRA A BATERIA",
+      "price": 10,
+      "contaControle": "3.01.03.01.0003"
+    },
+    {
+      "id": "01021",
+      "name": "ALUGUEL - ESPECTOMETRO PORTATIL",
+      "price": 300,
+      "contaControle": "3.01.03.01.0003"
+    },
+    {
+      "id": "01022",
+      "name": "ALUGUEL - FUGA TERRA",
+      "price": 4.33,
+      "contaControle": "3.01.03.01.0003"
+    },
+    {
+      "id": "01023",
+      "name": "ALUGUEL - NOTEBOOK",
+      "price": 10.7,
+      "contaControle": "3.01.03.01.0009"
+    },
+    {
+      "id": "01024",
+      "name": "ALUGUEL - RADIO PORTATIL DEP450 + 1 BATERIAS RESERVA",
+      "price": 2.1,
+      "contaControle": "3.01.03.01.0003"
+    },
+    {
+      "id": "01025",
+      "name": "ALUGUEL - RETIFICA BOSCH 220VTS",
+      "price": 5.33,
+      "contaControle": "3.01.03.01.0003"
+    },
+    {
+      "id": "01026",
+      "name": "ALUGUEL - SERRA CIRCULAR PARA MADEIRA",
+      "price": 55,
+      "contaControle": "3.01.03.01.0003"
+    },
+    {
+      "id": "01027",
+      "name": "ALUGUEL - TRANSDUTOR DA 301",
+      "price": 18,
+      "contaControle": "3.01.03.01.0003"
+    },
+    {
+      "id": "01028",
+      "name": "ALUGUEL - VIDEOSCOPIO 30 M COM CAMERA 33 MM",
+      "price": 414.8,
+      "contaControle": "3.01.03.01.0003"
+    },
+    {
+      "id": "01029",
+      "name": "ALUGUEL - VIDEOSCOPIO M604",
+      "price": 150,
+      "contaControle": "3.01.03.01.0003"
+    },
+    {
+      "id": "01030",
+      "name": "ALUGUEL - YOKE MAGNAFLUX Y6",
+      "price": 55,
+      "contaControle": "3.01.03.01.0003"
+    },
+    {
+      "id": "01031",
+      "name": "ALUGUEL - BANCADA DE CALIBRAÇÃO DE VÁLVULAS DE SEGURANÇA",
+      "price": 328.43,
+      "contaControle": "3.01.03.01.0003"
+    }
+  ],
+  "CA-02-DEPRECIAÇÃO": [
+    {
+      "id": "02001",
+      "name": "EQUIPAMENTO - C-SCAN ROBOTIZADO",
+      "price": 112.45,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02002",
+      "name": "EQUIPAMENTO - EPOCH 650",
+      "price": 85.4,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02003",
+      "name": "EQUIPAMENTO - CAMERA DE INSPEÇÃO",
+      "price": 15,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02004",
+      "name": "EQUIPAMENTO - TELEDYNE GUIDED WAVE",
+      "price": 112.45,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02005",
+      "name": "EQUIPAMENTO - A/B/C-SCAN, TOFD - ENCODER",
+      "price": 94.94,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02006",
+      "name": "EQUIPAMENTO - ACESSÓRIOS EXTENSOMETRIA",
+      "price": 1.7,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02007",
+      "name": "EQUIPAMENTO - EQUIPAMENTO IRIS",
+      "price": 242.79,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02008",
+      "name": "EQUIPAMENTO - BOMBA IRIS",
+      "price": 0.8,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02009",
+      "name": "EQUIPAMENTO - BOROSCÓPIO",
+      "price": 1.17,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02010",
+      "name": "EQUIPAMENTO - BRAÇO NAVIC (AUTO ROSTER)",
+      "price": 67.29,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02011",
+      "name": "EQUIPAMENTO - CABO C-SCAN",
+      "price": 22.2,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02012",
+      "name": "EQUIPAMENTO - CASE GW",
+      "price": 1.86,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02013",
+      "name": "EQUIPAMENTO - CASE IRIS",
+      "price": 1.86,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02014",
+      "name": "EQUIPAMENTO - DETECTOR MULTIGÁS",
+      "price": 2.42,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02015",
+      "name": "EQUIPAMENTO - DISPOSITIVO PARA INSPEÇÃO DE TUBO DE DIAMETRO 1\"1/2 COM FIXAÇÃO DE CABEÇOTE DA512.",
+      "price": 4.28,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02016",
+      "name": "EQUIPAMENTO - DRONE CONVENCIONAL",
+      "price": 21.31,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02017",
+      "name": "EQUIPAMENTO - DRONE DJI AIR 2 S - FLY",
+      "price": 6.73,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02018",
+      "name": "EQUIPAMENTO - DURÔMETRO NOVOTEST",
+      "price": 9.74,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02019",
+      "name": "EQUIPAMENTO - DURÔMETRO UCI",
+      "price": 8.84,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02020",
+      "name": "EQUIPAMENTO - DURÔMETRO VICKERS",
+      "price": 39.15,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02021",
+      "name": "EQUIPAMENTO - ECTANE®3",
+      "price": 485.58,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02022",
+      "name": "EQUIPAMENTO - EMAT",
+      "price": 387.6,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02023",
+      "name": "EQUIPAMENTO - EMISSÃO ACÚSTICA - EMISSOR DE SINAL",
+      "price": 23.3,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02024",
+      "name": "EQUIPAMENTO - ENCODER PAUT/TOFD/B-SCAN",
+      "price": 2.42,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02025",
+      "name": "EQUIPAMENTO - ENDOSCÓPIO",
+      "price": 8.84,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02026",
+      "name": "EQUIPAMENTO - ENDOSCÓPIO 12mm",
+      "price": 12.25,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02027",
+      "name": "EQUIPAMENTO - ENDOSCÓPIO 23mm",
+      "price": 2.5,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02028",
+      "name": "EQUIPAMENTO - EQUIPAMENTO ACFM",
+      "price": 209.3,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02029",
+      "name": "EQUIPAMENTO - EQUIPAMENTO ACFM AMIGO",
+      "price": 418.6,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02030",
+      "name": "EQUIPAMENTO - EQUIPAMENTO EXTENSOMETRIA/ACELEROMETRIA (NATIONAL)",
+      "price": 28.59,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02031",
+      "name": "EQUIPAMENTO - ESCLEROMETRO ANALOGICO MOD CI",
+      "price": 3.26,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02032",
+      "name": "EQUIPAMENTO - ESCLEROMETRO DIGITAL MICROPROCESSADO",
+      "price": 6.97,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02033",
+      "name": "EQUIPAMENTO - ESCLEROMETRO MODELO N, ANALOGICO",
+      "price": 1.54,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02034",
+      "name": "EQUIPAMENTO - ESPECTOMETRO ARUN HELLIUS 300",
+      "price": 116.28,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02035",
+      "name": "EQUIPAMENTO - GEKKO 64PR",
+      "price": 397.1,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02036",
+      "name": "EQUIPAMENTO - GW",
+      "price": 274.27,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02037",
+      "name": "EQUIPAMENTO - LICENÇA SOFTWARE NATIONAL ENG",
+      "price": 6.17,
+      "contaControle": "3.01.03.01.0009"
+    },
+    {
+      "id": "02038",
+      "name": "EQUIPAMENTO - M180 - MALETA PARA CALIBRAÇÃO, ENSAIO E TESTES",
+      "price": 8.06,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02039",
+      "name": "EQUIPAMENTO - MANÔMETRO 16mm",
+      "price": 1.84,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02040",
+      "name": "EQUIPAMENTO - MEDIDOR DE CAMPO ELETROMAGN MOD DRE 025 DIGITAL",
+      "price": 0.82,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02041",
+      "name": "EQUIPAMENTO - MEDIDOR DE ESPESSURA",
+      "price": 15.04,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02042",
+      "name": "EQUIPAMENTO - MEDIDOR DE ESPESSURA DM5E",
+      "price": 7.73,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02043",
+      "name": "EQUIPAMENTO - MEDIDOR DE ESPESSURA DMS Go+",
+      "price": 23.91,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02044",
+      "name": "EQUIPAMENTO - MEDIDOR DE ESPESSURA ELYMP",
+      "price": 13.95,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02045",
+      "name": "EQUIPAMENTO - MEDIDOR DE ESPESSURA POR ULTRASSOM SOBRE CAMADA DE TINTA",
+      "price": 14.32,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02046",
+      "name": "EQUIPAMENTO - MEDIDOR DE ESPESSURA SMARTOR",
+      "price": 20.08,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02047",
+      "name": "EQUIPAMENTO - MEDIDOR DE ESPESSURA SMARTOR ME SIUI - SOBRE CAMADA",
+      "price": 20.57,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02048",
+      "name": "EQUIPAMENTO - MEDIDOR DE RAIOS DIGITAL CAPAC R5-910mm/0.2-35.83\"X0.005mm/0.0002\"",
+      "price": 2.3,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02049",
+      "name": "EQUIPAMENTO - MEDIDOR ESPESSURA CAMADA TINTA DIG MCT401 MINIPA",
+      "price": 0.97,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02050",
+      "name": "EQUIPAMENTO - MFL",
+      "price": 704.21,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02051",
+      "name": "EQUIPAMENTO - MICROSCÓPIO METALOGRÁFICO MR20H",
+      "price": 9.48,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02052",
+      "name": "EQUIPAMENTO - MICROSCÓPIO METALOGRAFICO MRT20",
+      "price": 14.51,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02053",
+      "name": "EQUIPAMENTO - NAVIC2-CRAWLER-30M-NA",
+      "price": 224.9,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02054",
+      "name": "EQUIPAMENTO - NAVIC2-SINGLE-BATT-KIT-NA",
+      "price": 6.8,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02055",
+      "name": "EQUIPAMENTO - NAVIC2-STEER-MOUNT",
+      "price": 0.7,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02056",
+      "name": "EQUIPAMENTO - OCILOSCOPIO DIGITAL DE BANCADA HANTEK DSO2D10 100 MHZ 1 GSa/S 2 CANAIS",
+      "price": 1.55,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02057",
+      "name": "EQUIPAMENTO - OCILOSCÓPIO DIGITAL TOUCH 100 MHZ 4 CH 12 BITS DHO814 RIGOL",
+      "price": 4.52,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02058",
+      "name": "EQUIPAMENTO - PACÔMETRO",
+      "price": 3.74,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02059",
+      "name": "EQUIPAMENTO - PAUT (FS-04 PARA TUBOS DE 40 A 150 MM)",
+      "price": 82.87,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02060",
+      "name": "EQUIPAMENTO - PAUT (GECKO)",
+      "price": 369.58,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02061",
+      "name": "EQUIPAMENTO - PAUT (LYNCS CORROSION MAPPING + WELDING INSPECTION)",
+      "price": 131.19,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02062",
+      "name": "EQUIPAMENTO - PAUT E TOFD - MANTIS",
+      "price": 193.1,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02063",
+      "name": "EQUIPAMENTO - PECA (LICENÇA)",
+      "price": 56.31,
+      "contaControle": "3.01.03.01.0009"
+    },
+    {
+      "id": "02064",
+      "name": "EQUIPAMENTO - PECA (LYFT)",
+      "price": 456.25,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02065",
+      "name": "EQUIPAMENTO - PERFURATRIZ Z1Z-CF02-255 2600W 220V",
+      "price": 6.82,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02066",
+      "name": "EQUIPAMENTO - PHASED ARRAY",
+      "price": 142.64,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02067",
+      "name": "EQUIPAMENTO - PHASED ARRAY - PROBE HOLDER",
+      "price": 7.39,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02068",
+      "name": "EQUIPAMENTO - RELÓGIO COMPARADOR",
+      "price": 2.67,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02069",
+      "name": "EQUIPAMENTO - RUGOSÍMETRO TESTEX",
+      "price": 1.36,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02070",
+      "name": "EQUIPAMENTO - SCANNER 3D FARO FOCUS",
+      "price": 181.47,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02071",
+      "name": "EQUIPAMENTO - SENSORES EMISSÃO ACÚSTICA, EXPRESS 8",
+      "price": 493.26,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02072",
+      "name": "EQUIPAMENTO - SENSORES EMISSÃO ACÚSTICA, HIGHWAY",
+      "price": 956.58,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02073",
+      "name": "EQUIPAMENTO - SISTEMA ANTICOLISÃO",
+      "price": 49.77,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02074",
+      "name": "EQUIPAMENTO - SOFTWARE A BORDO DO INSTRUMENTO GEKKO-1298",
+      "price": 150.95,
+      "contaControle": "3.01.03.01.0009"
+    },
+    {
+      "id": "02075",
+      "name": "EQUIPAMENTO - SONÔMETRO FUSION ANALYZER WiFi/4G - CLASSE 1",
+      "price": 12.4,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02076",
+      "name": "EQUIPAMENTO - KIT YOKE",
+      "price": 15.3,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02077",
+      "name": "EQUIPAMENTO - YOKE",
+      "price": 1.49,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02078",
+      "name": "EQUIPAMENTO - LANTERNA INTRINSICAMENTE SEGURA",
+      "price": 0.41,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02079",
+      "name": "EQUIPAMENTO - BLOCO DE CALIBRAÇÃO PARA ALTA TEMPERATURA",
+      "price": 2.71,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02080",
+      "name": "EQUIPAMENTO - BOMBA 5L (PM)",
+      "price": 0.36,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02081",
+      "name": "EQUIPAMENTO - CONECTOR STECK",
+      "price": 0.31,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02082",
+      "name": "EQUIPAMENTO - CABO 3 VIAS 2,5MM (1m)",
+      "price": 0.25,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02083",
+      "name": "EQUIPAMENTO - NOTEBOOK NIVEL 2 (7K)",
+      "price": 5.43,
+      "contaControle": "3.01.03.01.0009"
+    },
+    {
+      "id": "02084",
+      "name": "EQUIPAMENTO - MÁQUINA FOTOGRÁFICA (nikon w100)",
+      "price": 21.67,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "02085",
+      "name": "EQUIPAMENTO - ULTRASSOM CONVENCIONAL (USM25)",
+      "price": 62.02,
+      "contaControle": "3.01.03.06.0003"
+    }
+  ],
+  "CA-03-LICENÇAS": [
+    {
+      "id": "03001",
+      "name": "LICENÇA - GW (GUIDED WAVE G4)",
+      "price": 226.78,
+      "contaControle": "3.01.03.01.0009"
+    },
+    {
+      "id": "03002",
+      "name": "SISTEMA AZC",
+      "price": 50,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "03003",
+      "name": "SISTEMA SAPLEMONTECH",
+      "price": 19.37,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "03004",
+      "name": "LICENÇA - FEMAP",
+      "price": 25.43,
+      "contaControle": "3.01.03.01.0009"
+    },
+    {
+      "id": "03005",
+      "name": "LICENÇA - WINDOWS SERVER 2019",
+      "price": 4.63,
+      "contaControle": "3.01.03.01.0009"
+    },
+    {
+      "id": "03006",
+      "name": "LICENÇA - SAP2000",
+      "price": 38.98,
+      "contaControle": "3.01.03.01.0009"
+    },
+    {
+      "id": "03007",
+      "name": "LICENÇA - FARO SCENE",
+      "price": 61.95,
+      "contaControle": "3.01.03.01.0009"
+    },
+    {
+      "id": "03008",
+      "name": "LICENÇA - ZWCAD",
+      "price": 2.19,
+      "contaControle": "3.01.03.01.0009"
+    },
+    {
+      "id": "03009",
+      "name": "LICENÇA - SOLIDWORKS",
+      "price": 98.71,
+      "contaControle": "3.01.03.01.0009"
+    },
+    {
+      "id": "03010",
+      "name": "LICENÇA - XTRACT (ESCANEAMENTO 3D)",
+      "price": 20.4,
+      "contaControle": "3.01.03.01.0009"
+    },
+    {
+      "id": "03011",
+      "name": "SOFTWARE CHAVE TOMOVIEW - TOKEN",
+      "price": 12.03,
+      "contaControle": "3.01.03.01.0009"
+    },
+    {
+      "id": "03012",
+      "name": "SOFTWARE CHAVE OMNI PC - TOKEN",
+      "price": 13.74,
+      "contaControle": "3.01.03.01.0009"
+    },
+    {
+      "id": "03013",
+      "name": "LICENÇA - IRIS E CP (MAGNIFI® STD 12)",
+      "price": 17.02,
+      "contaControle": "3.01.03.01.0009"
+    },
+    {
+      "id": "03014",
+      "name": "LICENÇA - GEKKO/MANTIS (PAUT) (SOFTWARE CAPTURE™ COMPANION)",
+      "price": 8.18,
+      "contaControle": "3.01.03.01.0009"
+    },
+    {
+      "id": "03015",
+      "name": "LICENÇA - ECTANE (MAGNIFI-5.X-STD-CONVERT)",
+      "price": 34.81,
+      "contaControle": "3.01.03.01.0009"
+    },
+    {
+      "id": "03016",
+      "name": "LICENÇA - SONÔMETRO (DBTRAIT)",
+      "price": 8.07,
+      "contaControle": "3.01.03.01.0009"
+    },
+    {
+      "id": "03017",
+      "name": "LICENÇA - MFL (SIMS™ PRO)",
+      "price": 76.72,
+      "contaControle": "3.01.03.01.0009"
+    },
+    {
+      "id": "03018",
+      "name": "LICENÇA - ANSYS",
+      "price": 193.8,
+      "contaControle": "3.01.03.01.0009"
+    },
+    {
+      "id": "03019",
+      "name": "LICENÇA - SOFTWARE RBI (E2G)",
+      "price": 69.77,
+      "contaControle": "3.01.03.01.0009"
+    },
+    {
+      "id": "03020",
+      "name": "LICENÇA - LABVIEW",
+      "price": 12.92,
+      "contaControle": "3.01.03.01.0009"
+    },
+    {
+      "id": "03021",
+      "name": "LICENÇA - INVENTOR",
+      "price": 83.72,
+      "contaControle": "3.01.03.01.0009"
+    },
+    {
+      "id": "03022",
+      "name": "LICENÇA - RECAP",
+      "price": 1.55,
+      "contaControle": "3.01.03.01.0009"
+    },
+    {
+      "id": "03023",
+      "name": "LICENÇA - AUTODESK",
+      "price": 77.52,
+      "contaControle": "3.01.03.01.0009"
+    }
+  ],
+  "CA-04-RELATÓRIOS": [
+    {
+      "id": "04002",
+      "name": "RELATÓRIO - ART",
+      "price": 271,
+      "contaControle": "3.01.03.06.0003"
+    }
+  ],
+  "CA-05-ENSAIOS": [
+    {
+      "id": "05001",
+      "name": "ENSAIOS - CORPOS DE PROVA (CONSULTARE LABCON)",
+      "price": 95,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05002",
+      "name": "ENSAIOS - ART",
+      "price": 140,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05003",
+      "name": "ENSAIOS - ABCP",
+      "price": 2095,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05004",
+      "name": "ENSAIOS - CONSULTARE LABCON - MÓDULO DE ELASTICIDADE DO CONCRETO",
+      "price": 800,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05005",
+      "name": "ENSAIOS - INSPEC - ENSAIOS DE RESISTIVIDADE ELÉTRICA",
+      "price": 250,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05006",
+      "name": "ENSAIOS - INSPEC - ENSAIOS DE POTENCIAL DE CORROSÃO",
+      "price": 500,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05007",
+      "name": "ENSAIOS - INSPEC - ENSAIOS DE TEOR DE CLORETOS",
+      "price": 750,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05008",
+      "name": "ENSAIOS - INSPEC - ENSAIOS DE TEOR DE SULFATOS",
+      "price": 750,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05009",
+      "name": "ENSAIOS - ANÁLISE QUÍMICA - ESPECTROMETRIA ÓTICA - Proaqt",
+      "price": 210,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05010",
+      "name": "ENSAIOS - ANÁLISE QUÍMICA - VIA ÚMIDA - Senai Itauna",
+      "price": 542,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05011",
+      "name": "ENSAIOS - ANÁLISE QUÍMICA - EDS - Senai Itauna",
+      "price": 500,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05012",
+      "name": "ENSAIOS - DUREZA HV - Proaqt",
+      "price": 65,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05013",
+      "name": "ENSAIOS - DUREZA HB - Proaqt",
+      "price": 65,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05014",
+      "name": "ENSAIOS - DUREZA HR - Proaqt",
+      "price": 65,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05015",
+      "name": "ENSAIOS - DUREZA SHORE - Proaqt",
+      "price": 65,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05016",
+      "name": "ENSAIOS - MICRODUREZA VICKERS - ISQ",
+      "price": 150,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05017",
+      "name": "ENSAIOS - ENSAIO DE FRATURA - Senai Itauna",
+      "price": 500,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05018",
+      "name": "ENSAIOS - ENSAIO DE TRAÇÃO - Proaqt",
+      "price": 215,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05019",
+      "name": "ENSAIOS - IMPACTO CHARPY - Proaqt",
+      "price": 300,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05020",
+      "name": "ENSAIOS - DOBRAMENTO/FLEXÃO - Proaqt",
+      "price": 100,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05021",
+      "name": "ENSAIOS - METALOGRAFIA - CARACTERIZAÇÃO MICROESTRUTURAL - ISQ",
+      "price": 300,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05022",
+      "name": "ENSAIOS - METALOGRAFIA - ESPESSURA SEM EMBUTIMENTO - ISQ",
+      "price": 150,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05023",
+      "name": "ENSAIOS - METALOGRAFIA - ESPESSURA COM EMBUTIMENTO - ISQ",
+      "price": 300,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05024",
+      "name": "ENSAIOS - ESTEREOSCOPIA ÓTICA - ISQ",
+      "price": 120,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05025",
+      "name": "ENSAIOS - INSPEÇÃO VISUAL - ISQ",
+      "price": 100,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05026",
+      "name": "ENSAIOS - EMBUTIMENTO - ISQ",
+      "price": 300,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05027",
+      "name": "ENSAIOS - MACROFOTOS - ISQ",
+      "price": 120,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05028",
+      "name": "ENSAIOS - MACROGRAFIA - ISQ",
+      "price": 300,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05029",
+      "name": "ENSAIOS - RUGOSIDADE - ISQ",
+      "price": 100,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05030",
+      "name": "ENSAIOS - MICROSCOPIA ELETRÔNICA DE VARREDURA (MEV) - Senai Itauna",
+      "price": 500,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05031",
+      "name": "ENSAIOS - ANÁLISE DE FALHA CONCLUSIVA - ISQ",
+      "price": 4000,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05032",
+      "name": "ENSAIOS - ANÁLISE CORPO MOEDOR - Proaqt/ISQ",
+      "price": 600,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05033",
+      "name": "ENSAIOS - DENSIDADE - Afinko",
+      "price": 140,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05034",
+      "name": "ENSAIOS - DUREZA SHORE - Afinko",
+      "price": 140,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05035",
+      "name": "ENSAIOS - TRAÇÃO - Afinko",
+      "price": 380,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05036",
+      "name": "ENSAIOS - FLEXÃO - Afinko",
+      "price": 380,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05037",
+      "name": "ENSAIOS - COMPRESSÃO - Afinko",
+      "price": 380,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05038",
+      "name": "ENSAIOS - PERDA AO FOGO / TEOR DE CINZAS - Afinko",
+      "price": 400,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05039",
+      "name": "ENSAIOS - ABSORÇÃO DE ÁGUA - Afinko",
+      "price": 290,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05040",
+      "name": "ENSAIOS - IMPACTO IZOD/CHARPY - Afinko",
+      "price": 380,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05041",
+      "name": "ENSAIOS - AMOLECIMENTO VICAT - Afinko",
+      "price": 440,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05042",
+      "name": "ENSAIOS - DESGASTE LAMA-AREIA - Afinko",
+      "price": 720,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05043",
+      "name": "ENSAIOS - DESGASTE PINO SOBRE TAMBOR - Afinko",
+      "price": 720,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05044",
+      "name": "ENSAIOS - FADIGA - CURVA SN - USP",
+      "price": 6880,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05045",
+      "name": "ENSAIOS - ADESÃO METAL-BORRACHA - Afinko",
+      "price": 750,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05046",
+      "name": "ENSAIOS - DSC, FTIR, TGA - Afinko",
+      "price": 1510,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05047",
+      "name": "ENSAIOS - TRAÇÃO - RUPTURA DO CABO DE AÇO - Proaqt",
+      "price": 350,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05048",
+      "name": "ENSAIOS - ARRANCAMENTO DE CABOS (PULL-OUT) - Afinko",
+      "price": 350,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05049",
+      "name": "ENSAIOS - ABRASÃO DA COBERTURA - Afinko",
+      "price": 720,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05050",
+      "name": "ENSAIOS - ADESÃO COBERTURA X CABO - Afinko",
+      "price": 750,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05051",
+      "name": "ENSAIOS - TRAÇÃO DA COBERTURA - Afinko",
+      "price": 380,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05052",
+      "name": "ENSAIOS - TRAÇÃO TOTAL E ALONGAMENTO - Afinko",
+      "price": 700,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05053",
+      "name": "ENSAIOS - ADESÃO COBERTURA/LONAS - Afinko",
+      "price": 750,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05054",
+      "name": "ENSAIOS - ACABAMENTO - MIB",
+      "price": 5740,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05055",
+      "name": "ENSAIOS - CORTE UTILIZANDO MÁQUINA DE ELETROFIO",
+      "price": 3000,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05056",
+      "name": "ENSAIOS - COMPRESSÃO AXIAL (NBR 7680-1)",
+      "price": 4000,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05057",
+      "name": "ENSAIOS - PROFUNDIDADE DE CARBONATAÇÃO",
+      "price": 1200,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05058",
+      "name": "ENSAIOS - TEOR DE CLORETOS SOLÚVEIS",
+      "price": 4000,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05059",
+      "name": "ENSAIOS - ABSORÇÃO DE ÁGUA E POROSIDADE",
+      "price": 2000,
+      "contaControle": "3.01.03.01.0006"
+    },
+    {
+      "id": "05060",
+      "name": "ENSAIOS - VERIFICAÇÃO DA ARMADURA NO TESTEMUNHO (SE APLICÁVEL)",
+      "price": 1500,
+      "contaControle": "3.01.03.01.0006"
+    }
+  ],
+  "CA-06-INSUMOS GERAIS": [
+    {
+      "id": "06001",
+      "name": "MATERIAIS DE CONSUMO - ÁGUA",
+      "price": 5,
+      "contaControle": "3.01.03.06.0002"
+    },
+    {
+      "id": "06002",
+      "name": "MATERIAIS DE CONSUMO - PANOS E PAPEL TOALHA",
+      "price": 10,
+      "contaControle": "3.01.03.06.0002"
+    },
+    {
+      "id": "06003",
+      "name": "MATERIAIS DE CONSUMO - LUVA",
+      "price": 3,
+      "contaControle": "3.01.03.06.0012"
+    },
+    {
+      "id": "06004",
+      "name": "MATERIAIS DE CONSUMO - FITA ISOLANTE",
+      "price": 10,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "06005",
+      "name": "MATERIAIS DE CONSUMO - ACOPLANTE",
+      "price": 2,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "06006",
+      "name": "MATERIAIS DE CONSUMO - PANO DE LIMPEZA",
+      "price": 2,
+      "contaControle": "3.01.03.06.0002"
+    },
+    {
+      "id": "06007",
+      "name": "INSUMO - VALE TRANSPORTE",
+      "price": 9,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "06008",
+      "name": "INSUMO PARA INSPEÇÃO - PENETRANTE VP30",
+      "price": 75,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "06009",
+      "name": "INSUMO PARA INSPEÇÃO - KIT LP - 10m² - AEROSOL",
+      "price": 450,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "06010",
+      "name": "INSUMO PARA INSPEÇÃO - KIT LP - DIÁRIA MÉDIA",
+      "price": 240,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "06011",
+      "name": "INSUMO PARA INSPEÇÃO - KIT LP - DIÁRIA ALTA",
+      "price": 750,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "06012",
+      "name": "INSUMO PARA INSPEÇÃO - KIT LP - 10m² - A GRANEL",
+      "price": 150,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "06013",
+      "name": "INSUMO PARA INSPEÇÃO - KIT PM - 10m² - AEROSOL",
+      "price": 750,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "06014",
+      "name": "INSUMO PARA INSPEÇÃO - KIT PM - DIÁRIA MÉDIA",
+      "price": 300,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "06015",
+      "name": "INSUMO PARA INSPEÇÃO - KIT LP - 10m² - BANHO (RW 222 + CONTRASTE)",
+      "price": 830,
+      "contaControle": "3.01.03.06.0003"
+    }
+  ],
+  "CA-07-EPIs": [
+    {
+      "id": "07001",
+      "name": "ÓCULOS",
+      "price": 0.01,
+      "contaControle": "3.01.03.06.0012"
+    },
+    {
+      "id": "07002",
+      "name": "CAPACETE",
+      "price": 0.12,
+      "contaControle": "3.01.03.06.0012"
+    },
+    {
+      "id": "07003",
+      "name": "UNIFORME RF.",
+      "price": 1.34,
+      "contaControle": "3.01.03.06.0012"
+    },
+    {
+      "id": "07004",
+      "name": "UNIFORME ADM.",
+      "price": 0.33,
+      "contaControle": "3.01.03.06.0012"
+    },
+    {
+      "id": "07005",
+      "name": "BOTINA",
+      "price": 0.8,
+      "contaControle": "3.01.03.06.0012"
+    },
+    {
+      "id": "07006",
+      "name": "LUVAS",
+      "price": 0.02,
+      "contaControle": "3.01.03.06.0012"
+    },
+    {
+      "id": "07007",
+      "name": "PROTETOR AURICULAR",
+      "price": 0.56,
+      "contaControle": "3.01.03.06.0012"
+    },
+    {
+      "id": "07008",
+      "name": "CAPA DE CHUVA",
+      "price": 0.04,
+      "contaControle": "3.01.03.06.0012"
+    },
+    {
+      "id": "07009",
+      "name": "CAPUZ BALACLAVA",
+      "price": 0.17,
+      "contaControle": "3.01.03.06.0012"
+    },
+    {
+      "id": "07010",
+      "name": "CARTUCHO",
+      "price": 0.11,
+      "contaControle": "3.01.03.06.0012"
+    },
+    {
+      "id": "07011",
+      "name": "PERNEIRA",
+      "price": 0.06,
+      "contaControle": "3.01.03.06.0012"
+    },
+    {
+      "id": "07012",
+      "name": "CINTO PARAQUEDISTA + TALABARTE",
+      "price": 2.02,
+      "contaControle": "3.01.03.06.0012"
+    },
+    {
+      "id": "07013",
+      "name": "KIT ALPINISTA",
+      "price": 34.72,
+      "contaControle": "3.01.03.06.0012"
+    },
+    {
+      "id": "07014",
+      "name": "KIT EPI BÁSICO (ÓCULOS, CAPACETE, UNIFORME ADM, BOTINA, LUVAS, PROTETOR AUR.)",
+      "price": 2.37,
+      "contaControle": "3.01.03.06.0012"
+    },
+    {
+      "id": "07015",
+      "name": "JUGULAR",
+      "price": 0.04,
+      "contaControle": "3.01.03.01.0003"
+    },
+    {
+      "id": "07016",
+      "name": "CARNEIRA",
+      "price": 0.32,
+      "contaControle": "3.01.03.01.0003"
+    },
+    {
+      "id": "07017",
+      "name": "LUVA VAQUETA",
+      "price": 0.1,
+      "contaControle": "3.01.03.01.0003"
+    },
+    {
+      "id": "07018",
+      "name": "KIT EPI ESPECIAL",
+      "price": 113.9,
+      "contaControle": "3.01.03.01.0003"
+    },
+    {
+      "id": "07018",
+      "name": "LUVA NITRÍLICA",
+      "price": 14.5,
+      "contaControle": "3.01.03.06.0012"
+    },
+    {
+      "id": "07019",
+      "name": "MACACÃO TYVEK",
+      "price": 26.02,
+      "contaControle": "3.01.03.06.0012"
+    },
+    {
+      "id": "07020",
+      "name": "MÁSCARA DE PROTEÇÃO FACIAL",
+      "price": 35.95,
+      "contaControle": "3.01.03.06.0012"
+    },
+    {
+      "id": "07021",
+      "name": "EQUIPAMENTO PARA TRABALHO EM ALTURA",
+      "price": 54.55,
+      "contaControle": "3.01.03.06.0012"
+    },
+    {
+      "id": "07022",
+      "name": "ÓCULOS AMPLA VISÃO",
+      "price": 6.29,
+      "contaControle": "3.01.03.06.0012"
+    }
+  ],
+  "CA-09-ACESSÓRIOS": [
+    {
+      "id": "09001",
+      "name": "TRANSDUTOR/SONDA - SONDA DE SATURAÇÃO MAGNÉTICA (EDDIFY)",
+      "price": 3,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "09002",
+      "name": "TRANSDUTOR/SONDA - SONDA CONVENCIONAL",
+      "price": 3,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "09003",
+      "name": "BLOCO PADRÃO - IRIS",
+      "price": 2.71,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "09004",
+      "name": "TRANSDUTOR/SONDA - PEÇA (3PROBESG2-HKIT-GDA INCL 1X CA 6CH PROBE SUITABLE FOR MID-SIZE INSULATION + 3X 2ND GEN PEC)",
+      "price": 221.36,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "09005",
+      "name": "TRANSDUTOR/SONDA - SONDA MFL (NOVAMENTE SERIAL QUE VÁ PARA O EQUIPMENT)",
+      "price": 2.71,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "09006",
+      "name": "BLOCO PADRÃO - TWIN PIPE",
+      "price": 2.71,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "09007",
+      "name": "TRANSDUTOR/SONDA - SONDA RFT (CAMPO REMOTO SINGLE DRIVER)",
+      "price": 2.71,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "09008",
+      "name": "TRANSDUTOR/SONDA - CÂMERA IRIS",
+      "price": 2.71,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "09009",
+      "name": "TRANSDUTOR/SONDA - TURBINAGEM IRIS",
+      "price": 2.71,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "09010",
+      "name": "ACESSÓRIOS - MANGUEIRAS E CONEXÕES",
+      "price": 2.71,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "09011",
+      "name": "TRANSDUTOR/SONDA - TRANSDUTOR GUIDED WAVE",
+      "price": 2.71,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "09012",
+      "name": "ACESSÓRIOS - PONTA ESPELHO",
+      "price": 2.71,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "09013",
+      "name": "ACESSÓRIOS - ILUMINADOR",
+      "price": 2.71,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "09014",
+      "name": "TRANSDUTOR/SONDA - TRANSDUTOR US CONVENCIONAL",
+      "price": 2.71,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "09015",
+      "name": "BLOCO PADRÃO - BLOCO PADRÃO V1",
+      "price": 2.71,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "09016",
+      "name": "TRANSDUTOR/SONDA - TRANSDUTOR",
+      "price": 2.71,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "09017",
+      "name": "ACESSÓRIOS - CABOS E CONECTORES",
+      "price": 2.71,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "09018",
+      "name": "TRANSDUTOR/SONDA - CABEÇOTE BD 0524 0,5MHz 24mm",
+      "price": 1.74,
+      "contaControle": "3.01.03.06.0003"
+    },
+    {
+      "id": "09019",
+      "name": "TRANSDUTOR/SONDA - KIT ULTRASSOM CONVENCIONAL (3 PARES DE TRANSDUTORES, VARIANDO ANGULAÇÃO)",
+      "price": 9.3,
+      "contaControle": "3.01.03.06.0003"
+    }
+  ],
+  "OUTROS": [
+    {
+      "id": "99001",
+      "name": "Item personalizado",
+      "price": 0,
+      "contaControle": "3.01.03.06.0003"
+    }
+  ],
+  "CA-10-DOCUMENTOS DE SMS": [
+    {
+      "id": "10001",
+      "name": "RELATÓRIO - PCMSO",
+      "price": 5200,
+      "contaControle": "3.01.03.06.0039"
+    },
+    {
+      "id": "10002",
+      "name": "RELATÓRIO - PCA",
+      "price": 1200,
+      "contaControle": "3.01.03.06.0039"
+    },
+    {
+      "id": "10003",
+      "name": "RELATÓRIO - PPR",
+      "price": 2200,
+      "contaControle": "3.01.03.06.0039"
+    },
+    {
+      "id": "10004",
+      "name": "RELATÓRIO - LTCAT",
+      "price": 8500,
+      "contaControle": "3.01.03.06.0039"
+    },
+    {
+      "id": "10005",
+      "name": "RELATÓRIO - AET",
+      "price": 4800,
+      "contaControle": "3.01.03.06.0039"
+    },
+    {
+      "id": "10006",
+      "name": "RELATÓRIO - LAUDO PERICULOSIDADE",
+      "price": 4200,
+      "contaControle": "3.01.03.06.0039"
+    },
+    {
+      "id": "10007",
+      "name": "RELATÓRIO - LAUDO INSALUBRIDADE",
+      "price": 4200,
+      "contaControle": "3.01.03.06.0039"
+    },
+    {
+      "id": "10008",
+      "name": "RELATÓRIO - ART",
+      "price": 286,
+      "contaControle": "3.01.03.06.0039"
+    },
+    {
+      "id": "10009",
+      "name": "RELATÓRIO - ASO (SEDE)",
+      "price": 3.56,
+      "contaControle": "3.01.03.06.0039"
+    },
+    {
+      "id": "10010",
+      "name": "RELATÓRIO DE INSPEÇÃO",
+      "price": 200,
+      "contaControle": "3.01.03.06.0039"
+    }
+  ]
+}

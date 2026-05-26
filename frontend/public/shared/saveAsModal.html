@@ -1,0 +1,28 @@
+<div class="panel" role="dialog" aria-modal="true" aria-labelledby="saveAsTitle">
+  <header>
+    <h3 id="saveAsTitle">
+      <img class="ico ico-18" src="assets/icons/save.svg" alt="">
+      <span data-i18n="shared.modals.save_as.title">Salvar documento em outro negócio</span>
+    </h3>
+    <button class="btn sm" id="saveAsClose" type="button" aria-label="Fechar" data-i18n="shared.close" data-i18n-aria-label="shared.close">Fechar</button>
+  </header>
+  <div class="content">
+    <div class="muted saveas-desc" data-i18n="shared.modals.save_as.description">
+      Selecione o negócio de destino e defina o novo título do documento.
+    </div>
+    <div>
+      <label class="li-box-title" for="saveAsTree" data-i18n="shared.modals.save_as.businesses">Negócios</label>
+      <div id="saveAsTree" class="saveas-tree"></div>
+    </div>
+    <div>
+      <label class="li-box-title" for="saveAsTitleInput" data-i18n="shared.modals.save_as.new_title">Novo título</label>
+      <input id="saveAsTitleInput" type="text" placeholder="Digite o novo título" data-i18n-placeholder="shared.modals.save_as.title_placeholder" class="saveas-title-input" />
+    </div>
+    <div id="saveAsError" class="error-message saveas-error" hidden></div>
+  </div>
+  <footer>
+    <div class="muted saveas-footer-desc" data-i18n="shared.modals.save_as.footer_hint">O documento será duplicado no negócio selecionado.</div>
+    <button class="btn" id="saveAsCancel" type="button" data-i18n="shared.cancel">Cancelar</button>
+    <button class="btn primary" id="saveAsOk" type="button" data-i18n="shared.save">Salvar</button>
+  </footer>
+</div>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-i18n="histogram.page_title">Histograma + Custos</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="assets/logo.png" type="image/png">
+</head>
+
+<body>
+  <div class="shell">
+    <!-- ===== Sidebar ===== -->
+    <div id="sidebar-container"></div>
+
+    <!-- ===== Conteúdo ===== -->
+    <main class="content">
+      <!-- ===== Cabeçalho sem linha: título + "abas" ===== -->
+      <header class="page-header" id="page-header"></header>
+
+      <!-- ===== Card principal ===== -->
+      <div class="wrap card">
+        <header>
+          <h1>
+            <img class="ico ico-20" src="assets/icons/histogram.svg" alt="">
+            <span data-i18n="histogram.title">Histograma</span>
+          </h1>
+          <span class="sub" data-i18n="histogram.subtitle">Linhas por função, colunas (D/N), logística por função, saários editáveis</span>
+          <div id="activityCounter" class="activity-counter" aria-live="polite"></div>
+          <div class="header-actions">
+            <button class="btn sm" id="openLogisticsWebhookBtn" type="button" data-i18n="histogram.logistics_lookup_btn">Consulta logistica</button>
+          </div>
+          <!-- <button id="openSecondBrain" class="sb-fab" aria-label="SecondBrain">
+            <img src="assets/icons/logoSB.svg" alt="SecondBrain" class="sb-fab-ico"> -->
+          </button>
+          </button>
+        </header>
+
+        <!-- CONTROLES -->
+        <div class="controls histogram-controls">
+          <!-- Datas + Turnos + Colunas -->
+          <fieldset class="controls-fieldset">
+            <legend data-i18n="histogram.configuration">Configuração</legend>
+            <div class="controls-grid">
+              <!-- Datas + Turnos -->
+              <div class="control-block control-block-stack">
+                <div class="control-subblock">
+                  <label class="muted label-title" for="baseDate">
+                    <img class="ico ico-14" src="assets/icons/calendar.svg" alt="">
+                    <span data-i18n="histogram.start_date">Data inicial</span>
+                  </label>
+                  <div class="control-row">
+                    <input id="baseDate" type="date" />
+                    <button class="btn sm" id="fillDates" type="button" data-i18n="histogram.fill_dates_btn">Preencher datas</button>
+                  </div>
+                </div>
+                <div class="control-subblock">
+                  <div class="control-title">
+                    <img class="ico ico-14" src="assets/icons/time.svg" alt="">
+                    <span data-i18n="histogram.shifts">Turnos</span>
+                  </div>
+                  <div class="chip-group">
+                    <label class="chip">
+                      <input type="radio" name="shiftMode" value="day" id="shDay" checked> <span data-i18n="histogram.shift_day_only">Só dia</span>
+                    </label>
+                    <label class="chip">
+                      <input type="radio" name="shiftMode" value="both" id="shBoth"> <span data-i18n="histogram.shift_day_night">Dia e noite</span>
+                    </label>
+                    <label class="chip">
+                      <input type="radio" name="shiftMode" value="night" id="shNight"> <span data-i18n="histogram.shift_night_only">Só noite</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="controls-stack">
+
+                <!-- Colunas -->
+                <!-- Coluna função -->
+                <div class="control-block">
+                  <div class="control-title">
+                    <img class="ico ico-14" src="assets/icons/people.svg" alt="">
+                    <span data-i18n="histogram.function_column">Coluna função</span>
+                  </div>
+                  <div class="control-row">
+                    <label class="muted" for="funcColWidth" style="white-space:nowrap;" data-i18n="histogram.width_px">Largura (px)</label>
+                    <input id="funcColWidth" type="number" min="160" max="800" step="10" />
+                  </div>
+                </div>
+
+                <div class="control-block">
+                  <div class="control-title">
+                    <span data-i18n="histogram.zoom">Zoom da planilha</span>
+                  </div>
+                  <div class="control-row histogram-zoom-row">
+                    <button class="btn sm" id="histZoomOutBtn" type="button" data-i18n="histogram.zoom_out_btn">Zoom out</button>
+                    <input id="histZoomRange" type="range" min="55" max="100" step="5" value="100" aria-label="Zoom da planilha">
+                    <span id="histZoomValue" class="muted">100%</span>
+                  </div>
+                </div>
+
+                <!-- Colunas extras -->
+                <div class="control-block">
+                  <div class="control-title">
+                    <img class="ico ico-14" src="assets/icons/sparkle.svg" alt="">
+                    <span data-i18n="histogram.extra_columns">Colunas extras</span>
+                  </div>
+                  <div class="check-group">
+                    <label class="cb">
+                      <input type="checkbox" id="extraIntegracao"> <span data-i18n="histogram.extra_integration">Integracao</span></label>
+                    <label class="cb">
+                      <input type="checkbox" id="extraMobilizacao"> <span data-i18n="histogram.extra_mobilization">Mobilizacao</span></label>
+                    <label class="cb">
+                      <input type="checkbox" id="extraDesmobilizacao"> <span data-i18n="histogram.extra_demobilization">Desmobilizacao</span></label>
+                  </div>
+                </div>
+                <!-- Adicionais -->
+                <div class="control-block">
+                  <div class="control-title">
+                    <img class="ico ico-14" src="assets/icons/bolt.svg" alt="">
+                    <span data-i18n="histogram.additional">Adicionais</span>
+                  </div>
+                  <div class="check-group" id="additionalsGroup">
+                    <label class="cb">
+                      <input type="checkbox" id="addNone"> <span data-i18n="histogram.na">n/a</span>
+                    </label>
+                    <label class="cb">
+                      <input type="checkbox" id="addPericulosidade"> <span data-i18n="histogram.periculosidade">Periculosidade</span>
+                    </label>
+                    <label class="cb">
+                      <input type="checkbox" id="addTrabalhoEmbarcado"> <span data-i18n="histogram.offshore_work">Trabalho embarcado</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+              <div class="control-block price-visor" id="priceMarginBox">
+                <div class="control-title">
+                  <img class="ico ico-14" src="assets/icons/cash.svg" alt="">
+                  <span data-i18n="histogram.final_price">Preco final</span>
+                </div>
+                <div class="price-visor-main">R$ <span id="priceMarginTotal">0,00</span></div>
+                <div class="price-visor-sub"><span data-i18n="histogram.margin">Margem</span> <span id="priceMarginPct">0,00%</span> (<span data-i18n="histogram.target">alvo</span> <span id="priceMarginTarget">0,00%</span>)</div>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+
+      <!-- ===== Planilha ===== -->
+      <div class="sheet" style="padding: 0 12px;">
+        <table id="grid">
+          <thead>
+            <tr id="hdrRow0">
+              <th rowspan="3" style="width: 32px;" data-fixed="del"></th>
+              <th rowspan="3" class="col-medium" data-fixed="func" data-i18n="histogram.table.function">FUNÇÃO</th>
+              <th rowspan="3" class="col-small" data-i18n="histogram.table.regime">REGIME</th>
+              <th rowspan="3" class="col-small" data-fixed="int" data-i18n="histogram.table.integration">Integração</th>
+              <th rowspan="3" class="col-small" data-fixed="mob">Mob.</th>
+              <!-- Colunas dinâmicas entram ANTES de Logística -->
+              <th rowspan="3" class="col-small" data-fixed="log" data-i18n="histogram.table.logistics">Logística</th>
+              <th rowspan="3" class="col-small" data-fixed="desmob">Desmob.</th>
+            </tr>
+            <tr id="hdrRow1"></tr>
+            <tr id="hdrRow2"></tr>
+          </thead>
+          <tbody id="body"></tbody>
+        </table>
+      </div>
+      <div class="summary muted" style="border:none;padding:10px 12px" data-i18n-html="histogram.summary_tip">
+        Dica: clique em <b>Logística</b> por função para editar veículos, aéreo e hospedagem dessa função.
+        As datas definem se o dia é DU/SAB/DOM automaticamente.
+      </div>
+
+      <!-- ===== Resultados ===== -->
+      <div class="wrap results" id="results"></div>
+
+      <!-- ===== Barra de Ações ===== -->
+      <div class="actions-bar" id="actions-bar"></div>
+
+      <!-- ===== Modais ===== -->
+      <!-- Modal: Logística por função (NOVO) -->
+      <div id="rowLogModal" class="modal" hidden></div>
+      <div id="logisticsWebhookModal" class="modal" hidden></div>
+      <!-- Modal: Function Search (NOVO) -->
+      <div id="functionSearchModal" class="modal" hidden></div>
+      <!-- Modal: Configurações da Função-->
+      <div id="rowSettingsModal" class="modal" hidden></div>
+      <!-- Modal: Salvar como -->
+      <div id="saveAsModal" class="modal" hidden></div>
+      <!-- Modal: Criar nova versão -->
+      <div id="newVersionModal" class="modal" hidden></div>
+      <div id="duplicateQuoteModal" class="modal" hidden></div>
+      <!-- Modal: Salários -->
+      <div id="ratesModal" class="modal" hidden data-salaries-src="data/SALARIOS.json"></div>
+      <!-- Modal: Bloco de notas -->
+      <div id="interactionNotesModal" class="modal" hidden></div>
+      <!-- Modal: Gerenciar Acessos -->
+      <div id="accessModal" class="modal" hidden></div>
+      <!-- Modal: Edição de BDI -->
+      <div id="bdiModal" class="modal" hidden></div>
+      <!-- Placeholders for Modals -->
+      <div id="generalLogisticModal-placeholder"></div>
+      <!-- ===== Modal: SecondBrain ===== -->
+      <div id="secondBrainModal" class="modal" hidden></div>
+
+    </main>
+  </div>
+
+  <!-- ===== Entrada principal (apenas UM import) ===== -->
+  <script src="./vendor/xlsx.full.min.js"></script>
+  <script type="module" src="../src/histogram.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>Proposta Técnica - ISQ Brasil</title>
+
+  <style>
+    /* =======================
+       CONFIGURAÇÃO A4 / BASE
+       ======================= */
+    @page {
+      size: A4;
+      margin: 20mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: Roboto, Arial, sans-serif;
+      font-size: 11pt;
+      color: #262626;
+    }
+
+    body {
+      background: #f5f5f5;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 10px auto;
+      padding: 20mm;
+      background: #ffffff;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+        page-break-after: always;
+      }
+
+      .page:last-child {
+        page-break-after: auto;
+      }
+    }
+
+    /* ============
+       TIPOGRAFIA
+       ============ */
+    h1, h2, h3 {
+      margin: 0 0 8px 0;
+      font-weight: 700;
+      color: #1B3D77;
+    }
+
+    h1 {
+      font-size: 24pt;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      font-size: 16pt;
+      margin-top: 18px;
+    }
+
+    h3 {
+      font-size: 13pt;
+      margin-top: 14px;
+    }
+
+    p {
+      margin: 4px 0;
+      text-align: justify;
+      line-height: 1.4;
+    }
+
+    ul {
+      margin: 4px 0 4px 18px;
+      padding: 0;
+    }
+
+    /* ============
+       CABEÇALHO
+       ============ */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .logo {
+      max-height: 40px;
+    }
+
+    .header-right {
+      text-align: right;
+      font-size: 9pt;
+      color: #555;
+    }
+
+    /* ============
+       CAPA
+       ============ */
+    .cover {
+      padding: 0;
+    }
+
+    .cover-hero {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 260mm;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cover-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("/data/propostaPadraoFiles/image001.jpg") center center / cover no-repeat;
+      opacity: 0.85;
+      z-index: 0;
+    }
+
+    .cover-content {
+      position: relative;
+      z-index: 1;
+      padding: 25mm 25mm 20mm 25mm;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      justify-content: space-between;
+    }
+
+    .cover-title {
+      max-width: 70%;
+    }
+
+    .cover-title h1 {
+      color: #ffffff;
+      font-size: 26pt;
+      margin-bottom: 10px;
+    }
+
+    .cover-title p {
+      font-size: 12pt;
+      margin: 4px 0;
+    }
+
+    .cover-label {
+      font-weight: 700;
+    }
+
+    .cover-footer {
+      font-size: 10pt;
+      opacity: 0.9;
+    }
+
+    .cover-footer p {
+      margin: 2px 0;
+    }
+
+    /* ============
+       BLOCO INFO CLIENTE
+       ============ */
+    .info-block {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-left: 3px solid #1B3D77;
+      background: #f3f6fb;
+      font-size: 10pt;
+    }
+
+    .info-block strong {
+      display: inline-block;
+      min-width: 80px;
+    }
+
+    /* ============
+       TABELA DE CONTEÚDO (opcional)
+       ============ */
+    .toc-title {
+      font-size: 18pt;
+      color: #366091;
+      margin-bottom: 8px;
+    }
+
+    .toc-list {
+      margin-top: 8px;
+      font-size: 11pt;
+    }
+
+    .toc-list p {
+      margin: 2px 0;
+    }
+
+    /* ============
+       SEÇÕES
+       ============ */
+    .section {
+      margin-top: 10px;
+    }
+
+    .section-title-bar {
+      background: #1B3D77;
+      color: #ffffff;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+    }
+
+    .section-title-bar h2 {
+      margin: 0;
+      color: #ffffff;
+    }
+
+    /* ============
+       TABELAS
+       ============ */
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 8px 0;
+      font-size: 10pt;
+    }
+
+    th, td {
+      border: 1px solid #dddddd;
+      padding: 6px 8px;
+      text-align: left;
+    }
+
+    thead th {
+      background: #547DAE;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f3f3f3;
+    }
+
+    .table-center td, .table-center th {
+      text-align: center;
+    }
+
+    /* ============
+       DESTAQUES
+       ============ */
+    .highlight-box {
+      display: flex;
+      align-items: center;
+      margin: 8px 0;
+      padding: 8px 10px;
+      background: #f3f6fb;
+      border-left: 3px solid #1B3D77;
+    }
+
+    .highlight-icon {
+      margin-right: 10px;
+      flex: 0 0 auto;
+    }
+
+    .highlight-icon img {
+      width: 32px;
+      height: 32px;
+    }
+
+    .highlight-text b {
+      color: #1B3D77;
+    }
+
+    /* ============
+       ASSINATURAS / RODAPÉS
+       ============ */
+    .signature-block {
+      margin-top: 24px;
+      font-size: 10pt;
+    }
+
+    .signature-block p {
+      margin: 2px 0;
+    }
+
+    .signature-name {
+      font-weight: 700;
+      color: #1B3D77;
+    }
+
+    .signature-role {
+      font-style: italic;
+    }
+
+    .footer-note {
+      font-size: 9pt;
+      margin-top: 16px;
+      color: #555;
+    }
+
+    /* ============
+       PÁGINAS COM IMAGEM INTEIRA
+       ============ */
+    .full-image-page img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ==========================
+       CAPA
+       ========================== -->
+  <div class="page cover">
+    <div class="cover-hero">
+      <div class="cover-content">
+        <div class="cover-title">
+          <h1>PROPOSTA TÉCNICA</h1>
+          <p><span class="cover-label">Proposta:</span> {{numeroProposta}}</p>
+          <p><span class="cover-label">Cliente:</span> {{cliente}}</p>
+          <p><span class="cover-label">Data de emissão:</span> {{dataEmissao}}</p>
+          <p><span class="cover-label">Revisão:</span> 0</p>
+        </div>
+
+        <div class="cover-footer">
+          <p>{{solicitante}}</p>
+          <p><em>Solicitante</em></p>
+          <p>{{telSolicitante}}</p>
+          <p><a href="mailto:{{emailSolicitante}}" style="color:#ffffff;text-decoration:none;">{{emailSolicitante}}</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================
+       SUMÁRIO / APRESENTAÇÃO
+       ========================== -->
+  <div class="page page-break">
+    <div class="header">
+      <img class="logo" src="/data/propostaPadraoFiles/image020.png" alt="ISQ Brasil">
+      <div class="header-right">
+        <div>Proposta: {{numeroProposta}}</div>
+        <div>Cliente: {{cliente}}</div>
+        <div>Data: {{dataEmissao}}</div>
+      </div>
+    </div>
+
+    <h2 class="toc-title">Sumário</h2>
+
+    <div class="toc-list">
+      <p>O PROJETO .................................................. 5</p>
+      <p>OBJETIVO .................................................... 5</p>
+      <p>ESCOPO ....................................................... 5</p>
+      <p>METODOLOGIA ............................................. 5</p>
+      <p>ENTREGÁVEIS ............................................. 5</p>
+      <p>PREMISSAS ................................................ 5</p>
+      <p>FORA DE ESCOPO ....................................... 5</p>
+      <p>RESPONSABILIDADES ISQ .......................... 6</p>
+      <p>RESPONSABILIDADES DA CONTRATANTE ...... 6</p>
+      <p>SUBCONTRATAÇÕES ................................... 7</p>
+      <p>PRAZO DO CONTRATO ................................. 7</p>
+      <p>JORNADA DE TRABALHO .............................. 7</p>
+      <p>INVESTIMENTO ........................................... 8</p>
+      <p>GARANTIAS .................................................. 9</p>
+      <p>CONDIÇÕES GERAIS .................................. 10+</p>
+    </div>
+
+    <div class="info-block">
+      <p><strong>Cliente:</strong> {{cliente}}</p>
+      <p><strong>Proposta:</strong> {{numeroProposta}}</p>
+      <p><strong>Solicitante:</strong> {{solicitante}} &nbsp;|&nbsp; {{telSolicitante}} &nbsp;|&nbsp;
+        <a href="mailto:{{emailSolicitante}}">{{emailSolicitante}}</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- ==========================
+       O PROJETO / OBJETIVO / ESCOPO / METODOLOGIA / ENTREGÁVEIS / PREMISSAS / FORA DE ESCOPO
+       ========================== -->
+  <div class="page page-break">
+    <div class="header">
+      <img class="logo" src="/data/propostaPadraoFiles/image020.png" alt="ISQ Brasil">
+      <div class="header-right">
+        <div>O PROJETO</div>
+        <div>Proposta {{numeroProposta}}</div>
+      </div>
+    </div>
+
+    <div class="section section-title-bar">
+      <h2>O PROJETO</h2>
+    </div>
+
+    <div class="section">
+      <h3>Objetivo</h3>
+      <p>{{objetivo}}</p>
+    </div>
+
+    <div class="section">
+      <h3>Metodologia (Resumo)</h3>
+      <p>{{metodologiaIntro}}</p>
+      <p>{{metodologiaEtapas}}</p>
+    </div>
+
+    <div class="section">
+      <h3>Escopo</h3>
+      <p>{{escopo}}</p>
+    </div>
+
+    <div class="section">
+      <h3>Fora de Escopo</h3>
+      <p>{{foraEscopo}}</p>
+    </div>
+
+    <div class="section">
+      <h3>Entregáveis</h3>
+      <p>{{entregaveis}}</p>
+      <!-- caso queira manter exatamente como no original, você pode duplicar a linha abaixo:
+      <p>{{entregáveis}}</p> -->
+    </div>
+
+    <div class="section">
+      <h3>Premissas</h3>
+      <p>{premissas}</p>
+    </div>
+  </div>
+
+  <!-- ==========================
+       RESPONSABILIDADES / SUBCONTRATAÇÕES / PRAZOS
+       ========================== -->
+  <div class="page page-break">
+    <div class="header">
+      <img class="logo" src="/data/propostaPadraoFiles/image020.png" alt="ISQ Brasil">
+      <div class="header-right">
+        <div>Responsabilidades & Prazos</div>
+        <div>Proposta {{numeroProposta}}</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Responsabilidades ISQ</h2>
+      <p>{responsabilidadesIsq}</p>
+    </div>
+
+    <div class="section">
+      <h2>Responsabilidades da Contratante</h2>
+      <p>{responsabilidadesContratante}</p>
+    </div>
+
+    <div class="section">
+      <h2>Subcontratações</h2>
+      <p>
+        Considerado o atendimento com parte do efetivo subcontratado (MEI ou ME) com a
+        responsabilidade de todo trabalho do escopo sendo do ISQ Brasil. Para a integração e emissão
+        dos crachás destes profissionais estão sendo considerados a apresentação dos seguintes
+        documentos para o processo de integração:
+      </p>
+      <ul>
+        <li>Cartão CNPJ ou MEI do profissional;</li>
+        <li>Contrato de prestação de serviço com o ISQ Brasil;</li>
+        <li>ASO válido;</li>
+        <li>NR33 e 35.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>Prazo do Contrato</h2>
+      <div class="highlight-box">
+        <div class="highlight-icon">
+          <img src="/data/propostaPadraoFiles/image008.png" alt="Ícone calendário">
+        </div>
+        <div class="highlight-text">
+          <p><b>{prazoContrato}</b></p>
+          <p>Prazo iniciando após a assinatura do contrato por ambas as empresas.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Jornada de Trabalho</h2>
+      <div class="highlight-box">
+        <div class="highlight-icon">
+          <img src="/data/propostaPadraoFiles/image008.png" alt="Ícone relógio">
+        </div>
+        <div class="highlight-text">
+          <p><b>{jornadaTrabalho}</b></p>
+          <p>Prazo iniciando após a assinatura do contrato por ambas as empresas.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <p>
+        O prazo para a execução deste serviço é de {prazoExecução}, contemplando {diasMob} de mobilização.
+        O prazo do contrato se inicia após o recebimento do contrato assinado por ambas as empresas.
+      </p>
+      <p>
+        Após o recebimento do contrato formalizado pela Contratante, o ISQ terá um prazo de até sete dias
+        úteis para a análise do documento.
+      </p>
+    </div>
+  </div>
+
+  <!-- ==========================
+       INVESTIMENTO / CONDIÇÕES DE PAGAMENTO
+       ========================== -->
+  <div class="page page-break">
+    <div class="header">
+      <img class="logo" src="/data/propostaPadraoFiles/image020.png" alt="ISQ Brasil">
+      <div class="header-right">
+        <div>Investimento</div>
+        <div>Proposta {{numeroProposta}}</div>
+      </div>
+    </div>
+
+    <div class="section section-title-bar">
+      <h2>Investimento</h2>
+    </div>
+
+    <p>Para o presente escopo o investimento proposto está indicado na tabela abaixo.</p>
+
+    <table class="table-center">
+      <thead>
+        <tr>
+          <th>Descrição</th>
+          <th>Valor</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{servicoDesc}</td>
+          <td>{valor}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="section">
+      <h3>Condições de Pagamento</h3>
+      <p>
+        (Insira aqui as condições de pagamento ou utilize os gráficos/imagens abaixo, conforme o padrão interno.)
+      </p>
+
+      <!-- Se quiser manter os três blocos com imagens como no original -->
+      <div style="display:flex; gap:6px; margin-top:8px; justify-content:space-between; flex-wrap:wrap;">
+        <img src="/data/propostaPadraoFiles/image009.png" alt="Condição de pagamento 1" style="flex:1 1 30%; max-width:32%;">
+        <img src="/data/propostaPadraoFiles/image010.png" alt="Condição de pagamento 2" style="flex:1 1 30%; max-width:32%;">
+        <img src="/data/propostaPadraoFiles/image011.png" alt="Condição de pagamento 3" style="flex:1 1 30%; max-width:32%;">
+      </div>
+
+      <div style="margin-top:10px;">
+        <img src="/data/propostaPadraoFiles/image012.png" alt="Detalhes financeiros" style="max-width:60%; height:auto;">
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================
+       GARANTIAS
+       ========================== -->
+  <div class="page page-break">
+    <div class="header">
+      <img class="logo" src="/data/propostaPadraoFiles/image020.png" alt="ISQ Brasil">
+      <div class="header-right">
+        <div>Garantias</div>
+        <div>Proposta {{numeroProposta}}</div>
+      </div>
+    </div>
+
+    <!-- Imagem de topo (capacete) como faixa ilustrativa -->
+    <div class="full-image-page" style="margin-bottom:12px;">
+      <img src="/data/propostaPadraoFiles/image014.jpg" alt="Imagem ilustrativa de segurança">
+    </div>
+
+    <div class="section section-title-bar">
+      <h2>Garantias</h2>
+    </div>
+
+    <div class="section">
+      <p>
+        O ISQ BRASIL possui Seguro de responsabilidade civil e operações no âmbito das atividades
+        escopo desta proposta de até R$ 7.500.000,00.
+      </p>
+      <p>
+        O estudo de engenharia, assim como os resultados encontrados, são auditados pelo nosso rigoroso
+        sistema de gestão da qualidade.
+      </p>
+      <p>
+        Na expectativa de que a presente proposta vá atender aos interesses da CONTRATANTE colocamo-nos
+        à disposição de V.S.as para quaisquer esclarecimentos que se fizerem necessários.
+      </p>
+      <p>
+        <strong>
+          Caso nossa empresa seja contratada as notas abaixo devem ser consideradas na relação contratual
+          uma vez que foram adotadas para determinação dos preços, mesmo que o contrato contenha itens
+          diferentes do previsto nesta proposta.
+        </strong>
+      </p>
+      <p>
+        <strong>
+          Caso o cliente tenha divergências sobre o conteúdo desta proposta solicitamos que nos comunique
+          formalmente para que seja avaliada a possibilidade de alteração que poderá ou não resultar em
+          alteração dos preços informados aqui ou em planilha de preços distinta.
+        </strong>
+      </p>
+      <p>
+        O ISQ Brasil está certiﬁcado segundo as normas ISO 9001:2008, ISO 14001 e ISO 45001, o que
+        expressa a consistência de seus processos e a qualidade dos serviços ofertados, com padrões
+        elevados de atendimento aos requisitos de meio ambiente, saúde e segurança.
+      </p>
+      <p>
+        Além disso o ISQ é a primeira empresa de Engenharia e Inspeção do Brasil a obter o selo GPTW
+        (Great Place to Work), reafirmando o nosso compromisso com a construção de um ambiente de trabalho
+        feliz, diverso e inovador.
+      </p>
+
+      <div style="margin-top:10px;">
+        <img src="/data/propostaPadraoFiles/image015.png" alt="Certificações e selo GPTW" style="max-width:60%; height:auto;">
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================
+       CONDIÇÕES GERAIS (páginas como imagem inteira)
+       ========================== -->
+  <div class="page page-break full-image-page">
+    <img src="/data/propostaPadraoFiles/image016.jpg" alt="Condições gerais - página 1">
+  </div>
+
+  <div class="page page-break full-image-page">
+    <img src="/data/propostaPadraoFiles/image017.jpg" alt="Condições gerais - página 2">
+  </div>
+
+  <div class="page page-break full-image-page">
+    <img src="/data/propostaPadraoFiles/image018.jpg" alt="Condições gerais - página 3">
+  </div>
+
+  <!-- ==========================
+       PÁGINA FINAL / ASSINATURAS
+       ========================== -->
+  <div class="page page-break">
+    <div class="header">
+      <img class="logo" src="/data/propostaPadraoFiles/image020.png" alt="ISQ Brasil">
+      <div class="header-right">
+        <div>Conclusão</div>
+        <div>Proposta {{numeroProposta}}</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <p>
+        A ISQ Brasil agradece a oportunidade de apresentar esta proposta e permanece à disposição
+        para quaisquer esclarecimentos adicionais.
+      </p>
+    </div>
+
+    <div class="signature-block">
+      <p class="signature-name">{analistaResponsavel}</p>
+      <p class="signature-role">Responsável comercial</p>
+      <p><a href="mailto:{emailAnalista}">{emailAnalista}</a> &nbsp;|&nbsp; {telAnalista}</p>
+    </div>
+
+    <div class="signature-block">
+      <p class="signature-name">{tecnicoResponsavel}</p>
+      <p class="signature-role">Responsável técnico</p>
+      <p><a href="mailto:{emailTecnico}">{emailTecnico}</a> &nbsp;|&nbsp; {telTecnico}</p>
+    </div>
+
+    <div class="footer-note">
+      <p>
+        ISQ Brasil – Engenharia e Inspeção<br>
+        (Endereço, CNPJ e demais dados corporativos, conforme padrão institucional)
+      </p>
+    </div>
+  </div>
+
+</body>
+</html>

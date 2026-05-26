@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Proposta Técnica</title>
+  <link rel="stylesheet" href="../css/stylesProposal.css" />
+</head>
+
+<body>
+
+  <!-- CAPA -->
+  <section class="page cover" style="background-image: url('proposta_padrao_arquivos/image001.jpg');">
+    <div class="cover-content">
+      <p class="cover-label">
+        <strong>PROPOSTA TÉCNICA:</strong> {{numeroProposta}}
+      </p>
+      <p><strong>CLIENTE:</strong> {{cliente}}</p>
+      <p><strong>DATA DE EMISSÃO:</strong> {{dataEmissao}}</p>
+      <p>REVISÃO: 0</p>
+    </div>
+  </section>
+
+  <!-- SOLICITANTE -->
+  <section class="page dark">
+    <div class="contact">
+      <p class="name">{{solicitante}}</p>
+      <p class="role">Solicitante</p>
+      <p class="small">{{telSolicitante}}</p>
+      <p class="small">
+        <a href="mailto:{{emailSolicitante}}">{{emailSolicitante}}</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- SUMÁRIO -->
+  <section class="page">
+    <img src="proposta_padrao_arquivos/image002.jpg" class="full-width" alt="" />
+
+    <nav class="toc">
+      <a href="#projeto">O PROJETO</a>
+      <a href="#objetivo">OBJETIVO</a>
+      <a href="#escopo">ESCOPO</a>
+      <a href="#metodologia">METODOLOGIA</a>
+      <a href="#entregaveis">ENTREGÁVEIS</a>
+      <a href="#premissas">PREMISSAS</a>
+      <a href="#fora-escopo">FORA DE ESCOPO</a>
+      <a href="#investimento">INVESTIMENTO</a>
+    </nav>
+  </section>
+
+  <!-- CONTEÚDO -->
+  <section class="page">
+    <header id="projeto" class="section-header"
+      style="background-image:url('proposta_padrao_arquivos/image007.jpg')">
+      <h1>O PROJETO</h1>
+    </header>
+
+    <h2 id="objetivo">OBJETIVO</h2>
+    <p>{{objetivo}}</p>
+
+    <h2 id="escopo">ESCOPO</h2>
+    <p>{{escopo}}</p>
+
+    <h2 id="metodologia">METODOLOGIA</h2>
+    <p>{{metodologiaIntro}}</p>
+    <p>{{metodologiaEtapas}}</p>
+
+    <h2 id="entregaveis">ENTREGÁVEIS</h2>
+    <p>{{entregaveis}}</p>
+
+    <h2 id="premissas">PREMISSAS</h2>
+    <p>{{premissas}}</p>
+
+    <h2 id="fora-escopo">FORA DE ESCOPO</h2>
+    <p>{{foraEscopo}}</p>
+  </section>
+
+  <!-- INVESTIMENTO -->
+  <section class="page">
+    <h2 id="investimento">INVESTIMENTO</h2>
+
+    <table class="pricing">
+      <thead>
+        <tr>
+          <th>Descrição</th>
+          <th>Valor</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{{servicoDesc}}</td>
+          <td>{{valor}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</body>
+</html>
+

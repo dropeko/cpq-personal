@@ -1,0 +1,498 @@
+<!-- Duração do serviço -->
+<div class="summary" id="serviceDaysCard" hidden>
+  <h3>
+    <img class="ico ico-18" src="assets/icons/time.svg" alt="">
+    <span>Duração do serviço</span>
+  </h3>
+  <div id="serviceDaysContent"></div>
+</div>
+
+<!-- Resumo de mão de obra + botão de detalhes -->
+<div class="summary" id="summary" hidden>
+  <div class="card-head" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+    <h3 style="margin:0;display:flex;align-items:center;gap:10px">
+      <img class="ico ico-18" src="assets/icons/people.svg" alt="">
+      <span>Resumo de mão de obra</span>
+    </h3>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button id="btnPriceDetails" class="btn ghost sm" type="button" hidden aria-controls="priceDetails" aria-expanded="false">Ver detalhes</button>
+      <button id="btnLaborCharges" class="btn ghost sm" type="button" hidden aria-controls="laborChargesModal" aria-expanded="false" aria-haspopup="dialog">Encargos trabalhistas</button>
+    </div>
+  </div>
+  <div id="summaryTable"></div>
+  <!-- Painel colapsável preenchido pelo calc.js -->
+  <div id="priceDetails" hidden></div>
+</div>
+
+<!-- Modal: Encargos trabalhistas -->
+<div id="laborChargesModal" class="modal" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="laborChargesTitle">
+    <header>
+      <h3 id="laborChargesTitle" style="margin:0">
+        <img class="ico ico-18" src="assets/icons/percent.svg" alt="">
+        <span>Encargos trabalhistas</span>
+      </h3>
+      <button class="btn sm" id="laborChargesClose" type="button" aria-label="Fechar">Fechar</button>
+    </header>
+    <div class="content">
+      <div class="charges-config-row">
+        <div class="charges-config-field">
+          <span>Total aplicado no calculo</span>
+          <strong id="laborChargesAppliedPct">0,00%</strong>
+        </div>
+        <div class="muted">O calculo utiliza o total final da tabela abaixo sobre a mao de obra CLT. Os subtotais e o total sao recalculados automaticamente.</div>
+      </div>
+      <div class="muted" style="margin-bottom:6px">Tabela de encargos trabalhistas aplicados a mao de obra CLT.</div>
+      <table class="charges-table">
+        <thead>
+          <tr>
+            <th>Grupos</th>
+            <th>Discriminacao</th>
+            <th>%</th>
+            <th>Valor (R$)</th>
+            <th>Conta controle</th>
+          </tr>
+        </thead>
+        <tbody id="laborChargesTableBody">
+          <tr>
+            <td>A</td>
+            <td>INSS</td>
+            <td>20,00%</td>
+            <td class="charge-value" data-charge-pct="20">-</td>
+            <td>3.01.01.02.0001</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>SESI ou SESC</td>
+            <td>1,50%</td>
+            <td class="charge-value" data-charge-pct="1.5">-</td>
+            <td>3.01.01.02.0001</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>SENAI ou SENAC</td>
+            <td>1,00%</td>
+            <td class="charge-value" data-charge-pct="1">-</td>
+            <td>3.01.01.02.0001</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>INCRA</td>
+            <td>0,20%</td>
+            <td class="charge-value" data-charge-pct="0.2">-</td>
+            <td>3.01.01.02.0001</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>SALARIO EDUCACAO</td>
+            <td>2,50%</td>
+            <td class="charge-value" data-charge-pct="2.5">-</td>
+            <td>3.01.01.02.0001</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>SEGURO ACIDENTE DO TRABALHO</td>
+            <td>1,00%</td>
+            <td class="charge-value" data-charge-pct="1">-</td>
+            <td>3.01.01.02.0001</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>FGTS</td>
+            <td>8,00%</td>
+            <td class="charge-value" data-charge-pct="8">-</td>
+            <td>3.01.01.02.0002</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>SEBRAE</td>
+            <td>0,60%</td>
+            <td class="charge-value" data-charge-pct="0.6">-</td>
+            <td>3.01.01.02.0001</td>
+          </tr>
+          <tr class="charges-subtotal">
+            <td colspan="2">Subtotal A</td>
+            <td>34,80%</td>
+            <td class="charge-value" data-charge-pct="34.8">-</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>B</td>
+            <td>FERIAS</td>
+            <td>8,33%</td>
+            <td class="charge-value" data-charge-pct="8.33">-</td>
+            <td>3.01.01.01.0009</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>ADICIONAL DE FERIAS</td>
+            <td>2,77%</td>
+            <td class="charge-value" data-charge-pct="2.77">-</td>
+            <td>3.01.01.01.0009</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>DECIMO TERCEIRO SALARIO</td>
+            <td>8,33%</td>
+            <td class="charge-value" data-charge-pct="8.33">-</td>
+            <td>3.01.01.01.0010</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>FERIADOS/DIAS SANTOS</td>
+            <td>3,58%</td>
+            <td class="charge-value" data-charge-pct="3.58">-</td>
+            <td>3.01.01.01.0014</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>LICENCA PATERNIDADE</td>
+            <td>0,08%</td>
+            <td class="charge-value" data-charge-pct="0.08">-</td>
+            <td>3.01.01.01.0002</td>
+          </tr>
+          <tr class="charges-subtotal">
+            <td colspan="2">Subtotal B</td>
+            <td>23,09%</td>
+            <td class="charge-value" data-charge-pct="23.09">-</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>C</td>
+            <td>AVISO PREVIO</td>
+            <td>5,81%</td>
+            <td class="charge-value" data-charge-pct="5.81">-</td>
+            <td>3.01.01.01.0007</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>DEPOSITO RESCISAO DE CONTRATO</td>
+            <td>2,41%</td>
+            <td class="charge-value" data-charge-pct="2.41">-</td>
+            <td>3.01.01.01.0007</td>
+          </tr>
+          <tr class="charges-subtotal">
+            <td colspan="2">Subtotal C</td>
+            <td>8,22%</td>
+            <td class="charge-value" data-charge-pct="8.22">-</td>
+            <td></td>
+          </tr>
+          <tr class="charges-section">
+            <td>INCIDENCIAS CUMULATIVAS</td>
+            <td>GRUPO A X GRUPO B</td>
+            <td>4,14%</td>
+            <td class="charge-value" data-charge-pct="4.14">-</td>
+            <td>3.01.01.01.0013</td>
+          </tr>
+          <tr class="charges-subtotal">
+            <td colspan="2">Total das incidencias cumulativas</td>
+            <td>4,14%</td>
+            <td class="charge-value" data-charge-pct="4.14">-</td>
+            <td></td>
+          </tr>
+          <tr class="charges-total">
+            <td colspan="2">TOTAL DOS ENCARGOS</td>
+            <td>70,25%</td>
+            <td class="charge-value" data-charge-pct="70.25">-</td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <footer>
+      <div class="muted">Edite os percentuais dos itens. O valor aplicado no calculo e sempre o total final da tabela.</div>
+      <div class="modal-actions-inline">
+        <button class="btn ghost" id="laborChargesReset" type="button">Restaurar padrao</button>
+        <button class="btn" id="laborChargesCloseFooter" type="button">Fechar</button>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- Custos logísticos -->
+<div class="summary" id="logisticsCard" hidden>
+  <h3>
+    <img class="ico ico-18" src="assets/icons/van.svg" alt="">
+    <span>Custos logísticos (por função)</span>
+  </h3>
+  <div id="logSummary"></div>
+</div>
+
+<!-- Logística Geral do Projeto -->
+<div class="summary" id="generalLogisticsCard">
+  <div class="card-head" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+    <h3 style="margin:0;display:flex;align-items:center;gap:10px">
+      <img class="ico ico-18" src="assets/icons/van.svg" alt="">
+      <span>Logística Geral do Projeto</span>
+    </h3>
+    <button id="openGeneralLogisticsBtn" class="btn sm ghost" type="button">Gerenciar</button>
+  </div>
+  <div id="generalLogisticsSummary">
+    <div class="muted">Nenhum item de logística geral adicionado.</div>
+  </div>
+  <div class="lg-total muted" style="text-align:right; margin-top: 8px;" hidden>
+    Total: <b>R$ <span id="generalLogisticsTotal">0,00</span></b>
+  </div>
+</div>
+
+<div class="summary" id="otherCostsCard">
+  <div class="card-head" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+    <h3>
+      <img class="ico ico-18" src="assets/icons/checkbook.svg" alt="">
+      <span>Outros custos do projeto</span>
+    </h3>
+    <button id="btnOtherCostsDetails" class="btn ghost sm" type="button" hidden aria-controls="otherCostsDetails" aria-expanded="false">Ver detalhes ▼</button>
+  </div>
+
+  <!-- Barra de açes (inclui botão de Kit) -->
+
+  <!-- <div class="oc-search-wrap" style="position:relative;margin-bottom:8px">
+              <input id="oc_search" type="text" placeholder="Buscar item ou kit..." />
+              <div id="oc_search_results" hidden style="position:absolute;left:0;right:0;top:36px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.08);max-height:260px;overflow:auto;z-index:30">
+              </div>
+            </div> -->
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+    <button class="btn" id="oc_addRow">Adicionar linha</button>
+    <button class="btn" id="oc_addKit">Adicionar kit de técnica</button>
+    <button class="btn" id="oc_clear">Limpar</button>
+  </div>
+
+  <!-- Grade de seleção de Kits -->
+  <table class="oc-table" id="oc_kit_table" style="margin-bottom:12px; table-layout: fixed; width: 100%;">
+    <thead>
+      <tr>
+        <th style="text-align:left; width: auto;">Kit de Técnica</th>
+        <th style="width:110px; text-align: center;">ISQ/Ter</th>
+
+        <th style="width:80px; text-align: center;">Qtd</th>
+        <th style="width:130px; text-align:right">Preço unit. (R$)</th>
+        <th style="width:130px; text-align:right">Subtotal (R$)</th>
+        <th style="width:80px;"></th>
+      </tr>
+    </thead>
+    <tbody id="oc_kit_tbody"></tbody>
+  </table>
+
+  <table id="oc_table" class="oc-table" style="table-layout: fixed; width: 100%;">
+    <thead>
+      <tr>
+        <th style="text-align:left; width: 140px;">Categoria</th>
+        <th style="text-align:left; width: auto;">Item</th>
+        <th style="width:110px; text-align: center;">ISQ/Ter</th>
+
+        <th style="width:80px; text-align: center;">Qtd</th>
+        <th style="width:130px; text-align:right">Preço unit. (R$)</th>
+        <th style="width:130px; text-align:right">Subtotal (R$)</th>
+        <th style="width:80px;"></th>
+      </tr>
+    </thead>
+    <tbody id="oc_tbody"></tbody>
+    <tfoot>
+      <tr>
+        <td colspan="5" style="text-align:right"><b>Total</b></td>
+        <td style="text-align:right"><b><span id="oc_total">0,00</span></b></td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+
+  <div style="display:flex;align-items:center;gap:8px;margin:12px 0 8px;">
+    <h4 style="margin:0;">Rateio (soma em Outros Custos)</h4>
+    <span style="flex:1;"></span>
+    <button class="btn" id="rateio_addRow" type="button">Adicionar rateio</button>
+  </div>
+  <table id="rateio_table" class="oc-table" style="table-layout: fixed; width: 100%;">
+    <thead>
+      <tr>
+        <th style="text-align:left;">Descrição</th>
+        <th style="width:150px; text-align:right">Valor (R$)</th>
+        <th style="width:80px;">Ações</th>
+      </tr>
+    </thead>
+    <tbody id="rateio_tbody"></tbody>
+    <tfoot>
+      <tr>
+        <td style="text-align:right"><b>Total rateio</b></td>
+        <td style="text-align:right"><b><span id="rateio_total">0,00</span></b></td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+  <!-- Detalhes expandaveis -->
+  <div id="otherCostsDetails" hidden></div>
+</div>
+
+<!-- Resumo final do projeto (DASHBOARD) -->
+<div class="summary" id="finalTotalsCard">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+    <h3 style="margin:0;display:flex;align-items:center;gap:10px">
+      <img class="ico ico-18" src="assets/icons/clipboard-check.svg" alt="">
+      <span>Resumo final do projeto</span>
+    </h3>
+    <div style="display:flex;align-items:center;gap:8px">
+      <button class="btn ghost sm" id="ft_accounts_btn" type="button" aria-controls="accountControlModal" aria-expanded="false" aria-haspopup="dialog">
+        Contas controle
+      </button>
+      <button class="btn ghost sm" id="ft_toggle" type="button" aria-controls="ft_details_wrap" aria-expanded="false">
+        Ver detalhes
+      </button>
+    </div>
+  </div>
+
+  <!-- Dashboard compacto (sempre visível) -->
+  <div class="dash">
+    <div class="pie" id="ft_dash_main"></div>
+    <ul class="legend" id="ft_dash_legend">
+      <li><span class="swatch" data-c="0"></span>Mão de obra <b>R$ <span id="ft_labor">0,00</span></b></li>
+      <li><span class="swatch" data-c="1"></span>Logística Individual <b>R$ <span id="ft_log">0,00</span></b></li>
+      <li><span class="swatch" data-c="2"></span>Logística Geral <b>R$ <span id="ft_general_log">0,00</span></b></li>
+      <li><span class="swatch" data-c="3"></span>Outros custos <b>R$ <span id="ft_other">0,00</span></b></li>
+      <li class="total">Total <b>R$ <span id="ft_total">0,00</span></b></li>
+    </ul>
+  </div>
+
+  <!-- Detalhes -->
+  <div id="ft_details_wrap" hidden>
+    <table class="summary" id="ft_details" style="margin-top:10px">
+      <tbody id="ft_details_body"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Modal: Distribuicao por conta controle -->
+<div id="accountControlModal" class="modal" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="accountControlTitle">
+    <header>
+      <h3 id="accountControlTitle" style="margin:0">
+        <img class="ico ico-18" src="assets/icons/clipboard-check.svg" alt="">
+        <span>Distribuicao por conta controle</span>
+      </h3>
+      <button class="btn sm" id="accountControlClose" type="button" aria-label="Fechar">Fechar</button>
+    </header>
+    <div class="content">
+      <div class="muted" style="margin-bottom:6px">Distribuicao dos custos do projeto por conta controle.</div>
+      <table class="account-table">
+        <thead>
+          <tr>
+            <th>Conta controle</th>
+            <th>Codigo</th>
+            <th style="text-align:right">Valor (R$)</th>
+            <th style="text-align:right">%</th>
+          </tr>
+        </thead>
+        <tbody id="accountControlBody"></tbody>
+      </table>
+    </div>
+    <footer>
+      <div class="muted">Somente contas com valor sao listadas.</div>
+      <div style="display:flex;align-items:center;gap:12px;justify-content:flex-end;">
+        <div><b>Total:</b> R$ <span id="accountControlTotal">0,00</span></div>
+        <button class="btn" id="accountControlCloseFooter" type="button">Fechar</button>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- Custo de Venda -->
+<div class="summary" id="saleCostCard">
+  <h3>
+    <img class="ico ico-18" src="assets/icons/tag.svg" alt="">
+    <span>Cálculo do custo de venda</span>
+  </h3>
+  <table class="summary" style="margin:0">
+    <tbody>
+      <tr>
+        <td style="text-align:left">Custo direto ISQ (Mão de obra + Outros custos)</td>
+        <td style="text-align:right"><span id="sc_direct">0,00</span></td>
+      </tr>
+      <tr>
+        <td style="text-align:left">Custo indireto (Logística)</td>
+        <td style="text-align:right"><span id="sc_indirect">0,00</span></td>
+      </tr>
+      <tr>
+        <td style="text-align:left">
+          BDI ISQ (<span id="sc_bdi_isq_pct">0,00</span>%)
+          <button class="btn sm" id="sc_edit_bdi_isq" type="button" style="margin-left:6px">Editar BDI ISQ</button>
+        </td>
+        <td style="text-align:right"><span id="sc_bdi_isq_val">0,00</span></td>
+      </tr>
+      <tr>
+        <td style="text-align:left">
+          BDI Terceiros (<span id="sc_bdi_ter_pct">0,00</span>%)
+          <button class="btn sm" id="sc_edit_bdi_ter" type="button" style="margin-left:6px">Editar BDI Terceiros</button>
+        </td>
+        <td style="text-align:right"><span id="sc_bdi_ter_val">0,00</span></td>
+      </tr>
+      <tr>
+        <td style="text-align:left">
+          Recuperacao de PIS/COFINS (itens elegiveis)
+          <button class="btn ghost sm" id="sc_pis_detail_btn" type="button" aria-controls="sc_pis_detail_row" aria-expanded="false">Ver detalhes</button>
+        </td>
+        <td style="text-align:right"><span id="sc_pis_recovery">0,00</span></td>
+      </tr>
+      <tr id="sc_pis_detail_row" hidden>
+        <td colspan="2">
+          <div id="sc_pis_detail" class="muted">
+            <p>O crédito reduz o custo líquido dos itens que geram recuperação de PIS/COFINS. Os valores do quadro já consideram esse abatimento.</p>
+            <p><b>Base aplicada:</b> R$ <span id="sc_pis_base">0,00</span> (MO PJ: R$ <span id="sc_pis_base_labor">0,00</span>; Logística/desloc.: R$ <span id="sc_pis_base_logistics">0,00</span>; Logística geral: R$ <span id="sc_pis_base_general">0,00</span>; Materiais/equip/EPIs/serviços: R$ <span id="sc_pis_base_other">0,00</span>). Alíquota: <span id="sc_pis_rate">0,00</span>%. Crédito considerado: R$ <span id="sc_pis_credit">0,00</span>.</p>
+            <p><b>Com crédito:</b> Mão de obra PJ com NF vinculada ao serviço, aluguel ou depreciação de equipamentos, EPIs obrigatórios, materiais/serviços auxiliares relevantes, combustível e locação de veículos, deslocamentos técnicos, hospedagem e passagens.</p>
+            <p><b>Sem crédito:</b> Mão de obra CLT (salários/encargos) e benefícios de pessoal como seguros ou saúde.</p>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td style="text-align:left">
+          Taxa de portal
+          <input id="sc_portal_pct" type="number" step="0.01" min="0" value="0" style="width:90px;margin-left:6px"> %
+        </td>
+        <td style="text-align:right"><span id="sc_portal_val">0,00</span></td>
+      </tr>
+      <tr>
+        <td style="text-align:left"><b>Total da venda</b></td>
+        <td style="text-align:right"><b><span id="sc_total">0,00</span></b></td>
+      </tr>
+
+    </tbody>
+  </table>
+  <div id="pricingModeBox" style="margin-top:12px;border:1px dashed var(--line);border-radius:10px;padding:12px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;flex:1;min-width:240px;">
+      <label class="chip">
+        <input type="radio" name="pricingMode" id="pricingModeFixed" value="fixed" checked> Preço fechado
+      </label>
+      <label class="chip">
+        <input type="radio" name="pricingMode" id="pricingModeDaily" value="daily"> Diária
+      </label>
+      <label id="pricingDaysGroup" style="display:flex;gap:6px;align-items:center;" hidden>
+        <span class="muted">Nº de diárias</span>
+        <input id="pricingDaysInput" type="number" min="0.01" step="0.01" value="1" style="width:100px;">
+      </label>
+    </div>
+    <div style="min-width:200px;">
+      <div class="muted">Valor total</div>
+      <div style="font-size:20px;font-weight:700;">R$ <span id="pricingModeTotal">0,00</span></div>
+      <div class="muted-s" id="pricingModeHint">Preço fechado usando o total calculado.</div>
+    </div>
+  </div>
+  <div class="kpi-cards" id="sc_margin_cards">
+    <div class="kpi-card">
+      <div class="kpi-label">Margem bruta desejada</div>
+      <div class="kpi-value" id="sc_margin_target">28,00%</div>
+    </div>
+    <div class="kpi-card" id="sc_margin_obt_card">
+      <div class="kpi-label">Margem bruta obtida</div>
+      <div class="kpi-value" id="sc_margin_obt">0,00%</div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+

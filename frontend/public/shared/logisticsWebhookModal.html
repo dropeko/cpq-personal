@@ -1,0 +1,52 @@
+<div class="panel" role="dialog" aria-modal="true" aria-labelledby="logisticsWebhookTitle">
+  <header>
+    <h3 id="logisticsWebhookTitle">
+      <img class="ico ico-18" src="assets/icons/van.svg" alt="">
+      <span>Consulta logistica</span>
+    </h3>
+    <button class="btn sm" id="logisticsWebhookClose" type="button">Fechar</button>
+  </header>
+
+  <div class="content">
+    <fieldset>
+      <legend>Parametros</legend>
+      <div class="logistics-webhook-grid">
+        <div>
+          <label class="muted" for="logisticsOrigemCidade">Origem cidade</label>
+          <input id="logisticsOrigemCidade" type="text" placeholder="Cidade de origem" />
+        </div>
+        <div>
+          <label class="muted" for="logisticsDestinoCidade">Destino cidade</label>
+          <input id="logisticsDestinoCidade" type="text" placeholder="Cidade de destino" />
+        </div>
+        <div>
+          <label class="muted" for="logisticsDataIda">Data ida</label>
+          <input id="logisticsDataIda" type="date" />
+        </div>
+        <div>
+          <label class="muted" for="logisticsDataVolta">Data volta</label>
+          <input id="logisticsDataVolta" type="date" />
+        </div>
+        <div>
+          <label class="muted" for="logisticsOrigemAeroporto">Origem aeroporto</label>
+          <input id="logisticsOrigemAeroporto" type="text" placeholder="Aeroporto de origem" />
+        </div>
+        <div>
+          <label class="muted" for="logisticsDestinoAeroporto">Destino aeroporto</label>
+          <input id="logisticsDestinoAeroporto" type="text" placeholder="Aeroporto de destino" />
+        </div>
+      </div>
+    </fieldset>
+
+    <div id="logisticsWebhookStatus" class="muted logistics-webhook-status" hidden aria-live="polite"></div>
+    <div id="logisticsWebhookResult" class="logistics-webhook-result" aria-live="polite"></div>
+  </div>
+
+  <footer>
+    <div class="muted">O resultado será exibido aqui.</div>
+    <div style="display:flex;gap:8px">
+      <button class="btn" id="logisticsWebhookCancel" type="button">Cancelar</button>
+      <button class="btn primary" id="logisticsWebhookSubmit" type="button">Consultar</button>
+    </div>
+  </footer>
+</div>

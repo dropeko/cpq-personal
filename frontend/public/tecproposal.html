@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Proposta técnica - smartCPQ</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="proposal-page">
+  <div class="shell">
+    <div id="sidebar-container"></div>
+
+    <main class="content">
+      <header class="page-header" id="page-header"></header>
+
+      <div class="wrap card">
+        <header class="proposal-head">
+          <div class="title-block">
+            <p class="eyebrow">Gerador de proposta</p>
+            <h1>Proposta técnica/comercial</h1>
+            <span class="sub">Monte rapidamente o documento no padr&atilde;o do template e exporte em PDF.</span>
+          </div>
+          <div class="action-stack">
+            <select id="proposalPatternSelect" class="proposal-pattern-select" aria-label="Selecionar padr&atilde;o da proposta">
+              <option value="">Carregando padr&otilde;es...</option>
+            </select>
+            <button class="btn" id="applyDefaults" type="button">Aplicar padr&atilde;o</button>
+            <button class="btn primary" id="downloadPdf" type="button">Exportar PDF</button>
+          </div>
+        </header>
+
+        <div class="proposal-layout">
+          <section class="form-panel">
+            <div class="proposal-form-group">
+              <h2 class="proposal-form-section-title">1 O ISQ</h2>
+
+              <div class="form-section">
+                <div class="section-header">
+                  <h3>Identifica&ccedil;&atilde;o</h3>
+                  <p class="muted">Dados principais do neg&oacute;cio e contato do solicitante.</p>
+                </div>
+                <div class="field-grid two">
+                  <label class="field">
+                    <span>T&iacute;tulo do neg&oacute;cio</span>
+                    <input data-field="businessTitle" placeholder="T&iacute;tulo do neg&oacute;cio" />
+                  </label>
+                  <label class="field">
+                    <span>Tipo de proposta</span>
+                    <select data-field="proposalType">
+                      <option value="tecnica">T&eacute;cnica</option>
+                      <option value="comercial">Comercial</option>
+                      <option value="tecnica comercial">T&eacute;cnica comercial</option>
+                    </select>
+                  </label>
+                  <div class="field field-full proposal-cover-picker-field">
+                    <span>Capa da proposta</span>
+                    <div class="cover-picker" id="coverPicker">
+                      <button class="cover-picker-trigger" id="coverPickerTrigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+                        <span class="cover-picker-trigger-content">
+                          <img id="coverPickerTriggerPreview" alt="Preview da capa selecionada" />
+                          <span id="coverPickerTriggerLabel">Carregando capas...</span>
+                        </span>
+                        <span class="cover-picker-trigger-arrow" aria-hidden="true">&#9662;</span>
+                      </button>
+                      <div class="cover-picker-menu" id="coverPickerMenu" role="listbox" hidden></div>
+                    </div>
+                  </div>
+                  <label class="field">
+                    <span>Cliente</span>
+                    <input data-field="clientName" placeholder="Nome do cliente" disabled />
+                  </label>
+                  <label class="field">
+                    <span>Solicitante</span>
+                    <input data-field="solicitante" placeholder="Nome do solicitante" />
+                  </label>
+                  <label class="field">
+                    <span>Telefone do solicitante</span>
+                    <input data-field="solicitantePhone" placeholder="(00) 00000-0000" />
+                  </label>
+                  <label class="field">
+                    <span>Email do solicitante</span>
+                    <input data-field="solicitanteEmail" type="email" placeholder="contato@cliente.com" />
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-section">
+                <div class="section-header">
+                  <h3>Equipe respons&aacute;vel</h3>
+                  <p class="muted">Selecione da lista ou use "Outro" para informar e editar manualmente.</p>
+                </div>
+                <div class="field-grid two">
+                  <label class="field">
+                    <span>Analista respons&aacute;vel</span>
+                    <select id="analystSelect"></select>
+                  </label>
+                  <label class="field">
+                    <span>Nome do analista</span>
+                    <input data-field="analista" placeholder="Nome do analista respons&aacute;vel" />
+                  </label>
+                  <label class="field">
+                    <span>Telefone do analista</span>
+                    <input data-field="analistaPhone" placeholder="(00) 00000-0000" />
+                  </label>
+                  <label class="field">
+                    <span>Email do analista</span>
+                    <input data-field="analistaEmail" type="email" placeholder="analista@isqbrasil.com.br" />
+                  </label>
+                  <label class="field">
+                    <span>T&eacute;cnico respons&aacute;vel</span>
+                    <select id="technicianSelect" disabled></select>
+                  </label>
+                  <label class="field">
+                    <span>Nome do t&eacute;cnico</span>
+                    <input data-field="tecnico" placeholder="Nome do t&eacute;cnico respons&aacute;vel" />
+                  </label>
+                  <label class="field">
+                    <span>Telefone do t&eacute;cnico</span>
+                    <input data-field="tecnicoPhone" placeholder="(00) 00000-0000" />
+                  </label>
+                  <label class="field">
+                    <span>Email do t&eacute;cnico</span>
+                    <input data-field="tecnicoEmail" type="email" placeholder="tecnico@isqbrasil.com.br" />
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="proposal-form-group">
+              <h2 class="proposal-form-section-title">2 O PROJETO</h2>
+
+              <div class="form-section">
+                <div class="section-header">
+                  <h3>Escopo e narrativa</h3>
+                  <p class="muted">Use os textos base do template e ajuste conforme o MD.</p>
+                </div>
+                <div class="field-grid">
+                  <label class="field">
+                    <span>Descri&ccedil;&atilde;o resumida</span>
+                    <div class="wysiwyg" data-wysiwyg="descricaoResumida">
+                      <div class="wysiwyg-toolbar" role="toolbar" aria-label="Descri&ccedil;&atilde;o resumida">
+                        <button class="wysiwyg-btn" type="button" data-cmd="bold" title="Negrito"><strong>B</strong></button>
+                        <button class="wysiwyg-btn" type="button" data-cmd="italic" title="It&aacute;lico"><em>I</em></button>
+                        <button class="wysiwyg-btn" type="button" data-cmd="underline" title="Sublinhado"><span class="wysiwyg-underline">U</span></button>
+                        <button class="wysiwyg-btn" type="button" data-cmd="insertUnorderedList" title="Lista">UL</button>
+                        <button class="wysiwyg-btn" type="button" data-cmd="insertOrderedList" title="Lista numerada">OL</button>
+                        <button class="wysiwyg-btn" type="button" data-action="link" title="Inserir link">Link</button>
+                        <button class="wysiwyg-btn" type="button" data-action="unlink" title="Remover link">Unlink</button>
+                        <button class="wysiwyg-btn" type="button" data-action="image" title="Inserir imagem">Imagem</button>
+                        <button class="wysiwyg-btn" type="button" data-action="clear" title="Limpar formata&ccedil;&atilde;o">Limpar</button>
+                        <input class="wysiwyg-file" type="file" accept="image/*" data-image-input />
+                      </div>
+                      <div class="wysiwyg-editor" contenteditable="true" data-field="descricaoResumida" data-placeholder="Resumo executivo curto" aria-label="Descri&ccedil;&atilde;o resumida"></div>
+                    </div>
+                  </label>
+                  <label class="field">
+                    <span>Descri&ccedil;&atilde;o do servi&ccedil;o</span>
+                    <div class="wysiwyg" data-wysiwyg="servicoDesc">
+                      <div class="wysiwyg-toolbar" role="toolbar" aria-label="Descri&ccedil;&atilde;o do servi&ccedil;o">
+                        <button class="wysiwyg-btn" type="button" data-cmd="bold" title="Negrito"><strong>B</strong></button>
+                        <button class="wysiwyg-btn" type="button" data-cmd="italic" title="It&aacute;lico"><em>I</em></button>
+                        <button class="wysiwyg-btn" type="button" data-cmd="underline" title="Sublinhado"><span class="wysiwyg-underline">U</span></button>
+                        <button class="wysiwyg-btn" type="button" data-cmd="insertUnorderedList" title="Lista">UL</button>
+                        <button class="wysiwyg-btn" type="button" data-cmd="insertOrderedList" title="Lista numerada">OL</button>
+                        <button class="wysiwyg-btn" type="button" data-action="link" title="Inserir link">Link</button>
+                        <button class="wysiwyg-btn" type="button" data-action="unlink" title="Remover link">Unlink</button>
+                        <button class="wysiwyg-btn" type="button" data-action="image" title="Inserir imagem">Imagem</button>
+                        <button class="wysiwyg-btn" type="button" data-action="clear" title="Limpar formata&ccedil;&atilde;o">Limpar</button>
+                        <input class="wysiwyg-file" type="file" accept="image/*" data-image-input />
+                      </div>
+                      <div class="wysiwyg-editor" contenteditable="true" data-field="servicoDesc" data-placeholder="Descreva o servi&ccedil;o ofertado" aria-label="Descri&ccedil;&atilde;o do servi&ccedil;o"></div>
+                    </div>
+                  </label>
+                  <label class="field">
+                    <span>Objetivo</span>
+                    <div class="wysiwyg" data-wysiwyg="objetivo">
+                      <div class="wysiwyg-toolbar" role="toolbar" aria-label="Objetivo">
+                        <button class="wysiwyg-btn" type="button" data-cmd="bold" title="Negrito"><strong>B</strong></button>
+                        <button class="wysiwyg-btn" type="button" data-cmd="italic" title="It&aacute;lico"><em>I</em></button>
+                        <button class="wysiwyg-btn" type="button" data-cmd="underline" title="Sublinhado"><span class="wysiwyg-underline">U</span></button>
+                        <button class="wysiwyg-btn" type="button" data-cmd="insertUnorderedList" title="Lista">UL</button>
+                        <button class="wysiwyg-btn" type="button" data-cmd="insertOrderedList" title="Lista numerada">OL</button>
+                        <button class="wysiwyg-btn" type="button" data-action="link" title="Inserir link">Link</button>
+                        <button class="wysiwyg-btn" type="button" data-action="unlink" title="Remover link">Unlink</button>
+                        <button class="wysiwyg-btn" type="button" data-action="image" title="Inserir imagem">Imagem</button>
+                        <button class="wysiwyg-btn" type="button" data-action="clear" title="Limpar formata&ccedil;&atilde;o">Limpar</button>
+                        <input class="wysiwyg-file" type="file" accept="image/*" data-image-input />
+                      </div>
+                      <div class="wysiwyg-editor" contenteditable="true" data-field="objetivo" data-placeholder="Objetivo da proposta" aria-label="Objetivo"></div>
+                    </div>
+                  </label>
+                  <label class="field">
+                    <span>Escopo (1 item por linha)</span>
+                    <textarea data-field="escopo" placeholder="Itens de escopo"></textarea>
+                  </label>
+                  <label class="field">
+                    <span>Fora de escopo (1 item por linha)</span>
+                    <textarea data-field="foraEscopo" placeholder="Liste o que n&atilde;o ser&aacute; executado"></textarea>
+                  </label>
+                  <label class="field">
+                    <span>Metodologia - par&aacute;grafo inicial</span>
+                    <div class="wysiwyg" data-wysiwyg="metodologiaIntro">
+                      <div class="wysiwyg-toolbar" role="toolbar" aria-label="Metodologia - par&aacute;grafo inicial">
+                        <button class="wysiwyg-btn" type="button" data-cmd="bold" title="Negrito"><strong>B</strong></button>
+                        <button class="wysiwyg-btn" type="button" data-cmd="italic" title="It&aacute;lico"><em>I</em></button>
+                        <button class="wysiwyg-btn" type="button" data-cmd="underline" title="Sublinhado"><span class="wysiwyg-underline">U</span></button>
+                        <button class="wysiwyg-btn" type="button" data-cmd="insertUnorderedList" title="Lista">UL</button>
+                        <button class="wysiwyg-btn" type="button" data-cmd="insertOrderedList" title="Lista numerada">OL</button>
+                        <button class="wysiwyg-btn" type="button" data-action="link" title="Inserir link">Link</button>
+                        <button class="wysiwyg-btn" type="button" data-action="unlink" title="Remover link">Unlink</button>
+                        <button class="wysiwyg-btn" type="button" data-action="image" title="Inserir imagem">Imagem</button>
+                        <button class="wysiwyg-btn" type="button" data-action="clear" title="Limpar formata&ccedil;&atilde;o">Limpar</button>
+                        <input class="wysiwyg-file" type="file" accept="image/*" data-image-input />
+                      </div>
+                      <div class="wysiwyg-editor" contenteditable="true" data-field="metodologiaIntro" data-placeholder="Vis&atilde;o geral da abordagem" aria-label="Metodologia - par&aacute;grafo inicial"></div>
+                    </div>
+                  </label>
+                  <label class="field">
+                    <span>Metodologia - etapas (1 por linha)</span>
+                    <textarea data-field="metodologiaEtapas" placeholder="Etapas conforme template"></textarea>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="proposal-form-group">
+              <h2 class="proposal-form-section-title">3 A PROPOSTA</h2>
+
+              <div class="form-section">
+                <div class="section-header">
+                  <h3>Entregas e responsabilidades</h3>
+                  <p class="muted">Defina as entregas e os compromissos de cada parte.</p>
+                </div>
+                <div class="field-grid two">
+                  <label class="field">
+                    <span>Entreg&aacute;veis (1 por linha)</span>
+                    <textarea data-field="entregaveis" placeholder="Entreg&aacute;veis previstos"></textarea>
+                  </label>
+                  <label class="field">
+                    <span>Premissas (1 por linha)</span>
+                    <textarea data-field="premissas" placeholder="Premissas do projeto"></textarea>
+                  </label>
+                </div>
+                <div class="field-grid two">
+                  <label class="field">
+                    <span>Responsabilidades ISQ (1 por linha)</span>
+                    <textarea data-field="responsabilidadesIsq" placeholder="Entregas e deveres da ISQ"></textarea>
+                  </label>
+                  <label class="field">
+                    <span>Responsabilidades da contratante (1 por linha)</span>
+                    <textarea data-field="responsabilidadesCliente" placeholder="O que o cliente deve prover"></textarea>
+                  </label>
+                </div>
+                <div class="field-grid two">
+                  <label class="field">
+                    <span>Subcontrata&ccedil;&atilde;o (1 por linha)</span>
+                    <textarea data-field="subcontratacao" placeholder="Descreva itens e condi&ccedil;&otilde;es de subcontrata&ccedil;&atilde;o"></textarea>
+                  </label>
+                  <label class="field">
+                    <span>EPIs considerados (1 por linha)</span>
+                    <textarea data-field="episConsiderados" placeholder="Liste os EPIs considerados na proposta"></textarea>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="proposal-form-group">
+              <h2 class="proposal-form-section-title">4 CONDI&Ccedil;&Otilde;ES</h2>
+
+              <div class="form-section">
+                <div class="section-header">
+                  <h3>Prazos e valor</h3>
+                  <p class="muted">Dados comerciais para o fechamento.</p>
+                </div>
+                <div class="field-grid two">
+                  <label class="field">
+                    <span>Prazo de execu&ccedil;&atilde;o</span>
+                    <input data-field="prazoExecucao" placeholder="Ex.: 45 dias corridos" />
+                  </label>
+                  <label class="field">
+                    <span>Prazo para mobiliza&ccedil;&atilde;o</span>
+                    <input data-field="diasMobilizacao" placeholder="15 dias" />
+                  </label>
+                  <label class="field">
+                    <span>Prazo do contrato</span>
+                    <input data-field="prazoContrato" placeholder="Ex.: 12 meses" />
+                  </label>
+                  <label class="field">
+                    <span>Jornada de trabalho</span>
+                    <input data-field="jornada" placeholder="Ex.: 8h/dia - seg a sex" />
+                  </label>
+                  <label class="field">
+                    <span>Diária de Integração</span>
+                    <input data-field="diariaIntegracao" placeholder="Ex.: R$ 1.500,00" />
+                  </label>
+                  <label class="field">
+                    <span>Prazo de pagamento (dias)</span>
+                    <input data-field="prazoPagamentoDias" type="number" min="0" placeholder="30" />
+                  </label>
+                  <label class="field">
+                    <span>Validade da proposta (dias)</span>
+                    <input data-field="validadePropostaDias" type="number" min="0" placeholder="30" />
+                  </label>
+                  <label class="field">
+                    <span>Prazo para avalia&ccedil;&atilde;o dos documentos (dias)</span>
+                    <input data-field="prazoAvaliacaoDocumentosDias" type="number" min="0" placeholder="5" />
+                  </label>
+                  <label class="field">
+                    <span>&Iacute;ndice de reajuste</span>
+                    <input data-field="indiceReajuste" placeholder="IPCA a cada 12 meses" />
+                  </label>
+                  <label class="field field-full">
+                    <span>Juros e multas</span>
+                    <textarea data-field="jurosMultas" placeholder="No caso de atraso..."></textarea>
+                  </label>
+                  <label class="field field-full">
+                    <span>Notas comerciais</span>
+                    <textarea data-field="notasComerciais" placeholder="Observações comerciais adicionais"></textarea>
+                  </label>
+                  <p class="proposal-section-note">O prazo para mobiliza&ccedil;&atilde;o &eacute; contabilizado ap&oacute;s a reuni&atilde;o de abertura</p>
+                </div>
+              </div>
+
+              <div class="form-section proposal-value-editor">
+                <div class="section-header">
+                  <h3>Tabela de valor</h3>
+                  <p class="muted">Edite os itens da proposta e controle quais colunas entram na tabela final.</p>
+                </div>
+
+                <div class="proposal-value-editor-actions">
+                  <div class="proposal-value-column-toggles" id="valueTableColumnToggles" aria-label="Colunas da tabela de valor">
+                    <label class="value-col-toggle">
+                      <input type="checkbox" data-value-col-toggle="item" checked />
+                      <span>Item</span>
+                    </label>
+                    <label class="value-col-toggle">
+                      <input type="checkbox" data-value-col-toggle="quantity" checked />
+                      <span>Quantidade</span>
+                    </label>
+                    <label class="value-col-toggle">
+                      <input type="checkbox" data-value-col-toggle="unitPrice" checked />
+                      <span>Valor Unit&aacute;rio</span>
+                    </label>
+                    <label class="value-col-toggle">
+                      <input type="checkbox" data-value-col-toggle="total" checked />
+                      <span>Valor total</span>
+                    </label>
+                  </div>
+                  <button class="btn" id="importBusinessValues" type="button">Importar do neg&oacute;cio</button>
+                </div>
+
+                <div class="value-editor-table-wrap">
+                  <table class="value-editor-table" aria-label="Edi&ccedil;&atilde;o da tabela de valor">
+                    <thead>
+                      <tr>
+                        <th data-value-col-head="item">Item</th>
+                        <th data-value-col-head="quantity">Quantidade</th>
+                        <th data-value-col-head="unitPrice">Valor Unit&aacute;rio</th>
+                        <th data-value-col-head="total">Valor total</th>
+                        <th class="value-editor-actions-col">Ações</th>
+                      </tr>
+                    </thead>
+                    <tbody id="valueEditorTableBody"></tbody>
+                  </table>
+                </div>
+
+                <div class="proposal-value-footer">
+                  <button class="btn ghost" id="addValueTableRow" type="button">Adicionar item</button>
+                </div>
+              </div>
+
+              <div class="form-section proposal-measurement-editor">
+                <div class="section-header">
+                  <h3>Plano de medi&ccedil;&atilde;o</h3>
+                  <p class="muted">Defina as etapas e o percentual de medi&ccedil;&atilde;o para cada etapa.</p>
+                </div>
+                <div class="measurement-editor-table-wrap">
+                  <table class="measurement-editor-table" aria-label="Plano de medi&ccedil;&atilde;o">
+                    <thead>
+                      <tr>
+                        <th>Etapa</th>
+                        <th>Percentual (%)</th>
+                        <th class="measurement-editor-actions-col">Ações</th>
+                      </tr>
+                    </thead>
+                    <tbody id="measurementPlanTableBody"></tbody>
+                  </table>
+                </div>
+                <div class="proposal-measurement-footer">
+                  <p class="muted-s" id="measurementPlanHint">Total do plano: 0%</p>
+                  <button class="btn ghost" id="addMeasurementPlanRow" type="button">Adicionar etapa</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="proposal-form-group">
+              <h2 class="proposal-form-section-title">5 ANEXOS</h2>
+
+              <div class="form-section">
+                <div class="section-header">
+                  <h3>Anexos</h3>
+                  <p class="muted">Texto livre para observações, notas e referências de anexos da proposta.</p>
+                </div>
+                <div class="field-grid">
+                  <label class="field">
+                    <span>Anexos</span>
+                    <div class="wysiwyg" data-wysiwyg="anexos">
+                      <div class="wysiwyg-toolbar" role="toolbar" aria-label="Anexos">
+                        <button class="wysiwyg-btn" type="button" data-cmd="bold" title="Negrito"><strong>B</strong></button>
+                        <button class="wysiwyg-btn" type="button" data-cmd="italic" title="It&aacute;lico"><em>I</em></button>
+                        <button class="wysiwyg-btn" type="button" data-cmd="underline" title="Sublinhado"><span class="wysiwyg-underline">U</span></button>
+                        <button class="wysiwyg-btn" type="button" data-cmd="insertUnorderedList" title="Lista">UL</button>
+                        <button class="wysiwyg-btn" type="button" data-cmd="insertOrderedList" title="Lista numerada">OL</button>
+                        <button class="wysiwyg-btn" type="button" data-action="link" title="Inserir link">Link</button>
+                        <button class="wysiwyg-btn" type="button" data-action="unlink" title="Remover link">Unlink</button>
+                        <button class="wysiwyg-btn" type="button" data-action="image" title="Inserir imagem">Imagem</button>
+                        <button class="wysiwyg-btn" type="button" data-action="clear" title="Limpar formata&ccedil;&atilde;o">Limpar</button>
+                        <input class="wysiwyg-file" type="file" accept="image/*" data-image-input />
+                      </div>
+                      <div class="wysiwyg-editor" contenteditable="true" data-field="anexos" data-placeholder="Informe aqui os anexos da proposta." aria-label="Anexos"></div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="proposal-form-group">
+              <h2 class="proposal-form-section-title">6 DOCUMENTA&Ccedil;&Atilde;O RELEVANTE</h2>
+
+              <div class="form-section">
+                <div class="section-header">
+                  <h3>Documenta&ccedil;&atilde;o relevante</h3>
+                  <p class="muted">Selecione os documentos complementares que devem ser adicionados ao final da proposta.</p>
+                </div>
+                <div id="proposalDocumentGroups" class="proposal-document-groups" aria-label="Documenta&ccedil;&atilde;o relevante"></div>
+              </div>
+            </div>
+          </section>
+          <section class="preview-panel">
+            <div class="doc-preview" id="proposalPreview">
+              <article class="proposal-sheet proposal-sheet-cover" id="proposalCoverSheet">
+                <div class="proposal-cover-overlay" aria-hidden="true"></div>
+                <div class="proposal-cover-content">
+                  <div class="cover-copy">
+                    <div class="cover-head">
+                      <h2 class="cover-main-title">PROPOSTA</h2>
+                      <p class="cover-proposal-type" id="bind-proposalTypeCover">T&Eacute;CNICA COMERCIAL</p>
+                    </div>
+
+                    <div class="cover-info">
+                      <h3 class="cover-business-title" id="bind-businessTitleCover">T&iacute;tulo do neg&oacute;cio</h3>
+                      <p class="cover-requester" id="bind-coverSolicitante">Solicitante n&atilde;o informado</p>
+                      <p class="cover-requester-meta" id="bind-coverSolicitanteContact">Telefone / Email</p>
+                      <p class="cover-emission">EMISS&Atilde;O: <span id="bind-emissionDateCover">Data a definir</span></p>
+                    </div>
+                  </div>
+
+                  <div class="cover-brand">
+                    <img class="cover-isq-logo" src="assets/logo-isq.svg" alt="ISQ" />
+                    <p class="cover-brand-caption">IND&Uacute;STRIA . TECNOLOGIA . INOVA&Ccedil;&Atilde;O</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="proposal-sheet proposal-sheet-index">
+                <div class="proposal-index-list" id="proposalIndexList" aria-label="&Iacute;ndice da proposta"></div>
+              </article>
+
+              <article class="proposal-sheet proposal-sheet-image-full" data-index-anchor="isq">
+                <img class="doc-section-image-full" src="assets/O%20ISQ1.jpg" alt="O ISQ" />
+              </article>
+
+              <article class="proposal-sheet proposal-sheet-image-full">
+                <img class="doc-section-image-full" src="assets/ISQ%20No%20munto.jpg" alt="ISQ no mundo" />
+              </article>
+
+              <article class="proposal-sheet proposal-sheet-image-full">
+                <img class="doc-section-image-full" src="assets/Servi%C3%A7osISQ.jpg" alt="Servi&ccedil;os ISQ" />
+              </article>
+
+              <article
+                class="proposal-sheet proposal-section-page"
+                data-section-root="true"
+                data-section-key="projeto"
+                data-section-title="02 O PROJETO">
+                <h2 class="doc-section-title">
+                  <span class="doc-section-title-number">02</span>
+                  <span class="doc-section-title-text">O PROJETO</span>
+                </h2>
+
+                <div class="section-flow" data-section-flow>
+                  <div class="doc-block">
+                    <h4>Resumo executivo</h4>
+                    <div class="doc-rich" id="bind-descricaoResumida">Resumo executivo da proposta.</div>
+                  </div>
+                  <div class="doc-block">
+                    <h4>Descri&ccedil;&atilde;o do servi&ccedil;o</h4>
+                    <div class="doc-rich" id="bind-servicoDesc">Detalhe o servi&ccedil;o ofertado.</div>
+                  </div>
+                  <div class="doc-block">
+                    <h4>Objetivo</h4>
+                    <div class="doc-rich" id="bind-objetivo">Objetivo da proposta t&eacute;cnica.</div>
+                  </div>
+                  <div class="doc-block">
+                    <h4>Metodologia</h4>
+                    <div class="doc-rich" id="bind-metodologiaIntro">Abordagem metodol&oacute;gica.</div>
+                    <ul id="bind-metodologiaEtapas"></ul>
+                  </div>
+                </div>
+              </article>
+
+              <article
+                class="proposal-sheet proposal-section-page"
+                data-section-root="true"
+                data-section-key="proposta"
+                data-section-title="03 A PROPOSTA">
+                <h2 class="doc-section-title">
+                  <span class="doc-section-title-number">03</span>
+                  <span class="doc-section-title-text">A PROPOSTA</span>
+                </h2>
+
+                <div class="section-flow" data-section-flow>
+                  <div class="doc-block">
+                    <h4>Escopo</h4>
+                    <ul id="bind-escopo"></ul>
+                  </div>
+                  <div class="doc-block">
+                    <h4>Fora de escopo</h4>
+                    <ul id="bind-foraEscopo"></ul>
+                  </div>
+                  <div class="doc-columns split-2">
+                    <div class="doc-block">
+                      <h4>Entreg&aacute;veis</h4>
+                      <ul id="bind-entregaveis"></ul>
+                    </div>
+                    <div class="doc-block">
+                      <h4>Premissas</h4>
+                      <ul id="bind-premissas"></ul>
+                    </div>
+                  </div>
+                  <div class="doc-columns split-2">
+                    <div class="doc-block">
+                      <h4>Subcontrata&ccedil;&atilde;o</h4>
+                      <ul id="bind-subcontratacao"></ul>
+                    </div>
+                    <div class="doc-block">
+                      <h4>EPIs considerados</h4>
+                      <ul id="bind-episConsiderados"></ul>
+                    </div>
+                  </div>
+                  <div class="doc-columns split-2 responsability-columns">
+                    <div class="doc-block">
+                      <h4 class="doc-heading-with-logo"><img class="isq-mark" src="assets/logo-isq.svg" alt="ISQ" />Responsabilidades ISQ</h4>
+                      <ul id="bind-responsabilidadesIsq"></ul>
+                    </div>
+                    <div class="doc-block">
+                      <h4 class="doc-heading-plain">Responsabilidades da contratante</h4>
+                      <ul id="bind-responsabilidadesCliente"></ul>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article
+                class="proposal-sheet proposal-section-page"
+                data-section-root="true"
+                data-section-key="condicoes"
+                data-section-title="04 CONDI&Ccedil;&Otilde;ES">
+                <h2 class="doc-section-title">
+                  <span class="doc-section-title-number">04</span>
+                  <span class="doc-section-title-text">CONDI&Ccedil;&Otilde;ES</span>
+                </h2>
+
+                <div class="section-flow" data-section-flow>
+                  <div class="doc-block">
+                    <h4>Prazos e valor</h4>
+                    <div class="doc-timing-card" aria-label="Resumo de prazos">
+                      <div class="doc-timing-item">
+                        <img class="doc-timing-icon" src="assets/icons/calendar.svg" alt="" aria-hidden="true" />
+                        <div class="doc-timing-text">
+                          <span class="doc-tag-inline">Prazo de execu&ccedil;&atilde;o</span>
+                          <strong id="bind-prazoExecucao">-</strong>
+                        </div>
+                      </div>
+                      <div class="doc-timing-item">
+                        <img class="doc-timing-icon" src="assets/icons/van.svg" alt="" aria-hidden="true" />
+                        <div class="doc-timing-text">
+                          <span class="doc-tag-inline">Prazo para mobiliza&ccedil;&atilde;o</span>
+                          <strong id="bind-diasMobilizacao">-</strong>
+                        </div>
+                      </div>
+                      <div class="doc-timing-item">
+                        <img class="doc-timing-icon" src="assets/icons/assignment.svg" alt="" aria-hidden="true" />
+                        <div class="doc-timing-text">
+                          <span class="doc-tag-inline">Prazo do contrato</span>
+                          <strong id="bind-prazoContrato">-</strong>
+                        </div>
+                      </div>
+                      <div class="doc-timing-item">
+                        <img class="doc-timing-icon" src="assets/icons/time.svg" alt="" aria-hidden="true" />
+                        <div class="doc-timing-text">
+                          <span class="doc-tag-inline">Jornada de trabalho</span>
+                          <strong id="bind-jornada">-</strong>
+                        </div>
+                      </div>
+                      <div class="doc-timing-item">
+                        <img class="doc-timing-icon" src="assets/icons/coins.svg" alt="" aria-hidden="true" />
+                        <div class="doc-timing-text">
+                          <span class="doc-tag-inline">Diária de Integração</span>
+                          <strong id="bind-diariaIntegracao">-</strong>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="doc-value-table-wrap">
+                      <table class="doc-value-table" id="bind-valueTable" aria-label="Tabela de valor do neg&oacute;cio">
+                        <thead>
+                          <tr id="bind-valueTableHead"></tr>
+                        </thead>
+                        <tbody id="bind-valueTableBody"></tbody>
+                        <tfoot id="bind-valueTableFoot"></tfoot>
+                      </table>
+                    </div>
+                    <p class="doc-section-note">O prazo para mobiliza&ccedil;&atilde;o &eacute; contabilizado ap&oacute;s a reuni&atilde;o de abertura.</p>
+                  </div>
+
+                  <div class="doc-condicoes-cards">
+                    <div class="doc-block doc-condicao-card">
+                      <h4 class="doc-card-title"><img class="doc-card-icon" src="assets/icons/checkbook.svg" alt="" aria-hidden="true" />Condi&ccedil;&otilde;es comerciais</h4>
+                      <div class="doc-commercial-lines">
+                        <div><span class="doc-tag-inline">Prazo de pagamento (dias):</span> <strong id="bind-prazoPagamentoDias">30</strong></div>
+                        <div><span class="doc-tag-inline">Validade da proposta (dias):</span> <strong id="bind-validadePropostaDias">30</strong></div>
+                        <div><span class="doc-tag-inline">Prazo para avalia&ccedil;&atilde;o dos documentos (dias):</span> <strong id="bind-prazoAvaliacaoDocumentosDias">5</strong></div>
+                        <div><span class="doc-tag-inline">&Iacute;ndice de reajuste:</span> <strong id="bind-indiceReajuste">IPCA a cada 12 meses</strong></div>
+                      </div>
+                    </div>
+
+                    <div class="doc-block doc-condicao-card">
+                      <h4 class="doc-card-title"><img class="doc-card-icon" src="assets/icons/percent.svg" alt="" aria-hidden="true" />Plano de medi&ccedil;&atilde;o</h4>
+                      <ul id="bind-measurementPlan" class="doc-condicao-list"></ul>
+                    </div>
+
+                    <div class="doc-block doc-condicao-card">
+                      <h4 class="doc-card-title"><img class="doc-card-icon" src="assets/icons/coins.svg" alt="" aria-hidden="true" />Juros e multas</h4>
+                      <p id="bind-jurosMultas" class="doc-preline">No caso de atraso:
+Juros: 0,2% ao dia
+Multa: 5% do valor da proposta</p>
+                    </div>
+                    <div class="doc-block doc-condicao-card">
+                      <h4 class="doc-card-title"><img class="doc-card-icon" src="assets/icons/clipboard-check.svg" alt="" aria-hidden="true" />Notas comerciais</h4>
+                      <p id="bind-notasComerciais" class="doc-preline">Sem notas comerciais adicionais.</p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article
+                class="proposal-sheet proposal-section-page"
+                data-section-root="true"
+                data-section-key="anexos"
+                data-section-title="05 ANEXOS">
+                <h2 class="doc-section-title">
+                  <span class="doc-section-title-number">05</span>
+                  <span class="doc-section-title-text">ANEXOS</span>
+                </h2>
+
+                <div class="section-flow" data-section-flow>
+                  <div class="doc-block">
+                    <h4>Anexos</h4>
+                    <div class="doc-rich" id="bind-anexos">Sem anexos cadastrados.</div>
+                  </div>
+                </div>
+              </article>
+
+              <article
+                class="proposal-sheet proposal-section-page"
+                data-section-root="true"
+                data-section-key="curriculos"
+                data-section-title="06 DOCUMENTA&Ccedil;&Atilde;O RELEVANTE"
+                hidden>
+                <h2 class="doc-section-title">
+                  <span class="doc-section-title-number">06</span>
+                  <span class="doc-section-title-text">DOCUMENTA&Ccedil;&Atilde;O RELEVANTE</span>
+                </h2>
+
+                <div class="section-flow" data-section-flow>
+                  <div class="doc-block">
+                    <h4>Documentos selecionados</h4>
+                    <div id="bind-documentacaoRelevanteBlocks" class="proposal-document-preview-blocks"></div>
+                  </div>
+                </div>
+              </article>
+
+              <article
+                class="proposal-sheet proposal-section-page proposal-section-garantias"
+                data-section-root="true"
+                data-section-key="garantias"
+                data-section-title="07 GARANTIAS">
+                <h2 class="doc-section-title">
+                  <span class="doc-section-title-number">07</span>
+                  <span class="doc-section-title-text">GARANTIAS</span>
+                </h2>
+
+                <div class="section-flow" data-section-flow>
+                  <div class="doc-block doc-block-garantias">
+                    <p>O ISQ BRASIL possui Seguro de responsabilidade civil e opera&ccedil;&otilde;es no &acirc;mbito das atividades escopo desta proposta de at&eacute; R$7.500.000,00.</p>
+                    <p>O estudo de engenharia, assim como os resultados encontrados s&atilde;o auditados pelo nosso rigoroso sistema de gest&atilde;o da qualidade.</p>
+                    <p>Na expectativa de que a presente proposta v&aacute; atender aos interesses da CONTRATANTE colocamo-nos &agrave; disposi&ccedil;&atilde;o de V.S.as para quaisquer esclarecimentos que se fizerem necess&aacute;rios.</p>
+                    <p>Caso nossa empresa seja contratada as notas abaixo devem ser consideradas na rela&ccedil;&atilde;o contratual uma vez que foram adotadas para determina&ccedil;&atilde;o dos pre&ccedil;os, mesmo que o contrato contenha itens diferentes do previsto nesta proposta.</p>
+                    <p>Caso o cliente tenha diverg&ecirc;ncias sobre o conte&uacute;do desta proposta solicitamos que nos comunique formalmente para que seja avaliada a possibilidade de altera&ccedil;&atilde;o que poder&aacute; ou n&atilde;o resultar em altera&ccedil;&atilde;o dos pre&ccedil;os informados aqui ou em planilha de pre&ccedil;os distinta.</p>
+                    <p>O ISQ Brasil est&aacute; certificado segundo as normas ISO 9001:2008, ISO 14001 e ISO 45001, o que expressa a consist&ecirc;ncia de seus processos e a qualidade dos servi&ccedil;os ofertados, com padr&otilde;es elevados de atendimento aos requisitos de meio ambiente, sa&uacute;de e seguran&ccedil;a.</p>
+                    <p>Al&eacute;m disso o ISQ &eacute; a primeira empresa de Engenharia e Inspe&ccedil;&atilde;o do Brasil a obter o selo GPTW (Great Place to Work), reafirmando o nosso compromisso com a constru&ccedil;&atilde;o de um ambiente de trabalho feliz, diverso e inovador.</p>
+                  </div>
+                </div>
+
+                <div class="garantias-selos" aria-label="Selos e certificacoes">
+                  <img src="assets/gptw.png" alt="Selo GPTW" />
+                  <img src="assets/tuv%20nord.png" alt="Selo TUV NORD" />
+                </div>
+              </article>
+
+              <article class="proposal-sheet proposal-sheet-final-bg proposal-sheet-final-condicoes-1">
+                <h2 class="proposal-final-section-title">CONDI&Ccedil;&Otilde;ES GERAIS</h2>
+              </article>
+              <article class="proposal-sheet proposal-sheet-final-bg proposal-sheet-final-condicoes-2"></article>
+              <article class="proposal-sheet proposal-sheet-image-full">
+                <img class="doc-section-image-full" src="assets/propost-comercial-ISQ---certifica%C3%A7%C3%B5es-e-premia%C3%A7%C3%B5es.jpg" alt="Certifica&ccedil;&otilde;es e premia&ccedil;&otilde;es ISQ" />
+              </article>
+              <article class="proposal-sheet proposal-sheet-final-bg proposal-sheet-final-ultima">
+                <div class="final-team-overlay">
+                  <div class="final-team-item">
+                    <p class="final-team-label">Respons&aacute;vel comercial</p>
+                    <p class="final-team-name" id="bind-finalAnalista">-</p>
+                    <p class="final-team-contact" id="bind-finalAnalistaContact">Telefone / Email</p>
+                  </div>
+                  <div class="final-team-item">
+                    <p class="final-team-label">Respons&aacute;vel t&eacute;cnico</p>
+                    <p class="final-team-name" id="bind-finalTecnico">-</p>
+                    <p class="final-team-contact" id="bind-finalTecnicoContact">Telefone / Email</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="actions-bar" id="actions-bar"></div>
+      <!-- ===== Modais ===== -->
+
+      <!-- Modal: Salvar como -->
+      <div id="saveAsModal" class="modal" hidden></div>
+
+      <!-- Modal: Criar nova vers&atilde;o -->
+      <div id="newVersionModal" class="modal" hidden></div>
+
+      <!-- Modal: Duplicar cota&ccedil;&atilde;o -->
+      <div id="duplicateQuoteModal" class="modal" hidden></div>
+
+      <!-- Modal: Sal&aacute;rios -->
+      <div id="ratesModal" class="modal" hidden data-salaries-src="data/SALARIOS.json"></div>
+      <!-- Modal: Bloco de notas -->
+      <div id="interactionNotesModal" class="modal" hidden></div>
+
+      <!-- Modal: Gerenciar Acessos -->
+      <div id="accessModal" class="modal" hidden></div>
+
+    </main>
+  </div>
+
+  <script type="module" src="../src/tecproposal.js"></script>
+</body>
+
+</html>
+
+
+
+

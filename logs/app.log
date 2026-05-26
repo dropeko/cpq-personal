@@ -1,0 +1,1 @@
+2026-04-07 10:35:23.602 [WARN] Ignoring invalid proposal pattern files while loading patterns. | {"skippedFiles":[{"fileName":"PROP-ENG-002.json","reason":"JSON invalido em PROP-ENG-002.json: Unexpected end of JSON input"}]}

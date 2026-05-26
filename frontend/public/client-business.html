@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-i18n="client_business.page_title">Cliente - Negócios</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    body.home-page {
+      font-family: 'Space Grotesk', 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background:
+        radial-gradient(1200px 680px at -10% -20%, #dff7f1 0%, transparent 55%),
+        radial-gradient(1200px 640px at 110% 0%, #d8e9ff 0%, transparent 60%),
+        var(--bg);
+      color: var(--text);
+    }
+
+    body.home-page .content {
+      padding: 22px 26px 32px;
+      display: grid;
+      gap: 16px;
+      align-items: start;
+    }
+
+    body.home-page .wrap.card {
+      border-radius: 18px;
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      box-shadow: 0 14px 40px rgba(15, 23, 42, 0.08);
+      background: var(--panel);
+      width: 100%;
+      max-width: none;
+      margin: 0;
+    }
+
+    .client-hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(120deg, #22d3ee 0%, #0ea5e9 30%, #b6f3e3 100%);
+      color: #0b2430;
+      isolation: isolate;
+    }
+
+    .client-hero::after,
+    .client-hero::before {
+      content: '';
+      position: absolute;
+      inset: -60px auto auto 50%;
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.38), transparent 60%);
+      filter: blur(10px);
+      opacity: 0.6;
+      z-index: 0;
+    }
+
+    .client-hero::before {
+      inset: auto -120px -200px auto;
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.28), transparent 65%);
+    }
+
+    .client-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #0b2430;
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .hero-subline {
+      margin: 6px 0 0;
+      font-weight: 600;
+      color: #0d3447;
+    }
+
+    .hero-left h1 {
+      margin: 10px 0 12px;
+      font-size: 30px;
+      letter-spacing: -0.01em;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .meta-card {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 14px;
+      padding: 10px 12px;
+      box-shadow: 0 10px 22px rgba(8, 47, 73, 0.08);
+      color: #0f172a;
+    }
+
+    .meta-card .label {
+      color: #0f4158;
+      font-size: 12px;
+      letter-spacing: 0.02em;
+      margin: 0 0 4px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .meta-card .value {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .hero-actions .btn {
+      border-radius: 12px;
+      padding: 10px 14px;
+      box-shadow: 0 10px 30px rgba(8, 47, 73, 0.12);
+    }
+
+    .hero-actions .btn.ghost {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.55);
+      color: #0b2430;
+    }
+
+    .client-stats {
+      display: grid;
+      gap: 10px;
+      align-content: start;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: 0 14px 32px rgba(8, 47, 73, 0.12);
+    }
+
+    .stat-card .label {
+      margin: 0 0 6px;
+      font-size: 13px;
+      color: #0f4158;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .stat-card .value {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .stat-card.soft {
+      background: rgba(255, 255, 255, 0.7);
+      border-style: dashed;
+    }
+
+    .stat-card .muted-s {
+      color: #0d3447;
+    }
+
+    .pill-soft {
+      background: #0ea5e91a;
+      color: #0f4158;
+      border-color: #bae6fd;
+    }
+
+    .filters-elevated {
+      background: #f8fbff;
+      border: 1px dashed #dbeafe;
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+
+    .filters-elevated label {
+      color: #1f2937;
+    }
+
+    .filters-elevated input,
+    .filters-elevated select {
+      border-radius: 12px;
+      padding: 10px 12px;
+      box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.02);
+    }
+
+    .filters-elevated input:focus,\r\n    .filters-elevated select:focus \{\r\n      border-color: #0ea5e9;\r\n      box-shadow: 0 0 0 3px rgba\(14, 165, 233, 0.18\);\r\n      outline: none;\r\n    \}\r\n    .business-table-wrap {
+      margin-top: 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      overflow: auto;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+    }
+
+    .business-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+    }
+
+    .business-table thead {
+      background: linear-gradient(120deg, #ecfeff 0%, #e0f2fe 100%);
+    }
+
+    .business-table th,
+    .business-table td {
+      padding: 12px 14px;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    .business-table th {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #0f4158;
+      font-weight: 800;
+    }
+
+    .business-table tbody tr {
+      border-top: 1px solid #e2e8f0;
+      transition: background 0.2s ease;
+    }
+
+    .business-table tbody tr:not(.is-disabled):hover {
+      background: #f8fbff;
+      cursor: pointer;
+    }
+
+    .business-table tbody tr:focus {
+      outline: 2px solid rgba(14, 165, 233, 0.6);
+      outline-offset: -2px;
+      background: #f0f9ff;
+    }
+
+    .business-table td.cell-title {
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .business-table td.cell-value,
+    .business-table th.cell-value {
+      text-align: right;
+    }
+
+    .business-table .empty-row td {
+      text-align: center;
+      color: var(--muted);
+      padding: 18px 14px;
+    }
+
+    .business-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .business-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      background: linear-gradient(140deg, #ffffff 0%, #f7fbff 60%, #f1f8ff 100%);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+      display: grid;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .business-card::before {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 -3px;
+      width: 6px;
+      background: linear-gradient(180deg, #0ea5e9, #0f766e);
+    }
+
+    .bc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .bc-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #0f172a;
+    }
+
+    .bc-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 8px;
+      align-items: start;
+    }
+
+    .bc-meta .label {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.01em;
+    }
+
+    .bc-meta .value {
+      font-weight: 800;
+      font-size: 14px;
+      color: #0f172a;
+    }
+
+    @media (max-width: 1024px) {
+      .client-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .client-stats {
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      body.home-page .content {
+        padding: 18px 16px 24px;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .filters-elevated {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body class="home-page">
+  <div class="shell">
+    <div id="sidebar-container"></div>
+
+    <main class="content">
+      <nav class="doc-path" id="clientBreadcrumb" aria-label="Navegacao do cliente" data-i18n-aria-label="client_business.breadcrumb_aria" hidden>
+        <a class="doc-crumb link" href="/public/dashboard.html" data-i18n="shared.sidebar.dashboard">Dashboard</a>
+        <span class="doc-sep">&gt;</span>
+        <span class="doc-crumb current" id="clientBreadcrumbName" data-i18n="client_business.client">Cliente</span>
+      </nav>
+
+      <section class="wrap card client-hero">
+        <div class="client-grid">
+          <div class="hero-left">
+            <span class="eyebrow-pill" data-i18n="client_business.eyebrow">smartCPQ - Cliente</span>
+            <p class="hero-subline muted" id="clientHeroSubtitle" data-i18n="client_business.loading_client_info">Carregando informacoes do cliente...</p>
+            <h1 id="clientNameHeading" data-i18n="client_business.client">Cliente</h1>
+
+            <div class="meta-grid">
+              <div class="meta-card">
+                <p class="label" data-i18n="client_business.client_id">ID do cliente</p>
+                <p class="value" id="clientIdLabel">...</p>
+              </div>
+              <div class="meta-card">
+                <p class="label" data-i18n="client_business.businesses">Negócios</p>
+                <p class="value" id="businessCount">0</p>
+              </div>
+              <div class="meta-card">
+                <p class="label" data-i18n="client_business.pricing_sheets">Formacoes de preco</p>
+                <p class="value" id="clientDocCount">0</p>
+              </div>
+              <div class="meta-card">
+                <p class="label" data-i18n="client_business.last_update">Ultima atualizacao</p>
+                <p class="value" id="clientLastUpdate">-</p>
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <a class="btn primary" href="/public/all-business.html" data-i18n="client_business.view_all_businesses">Ver todos os negocios</a>
+              <a class="btn ghost" href="/public/dashboard.html" data-i18n="client_business.back_dashboard">Voltar ao dashboard</a>
+            </div>
+          </div>
+
+          <div class="client-stats">
+            <div class="stat-card">
+              <p class="label" data-i18n="client_business.welcome">Bem-vindo</p>
+              <p class="value" id="clientGreeting">-</p>
+              <p class="muted-s" data-i18n="client_business.welcome_hint">Voce pode refinar por data, responsavel ou buscar.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap card quote-panel">
+        <div class="quotes-header">
+          <div>
+            <h3 data-i18n="client_business.client_businesses">Negócios deste cliente</h3>
+            <p class="muted" style="margin:4px 0 0;" data-i18n="client_business.table_subtitle">Resultados em tabela com titulo, cliente, data de criacao, responsavel e valor.</p>
+          </div>
+          <span class="pill pill-soft" data-i18n="client_business.auto_refresh">Atualizacao automatica</span>
+        </div>
+
+        <div class="filters-row filters-elevated">
+          <label><span data-i18n="client_business.search">Buscar</span>
+            <input type="search" id="businessSearch" placeholder="Titulo, responsavel, status" data-i18n-placeholder="client_business.search_placeholder">
+          </label>
+          <label><span data-i18n="client_business.filter_from">De</span>
+            <input type="date" id="filterStartDate">
+          </label>
+          <label><span data-i18n="client_business.filter_to">Ate</span>
+            <input type="date" id="filterEndDate">
+          </label>
+          <label><span data-i18n="client_business.filter_scope">Escopo</span>
+            <select id="filterOwnerScope">
+              <option value="all" data-i18n="client_business.scope_all">Todos</option>
+              <option value="mine" data-i18n="client_business.scope_mine">Meus</option>
+            </select>
+          </label>
+          <div class="mini-card">
+            <div class="label" data-i18n="client_business.listed">Listados</div>
+            <div class="value" id="businessCountInline">0</div>
+          </div>
+        </div>
+
+        <div class="business-table-wrap">
+          <table class="business-table" aria-label="Tabela de negocios do cliente" data-i18n-aria-label="client_business.table_aria">
+            <thead>
+              <tr>
+                <th data-i18n="client_business.table.title">Titulo</th>
+                <th data-i18n="client_business.table.client">Cliente</th>
+                <th data-i18n="client_business.table.created_at">Data de criacao</th>
+                <th data-i18n="client_business.table.owner">Responsavel</th>
+                <th class="cell-value" data-i18n="client_business.table.value">Valor</th>
+              </tr>
+            </thead>
+            <tbody id="clientBusinessList">
+              <tr class="empty-row"><td colspan="5" data-i18n="client_business.loading_businesses">Carregando negocios...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="../src/client-business.js"></script>
+</body>
+
+</html>
